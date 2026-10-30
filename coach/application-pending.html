@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELVA | Application submitted</title>
+
+    <!-- 1. Bootstrap CSS (loaded first, so our own CSS can override it) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 2. Google Fonts: Playfair Display (titles) + Inter (text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- 3. Our own CSS (loaded last) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background: the page itself + 3 blurred colored circles behind the glass -->
+    <div class="page-bg">
+        <div class="blob blob-terra" aria-hidden="true"></div>
+        <div class="blob blob-sage" aria-hidden="true"></div>
+        <div class="blob blob-sand" aria-hidden="true"></div>
+        <svg class="bg-lines" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" fill="none"
+            aria-hidden="true">
+            <path d="M-100 820 C 300 700, 700 980, 1400 560" />
+            <path d="M-100 770 C 300 650, 700 930, 1400 510" />
+            <path d="M-100 720 C 300 600, 700 880, 1400 460" />
+            <path d="M-100 670 C 300 550, 700 830, 1400 410" />
+            <path d="M-100 620 C 300 500, 700 780, 1400 360" />
+        </svg>
+        <!-- Everything visible sits in this wrapper, above the blobs -->
+        <div class="page-content">
+
+            <!-- ===== NAVBAR ===== -->
+            <header class="container-xl pt-3">
+                <nav class="navbar navbar-expand-md glass-nav px-3">
+                    <a class="navbar-brand brand" href="#">ELVA</a>
+
+                    <!-- Hamburger button (only visible on phones) -->
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false"
+                        aria-label="Open menu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <!-- The part that collapses on phones -->
+                    <div class="collapse navbar-collapse" id="mainMenu">
+                        <ul class="navbar-nav mx-auto gap-md-4">
+                            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#">Coaches</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#">Exercises</a></li>
+                        </ul>
+                        <a class="btn btn-login rounded-pill px-4" href="#">Log in</a>
+                    </div>
+                </nav>
+            </header>
+
+            <!-- ===== MAIN CONTENT (next step) ===== -->
+            <main class="container-xl py-5">
+                <div class="row align-items-center g-5">
+
+                    <!-- LEFT column: text -->
+                    <div class="col-12 col-lg-6">
+                        <span class="status-badge">Application submitted</span>
+                        <h1 class="hero-title mt-4">Your next chapter starts with care.</h1>
+                        <p class="hero-text mt-3">
+                            Thank you, Alex. An ELVA administrator is reviewing your experience
+                            and certificates. You will get our decision by email, and we may ask
+                            for more information.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+                            <a href="#" class="btn btn-terra flex-fill">View application</a>
+                            <a href="../index.html" class="btn btn-glass flex-fill">Back to Home</a>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT column: status card (next piece) -->
+                    <div class="col-12 col-lg-6">
+                        <section class="glass-card p-4 p-md-5">
+                            <p class="card-label mb-1">Application status</p>
+                            <h2 class="card-heading mb-4">Pending Review</h2>
+
+                            <!-- Step 1: done -->
+                            <div class="step d-flex gap-3">
+                                <div class="step-track">
+                                    <span class="step-dot step-done">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M5 12l5 5 9-10" />
+                                        </svg>
+                                    </span>
+                                    <span class="step-line line-done"></span>
+                                </div>
+                                <div>
+                                    <h3 class="step-title">Application submitted</h3>
+                                    <p class="step-text">Your documents have reached our team.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: in progress -->
+                            <div class="step d-flex gap-3">
+                                <div class="step-track">
+                                    <span class="step-dot step-current">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="8" />
+                                            <path d="M12 8v4l2 1" />
+                                        </svg>
+                                    </span>
+                                    <span class="step-line line-flow"></span>
+                                </div>
+                                <div>
+                                    <h3 class="step-title title-current">Admin review, in progress</h3>
+                                    <p class="step-text">We check your qualifications. Your coach profile stays private
+                                        for now.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: to come -->
+                            <div class="step d-flex gap-3">
+                                <div class="step-track">
+                                    <span class="step-dot step-todo"></span>
+                                </div>
+                                <div>
+                                    <h3 class="step-title title-todo">Decision by email</h3>
+                                    <p class="step-text">Once approved, set your price and availability and open your
+                                        dashboard.</p>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+
+                </div>
+            </main>
+            <footer class="container-xl py-4 site-footer d-flex flex-wrap justify-content-between gap-2">
+                <span>© 2026 ELVA. A little care, every day.</span>
+                <span class="d-flex gap-3">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Contact us</a>
+                </span>
+            </footer>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap JavaScript (needed for the hamburger menu) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
