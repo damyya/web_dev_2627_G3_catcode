@@ -6,185 +6,152 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ELVA | Application submitted</title>
 
-    <!-- 1. Bootstrap CSS (loaded first, so our own CSS can override it) -->
+    <!-- 1. Bootstrap CSS (first, so our CSS can override it) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- 2. Google Fonts: Manrope (text + titles) + Playfair Display (logo only) -->
+    <!-- 2. Fonts: Manrope (text) + Playfair Display (logo only) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
         rel="stylesheet">
 
-    <!-- 3. Our own CSS (loaded last) -->
-    <link rel="stylesheet" href="style.css">
+    <!-- 3. Shared CSS, then this page's CSS (last). This page is in coach/, so every path starts with ../ -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/application-pending.css">
 </head>
 
 <body>
-    <!-- Background: the page itself + 3 blurred circles + white curved lines -->
-    <div class="page-bg">
-        <div class="blob blob-peach" aria-hidden="true"></div>
-        <div class="blob blob-white" aria-hidden="true"></div>
-        <div class="blob blob-leaf" aria-hidden="true"></div>
-        <svg class="bg-lines" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" fill="none"
-            aria-hidden="true">
-            <path d="M-100 820 C 300 700, 700 980, 1400 560" />
-            <path d="M-100 770 C 300 650, 700 930, 1400 510" />
-            <path d="M-100 720 C 300 600, 700 880, 1400 460" />
-            <path d="M-100 670 C 300 550, 700 830, 1400 410" />
-            <path d="M-100 620 C 300 500, 700 780, 1400 360" />
-        </svg>
+    <!-- ===== HEADER + NAVIGATION (same on every page, do not change) ===== -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
+            <a class="navbar-brand brand" href="../index.html">ELVA</a>
 
-        <!-- Everything visible sits in this wrapper, above the blobs -->
-        <div class="page-content">
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-            <!-- ===== NAVBAR: logo + 5 links, nothing on the right ===== -->
-            <header class="shell shell-nav pt-3">
-                <nav class="navbar navbar-expand-md glass-nav">
-                    <a class="navbar-brand brand" href="#">
-                        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M3 20C3 9 10 3 21 3c0 11-6 18-17 18z" fill="#F26A38" />
-                        </svg>
-                        ELVA
-                    </a>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../coaches.html">Coaches</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../about-us.html">About us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a class="nav-link" href="../login.html">Log in</a>
+                    <a class="btn-orange btn-small" href="../signup.html">Get started</a>
+                </div>
+            </div>
+        </nav>
+    </header>
 
-                    <!-- Hamburger button (only visible on phones) -->
-                    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false"
-                        aria-label="Open menu">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
+    <!-- ===== MAIN ===== -->
+    <main class="page-wrap d-flex align-items-center">
+        <div class="hero">
 
-                    <!-- The part that collapses on phones -->
-                    <div class="collapse navbar-collapse" id="mainMenu">
-                        <ul class="navbar-nav">
-                            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#">About us</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#">Reviews</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
-                        </ul>
+            <!-- LEFT: text -->
+            <div class="hero-left">
+                <span class="eyebrow"><span class="status-dot"></span>Application submitted</span>
+                <h1 class="title-xl mt-4">Your next chapter starts <span class="accent accent-line">with care.<svg viewBox="0 0 300 14" preserveAspectRatio="none" fill="none"
+                        stroke="#E86C2B" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+                        <path d="M4 9 C 70 2, 150 12, 296 4" />
+                    </svg></span></h1>
+                <p class="text-soft hero-text mt-4">
+                    Thank you, Alex. An ELVA administrator is reviewing your experience
+                    and certificates. You will get our decision by email, and we may ask
+                    for more information.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="#" class="btn-orange">View application</a>
+                    <a href="../index.html" class="btn-line">Back to home</a>
+                </div>
+            </div>
+
+            <!-- RIGHT: status card -->
+            <section class="card-glass lift status-card">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <div>
+                        <p class="card-label">Application status</p>
+                        <h2 class="card-heading">Pending review</h2>
                     </div>
+                    <span class="icon-box" role="img" aria-label="In progress">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                        </svg>
+                    </span>
+                </div>
 
-                    <!-- Empty block, same width as the logo: keeps the links centred -->
-                    <div class="nav-spacer d-none d-md-block" aria-hidden="true"></div>
-                </nav>
-            </header>
-
-            <!-- ===== MAIN CONTENT ===== -->
-            <main class="shell shell-body py-5 flex-grow-1 d-flex align-items-center">
-                <!-- hero = flex row: wraps under 992px, text on the left, card on the right -->
-                <div class="hero d-flex flex-wrap justify-content-center align-items-center gap-5 w-100">
-
-                    <!-- LEFT: text -->
-                    <div class="hero-left">
-                        <span class="status-badge"><span class="status-dot"></span>Application submitted</span>
-                        <h1 class="hero-title mt-4">Your next chapter starts
-                            <span class="accent">with care.<svg viewBox="0 0 300 14" preserveAspectRatio="none"
-                                    fill="none" stroke="#F26A38" stroke-width="4" stroke-linecap="round"
-                                    aria-hidden="true">
-                                    <path d="M4 9 C 70 2, 150 12, 296 4" />
-                                </svg></span>
-                        </h1>
-                        <p class="hero-text mt-4">
-                            Thank you, Alex. An ELVA administrator is reviewing your experience
-                            and certificates. You will get our decision by email, and we may ask
-                            for more information.
-                        </p>
-                        <div class="d-flex flex-wrap gap-3 mt-4">
-                            <a href="#" class="btn-orange flex-fill flex-sm-grow-0">View application</a>
-                            <a href="../index.html" class="btn-line flex-fill flex-sm-grow-0">Back to home</a>
+                <div class="mt-4">
+                    <!-- Step 1: done -->
+                    <div class="step d-flex gap-3">
+                        <div class="step-track">
+                            <span class="step-dot step-done">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12l5 5 9-10" />
+                                </svg>
+                            </span>
+                            <span class="step-line line-done"></span>
+                        </div>
+                        <div>
+                            <h3 class="step-title">Application submitted</h3>
+                            <p class="step-text">Your documents have reached our team.</p>
                         </div>
                     </div>
 
-                    <!-- RIGHT: status card -->
-                    <section class="status-card">
-                            <div class="d-flex justify-content-between align-items-start gap-3">
-                                <div>
-                                    <p class="card-label">Application status</p>
-                                    <h2 class="card-heading">Pending Review</h2>
-                                </div>
-                                <span class="card-icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E2F2B"
-                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img"
-                                        aria-label="In progress">
-                                        <circle cx="12" cy="12" r="9" />
-                                        <path d="M12 7v5l3 2" />
-                                    </svg>
-                                </span>
-                            </div>
+                    <!-- Step 2: in progress -->
+                    <div class="step d-flex gap-3">
+                        <div class="step-track">
+                            <span class="step-dot step-current">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <circle cx="12" cy="12" r="8" />
+                                    <path d="M12 8v4l2 1" />
+                                </svg>
+                            </span>
+                            <span class="step-line line-flow"></span>
+                        </div>
+                        <div>
+                            <h3 class="step-title title-current">Admin review, in progress</h3>
+                            <p class="step-text">We check your qualifications. Your coach profile stays private for now.</p>
+                        </div>
+                    </div>
 
-                            <div class="mt-4">
-                                <!-- Step 1: done -->
-                                <div class="step d-flex gap-3">
-                                    <div class="step-track">
-                                        <span class="step-dot step-done">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                                stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                                                stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M5 12l5 5 9-10" />
-                                            </svg>
-                                        </span>
-                                        <span class="step-line line-done"></span>
-                                    </div>
-                                    <div>
-                                        <h3 class="step-title">Application submitted</h3>
-                                        <p class="step-text">Your documents have reached our team.</p>
-                                    </div>
-                                </div>
-
-                                <!-- Step 2: in progress -->
-                                <div class="step d-flex gap-3">
-                                    <div class="step-track">
-                                        <span class="step-dot step-current">
-                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                                stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
-                                                stroke-linejoin="round" aria-hidden="true">
-                                                <circle cx="12" cy="12" r="8" />
-                                                <path d="M12 8v4l2 1" />
-                                            </svg>
-                                        </span>
-                                        <span class="step-line line-flow"></span>
-                                    </div>
-                                    <div>
-                                        <h3 class="step-title title-current">Admin review, in progress</h3>
-                                        <p class="step-text">We check your qualifications. Your coach profile stays
-                                            private for now.</p>
-                                    </div>
-                                </div>
-
-                                <!-- Step 3: to come -->
-                                <div class="step d-flex gap-3">
-                                    <div class="step-track">
-                                        <span class="step-dot step-todo"></span>
-                                    </div>
-                                    <div>
-                                        <h3 class="step-title title-todo">Decision by email</h3>
-                                        <p class="step-text">Once approved, set your availability and price and open
-                                            your dashboard.</p>
-                                    </div>
-                                </div>
-                            </div>
-                    </section>
-
+                    <!-- Step 3: to come -->
+                    <div class="step d-flex gap-3">
+                        <div class="step-track">
+                            <span class="step-dot step-todo"></span>
+                        </div>
+                        <div>
+                            <h3 class="step-title title-todo">Decision by email</h3>
+                            <p class="step-text">Once approved, set your availability and price and open your dashboard.</p>
+                        </div>
+                    </div>
                 </div>
-            </main>
+            </section>
 
-            <!-- ===== FOOTER ===== -->
-            <footer class="site-footer">
-                <div class="shell shell-body py-4 d-flex flex-wrap justify-content-between gap-2">
-                    <span>© 2026 ELVA. A little care, every day.</span>
-                    <span class="d-flex gap-3">
-                        <a href="#">Privacy</a>
-                        <a href="#">Terms</a>
-                        <a href="#">Contact us</a>
-                    </span>
-                </div>
-            </footer>
         </div>
-    </div>
+    </main>
 
-    <!-- Bootstrap JavaScript (needed for the hamburger menu) -->
+    <!-- ===== FOOTER (same on every page, do not change) ===== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© <span id="year">2026</span> ELVA. A little care, every day.</span>
+            <span>
+                <a href="../privacy.html">Privacy</a>
+                <a href="../terms.html">Terms</a>
+                <a href="../contact.html">Contact us</a>
+            </span>
+        </div>
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
 </body>
 
 </html>
