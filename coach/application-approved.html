@@ -6,209 +6,180 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ELVA | Application approved</title>
 
-    <!-- 1. Bootstrap CSS (loaded first, so our own CSS can override it) -->
+    <!-- 1. Bootstrap CSS (first, so our CSS can override it) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- 2. Google Fonts: Manrope (text + titles) + Playfair Display (logo only) -->
+    <!-- 2. Fonts: Manrope (text) + Playfair Display (logo only) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
         rel="stylesheet">
 
-    <!-- 3. Our own CSS (loaded last) -->
-    <link rel="stylesheet" href="style.css">
+    <!-- 3. Shared CSS, then this page's CSS (last). This page is in coach/, so every path starts with ../ -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/application-approved.css">
 </head>
 
 <body>
-    <!-- Background: the page itself + 3 blurred circles + white curved lines -->
-    <div class="page-bg">
-        <div class="blob blob-peach" aria-hidden="true"></div>
-        <div class="blob blob-white" aria-hidden="true"></div>
-        <div class="blob blob-leaf" aria-hidden="true"></div>
-        <svg class="bg-lines" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" fill="none"
-            aria-hidden="true">
-            <path d="M-100 820 C 300 700, 700 980, 1400 560" />
-            <path d="M-100 770 C 300 650, 700 930, 1400 510" />
-            <path d="M-100 720 C 300 600, 700 880, 1400 460" />
-            <path d="M-100 670 C 300 550, 700 830, 1400 410" />
-            <path d="M-100 620 C 300 500, 700 780, 1400 360" />
-        </svg>
+    <!-- ===== HEADER + NAVIGATION (same on every page, do not change) ===== -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
+            <a class="navbar-brand brand" href="../index.html">ELVA</a>
 
-        <!-- Everything visible sits in this wrapper, above the blobs -->
-        <div class="page-content">
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-            <!-- ===== NAVBAR: logo + 5 links, nothing on the right ===== -->
-            <header class="shell shell-nav pt-3">
-                <nav class="navbar navbar-expand-md glass-nav">
-                    <a class="navbar-brand brand" href="#">
-                        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M3 20C3 9 10 3 21 3c0 11-6 18-17 18z" fill="#F26A38" />
-                        </svg>
-                        ELVA
-                    </a>
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../coaches.html">Coaches</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../about-us.html">About us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a class="nav-link" href="../login.html">Log in</a>
+                    <a class="btn-orange btn-small" href="../signup.html">Get started</a>
+                </div>
+            </div>
+        </nav>
+    </header>
 
-                    <!-- Hamburger button (only visible on phones) -->
-                    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                        data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false"
-                        aria-label="Open menu">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
+    <!-- ===== MAIN ===== -->
+    <main class="page-wrap">
+        <div class="hero">
 
-                    <!-- The part that collapses on phones -->
-                    <div class="collapse navbar-collapse" id="mainMenu">
-                        <ul class="navbar-nav">
-                            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#">About us</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#">Reviews</a></li>
-                            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
-                        </ul>
+            <!-- LEFT: welcome text + earnings card -->
+            <div class="hero-left">
+                <span class="eyebrow badge-approved">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12l5 5 9-10" />
+                    </svg>
+                    Application approved
+                </span>
+                <h1 class="title-xl mt-4">Welcome to ELVA, <span class="accent accent-line">Coach!<svg viewBox="0 0 300 14"
+                        preserveAspectRatio="none" fill="none" stroke="#E86C2B" stroke-width="4" stroke-linecap="round"
+                        aria-hidden="true">
+                        <path d="M4 9 C 70 2, 150 12, 296 4" />
+                    </svg></span></h1>
+                <p class="text-soft hero-text mt-4">
+                    Your application has been approved. Set your availability and hourly price to
+                    start offering sessions and help clients reach their fitness goals.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="coach-availability.html" class="btn-orange">Set availability &amp; price</a>
+                    <a href="coach-dashboard.html" class="btn-line">Go to coach dashboard</a>
+                </div>
+
+                <div class="earnings-card">
+                    <h2 class="earnings-title">How your earnings work</h2>
+                    <p class="earnings-text">ELVA retains 15% of each completed, paid coaching session. You
+                        receive the remaining 85% and you choose your hourly price.</p>
+                    <div class="split-bar" role="img" aria-label="You receive 85 percent, ELVA 15 percent">
+                        <div class="split-you"></div>
+                        <div class="split-elva"></div>
                     </div>
-
-                    <!-- Empty block, same width as the logo: keeps the links centred -->
-                    <div class="nav-spacer d-none d-md-block" aria-hidden="true"></div>
-                </nav>
-            </header>
-
-            <!-- ===== MAIN CONTENT ===== -->
-            <main class="shell shell-body py-5 flex-grow-1 d-flex align-items-center">
-                <div class="hero d-flex flex-wrap justify-content-center align-items-start gap-5 w-100">
-
-                    <!-- LEFT: welcome text + earnings card -->
-                    <div class="hero-left">
-                        <span class="status-badge badge-approved">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M5 12l5 5 9-10" />
-                            </svg>
-                            Application approved
-                        </span>
-                        <h1 class="hero-title mt-4">Welcome to ELVA,
-                            <span class="accent">Coach!<svg viewBox="0 0 300 14" preserveAspectRatio="none"
-                                    fill="none" stroke="#F26A38" stroke-width="4" stroke-linecap="round"
-                                    aria-hidden="true">
-                                    <path d="M4 9 C 70 2, 150 12, 296 4" />
-                                </svg></span>
-                        </h1>
-                        <p class="hero-text mt-4">
-                            Your application has been approved. Set your availability and hourly price to
-                            start offering sessions and help clients reach their fitness goals.
-                        </p>
-                        <div class="d-flex flex-wrap gap-3 mt-4">
-                            <a href="#" class="btn-orange flex-fill flex-sm-grow-0">Set Availability &amp; Price</a>
-                            <a href="coach-dashboard.html" class="btn-line flex-fill flex-sm-grow-0">Go to Coach Dashboard</a>
-                        </div>
-
-                        <div class="earnings-card">
-                            <h2 class="earnings-title">How your earnings work</h2>
-                            <p class="earnings-text">ELVA retains 15% of each completed, paid coaching session. You
-                                receive the remaining 85% and you choose your hourly price.</p>
-                            <div class="split-bar" role="img" aria-label="You receive 85 percent, ELVA 15 percent">
-                                <div class="split-you"></div>
-                                <div class="split-elva"></div>
-                            </div>
-                            <div class="split-labels">
-                                <span>You receive 85%</span>
-                                <span>ELVA 15%</span>
-                            </div>
-                        </div>
+                    <div class="split-labels">
+                        <span>You receive 85%</span>
+                        <span>ELVA 15%</span>
                     </div>
+                </div>
+            </div>
 
-                    <!-- RIGHT: onboarding card -->
-                    <section class="status-card">
-                        <div class="progress-head">
-                            <p class="card-label">Onboarding progress</p>
-                            <span class="progress-count">3 of 5 complete</span>
-                        </div>
-                        <h2 class="card-heading">Get ready for clients</h2>
-                        <div class="progress-track" role="progressbar" aria-valuenow="60" aria-valuemin="0"
-                            aria-valuemax="100" aria-label="Onboarding progress">
-                            <div class="progress-fill" style="width: 60%"></div>
-                        </div>
+            <!-- RIGHT: onboarding card -->
+            <section class="card-glass lift status-card">
+                <div class="progress-head">
+                    <p class="card-label">Onboarding progress</p>
+                    <span class="progress-count">3 of 5 complete</span>
+                </div>
+                <h2 class="card-heading">Get ready for clients</h2>
+                <div class="progress-track" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"
+                    aria-label="Onboarding progress">
+                    <div class="progress-fill"></div>
+                </div>
 
+                <div>
+                    <!-- Steps 1 to 3: done -->
+                    <div class="step d-flex gap-3">
+                        <div class="step-track">
+                            <span class="step-dot step-done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg></span>
+                            <span class="step-line line-done"></span>
+                        </div>
                         <div>
-                            <!-- Steps 1 to 3: done (step 3 has the flowing line to the next step) -->
-                                <div class="step d-flex gap-3">
-                                    <div class="step-track">
-                                        <span class="step-dot step-done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg></span>
-                                        <span class="step-line line-done"></span>
-                                    </div>
-                                    <div>
-                                        <h3 class="step-title">Application submitted</h3>
-                                        <p class="step-text">October 15, 2026</p>
-                                    </div>
-                                </div>
-
-                                <div class="step d-flex gap-3">
-                                    <div class="step-track">
-                                        <span class="step-dot step-done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg></span>
-                                        <span class="step-line line-done"></span>
-                                    </div>
-                                    <div>
-                                        <h3 class="step-title">Identity and qualifications reviewed</h3>
-                                        <p class="step-text">October 20, 2026</p>
-                                    </div>
-                                </div>
-
-                                <div class="step d-flex gap-3">
-                                    <div class="step-track">
-                                        <span class="step-dot step-done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg></span>
-                                        <span class="step-line line-flow"></span>
-                                    </div>
-                                    <div>
-                                        <h3 class="step-title">Application approved</h3>
-                                        <p class="step-text">October 22, 2026</p>
-                                    </div>
-                                </div>
-
-                            <!-- Step 4: next -->
-                            <div class="step step-next d-flex gap-3">
-                                <div class="step-track">
-                                    <span class="step-dot step-current step-num">4</span>
-                                    <span class="step-line line-todo"></span>
-                                </div>
-                                <div>
-                                    <h3 class="step-title title-current">Set your availability and price</h3>
-                                    <p class="step-text">Choose the days and hours you coach, and your hourly price.
-                                        Next step.</p>
-                                </div>
-                            </div>
-
-                            <!-- Step 5: to come -->
-                            <div class="step d-flex gap-3">
-                                <div class="step-track">
-                                    <span class="step-dot step-dashed">5</span>
-                                </div>
-                                <div>
-                                    <h3 class="step-title title-todo">Go live to clients</h3>
-                                    <p class="step-text">Your profile becomes visible once your availability and price
-                                        are set.</p>
-                                </div>
-                            </div>
+                            <h3 class="step-title">Application submitted</h3>
+                            <p class="step-text">October 15, 2026</p>
                         </div>
-                        <p class="card-note">Your public coach profile becomes visible to clients as soon as your
-                            availability and price are set.</p>
-                    </section>
+                    </div>
 
-                </div>
-            </main>
+                    <div class="step d-flex gap-3">
+                        <div class="step-track">
+                            <span class="step-dot step-done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg></span>
+                            <span class="step-line line-done"></span>
+                        </div>
+                        <div>
+                            <h3 class="step-title">Identity and qualifications reviewed</h3>
+                            <p class="step-text">October 20, 2026</p>
+                        </div>
+                    </div>
 
-            <!-- ===== FOOTER ===== -->
-            <footer class="site-footer">
-                <div class="shell shell-body py-4 d-flex flex-wrap justify-content-between gap-2">
-                    <span>© 2026 ELVA. A little care, every day.</span>
-                    <span class="d-flex gap-3">
-                        <a href="#">Help Center</a>
-                        <a href="#">Contact</a>
-                        <a href="#">Terms</a>
-                    </span>
+                    <div class="step d-flex gap-3">
+                        <div class="step-track">
+                            <span class="step-dot step-done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg></span>
+                            <span class="step-line line-flow"></span>
+                        </div>
+                        <div>
+                            <h3 class="step-title">Application approved</h3>
+                            <p class="step-text">October 22, 2026</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: next -->
+                    <div class="step step-next d-flex gap-3">
+                        <div class="step-track">
+                            <span class="step-dot step-current step-num">4</span>
+                            <span class="step-line line-todo"></span>
+                        </div>
+                        <div>
+                            <h3 class="step-title title-current">Set your availability and price</h3>
+                            <p class="step-text">Choose the days and hours you coach, and your hourly price. Next step.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: to come -->
+                    <div class="step d-flex gap-3">
+                        <div class="step-track">
+                            <span class="step-dot step-dashed">5</span>
+                        </div>
+                        <div>
+                            <h3 class="step-title title-todo">Go live to clients</h3>
+                            <p class="step-text">Your profile becomes visible once your availability and price are set.</p>
+                        </div>
+                    </div>
                 </div>
-            </footer>
+                <p class="card-note">Your public coach profile becomes visible to clients as soon as your
+                    availability and price are set.</p>
+            </section>
+
         </div>
-    </div>
+    </main>
 
-    <!-- Bootstrap JavaScript (needed for the hamburger menu) -->
+    <!-- ===== FOOTER (same on every page, do not change) ===== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© <span id="year">2026</span> ELVA. A little care, every day.</span>
+            <span>
+                <a href="../privacy.html">Privacy</a>
+                <a href="../terms.html">Terms</a>
+                <a href="../contact.html">Contact us</a>
+            </span>
+        </div>
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
 </body>
 
 </html>
