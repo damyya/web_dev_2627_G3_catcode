@@ -1,0 +1,44 @@
+/* ELVA | my-sessions.css (page only: client/my-sessions.html) */
+
+.session-tabs { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 22px; }
+.session-tabs .chip { padding: 13px 22px; font-size: 16px; }
+
+.session-list { padding: 12px 28px; border-radius: 30px; }
+
+.session-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+}
+.session-row:last-of-type { border-bottom: 0; }
+.session-row[hidden] { display: none; }
+
+.session-row .avatar { width: 44px; height: 44px; font-size: 15px; }
+.session-info { flex: 1; min-width: 0; }
+.session-name { font-size: 18px; font-weight: 700; line-height: 1.2; }
+.session-meta { color: var(--muted); font-size: 16px; }
+
+.more-btn {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--off);
+    color: var(--muted);
+    transition: background-color .25s ease, color .25s ease;
+}
+.more-btn:hover { background: var(--navy); color: var(--off); }
+.more-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+@media (max-width: 575.98px) {
+    .session-list { padding: 8px 16px; }
+    .session-row { gap: 12px; }
+    .session-name { font-size: 16px; }
+    .session-meta { font-size: 14px; }
+}

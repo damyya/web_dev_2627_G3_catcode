@@ -1,0 +1,116 @@
+/* ELVA | my-coach.css (page only: my-coach.html) */
+
+/* 2 columns: wide card on the left, narrower on the right (same on every row) */
+.coach-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+.coach-grid .card-white { border-radius: 28px; padding: 28px; }
+
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.card-title { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -.01em; }
+.view-all { color: var(--orange-text); font-weight: 800; font-size: 15px; }
+.view-all:hover { text-decoration: underline; }
+.plan-text { color: var(--muted); margin: 0 0 16px; }
+.plain-list { list-style: none; margin: 0; padding: 0; }
+.tag i { margin-right: 4px; }
+
+/* ---------- 1. coach profile ---------- */
+.coach-head { display: flex; align-items: center; gap: 20px; }
+.coach-avatar { width: 88px; height: 88px; font-size: 28px; }
+.coach-id { flex: 1; min-width: 0; }
+.coach-name { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin: 0; line-height: 1.15; }
+.coach-spec { color: var(--muted); margin: 2px 0 6px; }
+.coach-rating { margin: 0; font-size: 15px; }
+.coach-rating i { color: var(--orange); }
+.coach-rating span { color: var(--muted); }
+
+.coach-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 22px 0 18px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    text-align: center;
+}
+.coach-facts div + div { border-left: 1px solid var(--line); }
+.coach-facts strong { display: block; font-size: 20px; font-weight: 800; }
+.coach-facts span { color: var(--muted); font-size: 13px; }
+
+.coach-bio { color: var(--muted); line-height: 1.65; margin: 0 0 16px; }
+.coach-certs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.coach-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- 2. next sessions ---------- */
+.session-item { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.session-item:last-child { border-bottom: 0; }
+.session-item .avatar { width: 40px; height: 40px; font-size: 14px; }
+.item-info { flex: 1; min-width: 0; }
+.item-name { font-weight: 800; line-height: 1.2; }
+.item-meta { color: var(--muted); font-size: 14px; }
+
+.more-btn {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--off);
+    color: var(--muted);
+}
+.more-btn:hover { background: var(--navy); color: var(--off); }
+.more-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* ---------- 3 + 4. plans ---------- */
+.plan-track { height: 12px; border-radius: 999px; background: rgba(18, 30, 60, .08); overflow: hidden; }
+.plan-fill { height: 100%; border-radius: 999px; background: var(--orange); }
+
+.week-plan { margin-top: 18px; }
+.week-plan li { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+.week-plan strong, .goal-list strong { display: block; font-weight: 800; line-height: 1.2; }
+.week-plan small, .goal-list small { color: var(--muted); font-size: 13px; }
+.day-box {
+    flex: none;
+    width: 52px;
+    padding: 10px 0;
+    border-radius: 14px;
+    background: var(--tint);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.goal-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.goal-box { padding: 16px; border-radius: 20px; background: var(--tint); }
+.goal-box .icon-box { width: 40px; height: 40px; border-radius: 12px; margin-bottom: 10px; }
+.goal-box strong { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.goal-box small { color: var(--muted); font-size: 13px; }
+
+.today-line { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+.today-line strong { color: var(--navy); }
+
+/* ---------- 5 + 6. note + goals ---------- */
+.coach-note {
+    margin: 0;
+    padding: 4px 0 4px 18px;
+    border-left: 4px solid var(--orange);
+    font-size: 17px;
+    line-height: 1.6;
+}
+.note-by { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+
+.goal-list li { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+.goal-list .icon-box { width: 40px; height: 40px; border-radius: 12px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1199.98px) {
+    .coach-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 575.98px) {
+    .coach-grid .card-white { padding: 20px; }
+    .coach-head { flex-wrap: wrap; gap: 14px; }
+    .coach-id { flex: 1 1 calc(100% - 110px); }
+    .session-item { flex-wrap: wrap; }
+    .goal-pair { grid-template-columns: 1fr; }
+}
