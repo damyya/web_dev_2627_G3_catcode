@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELVA | My profile</title>
+
+    <!-- 1. Bootstrap CSS (first, so our CSS can override it) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 2. Fonts: Manrope (text) + Playfair Display (logo only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons used in the sidebar and on this page -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- 3. Shared CSS, sidebar/top bar CSS (client.css), then YOUR page CSS (last) -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/client.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- ===== SIDEBAR (same on every client page, only the "active" link changes) ===== -->
+        <aside class="sidebar">
+            <a class="brand" href="dashboard.html">ELVA</a>
+            <nav class="side-nav" aria-label="Client menu">
+                <a class="side-link" href="dashboard.html"><i class="bi bi-grid"></i>Dashboard</a>
+                <a class="side-link" href="library.html"><i class="bi bi-activity"></i>Workout Library</a>
+                <a class="side-link" href="my-progress.html"><i class="bi bi-bar-chart"></i>My Progress</a>
+                <a class="side-link" href="nutrition.html"><i class="bi bi-droplet"></i>Nutrition Tracker</a>
+                <a class="side-link" href="mycoach.html"><i class="bi bi-person"></i>My Coach</a>
+                <a class="side-link" href="session.html"><i class="bi bi-calendar3"></i>My Sessions</a>
+                <a class="side-link active" href="profile.html" aria-current="page"><i class="bi bi-person"></i>Profile</a>
+            </nav>
+            <div class="help-box">
+                <strong>Need a hand?</strong>
+                <a href="contact.html">Help Center</a>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN ===== -->
+        <main class="app-main">
+            <!-- top bar (same on every client page) -->
+            <div class="topbar">
+                <span class="tag tag-ok account-badge">✓ Client account</span>
+                <div class="topbar-right">
+                    <a class="icon-btn" href="session.html" aria-label="My sessions">
+                        <i class="bi bi-calendar3"></i><span class="dot"></span>
+                    </a>
+                    <a class="user-pill" href="profile.html" aria-label="Open my profile">
+                        <span class="avatar">SM</span>
+                        <div>
+                            <div class="user-name">Sofiane Meziane</div>
+                            <div class="user-role">Client</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <h1 class="title-xl">My <span class="accent">profile.</span></h1>
+            <p class="page-sub">Your details help your coach build the right plan.</p>
+
+            <div class="profile-grid">
+
+                <!-- ===== LEFT: summary, daily targets, account ===== -->
+                <div class="profile-side">
+
+                    <section class="card-white profile-card" aria-labelledby="sumName">
+                        <span class="avatar orange profile-avatar" id="sumInitials">SM</span>
+                        <h2 class="profile-name" id="sumName">Sofiane Meziane</h2>
+                        <p class="profile-meta" id="sumMeta">28 years · Algiers</p>
+                        <div class="profile-tags">
+                            <span class="tag tag-ok">Client</span>
+                            <span class="tag" id="sumGoal">Lose weight</span>
+                            <span class="tag" id="sumLevel">Beginner</span>
+                        </div>
+
+                        <div class="body-tiles">
+                            <div class="body-tile"><small>Height</small><strong id="sumHeight">178 cm</strong></div>
+                            <div class="body-tile"><small>Weight</small><strong id="sumWeight">82 kg</strong></div>
+                            <div class="body-tile"><small>BMI</small><strong id="sumBmi">25.9</strong><span id="sumBmiLabel">Above range</span></div>
+                            <div class="body-tile"><small>To target</small><strong id="sumToGoal">7 kg</strong><span id="sumToGoalLabel">to lose</span></div>
+                        </div>
+                    </section>
+
+                    <section class="card-white" aria-labelledby="targetsTitle">
+                        <div class="card-head">
+                            <h2 class="card-title" id="targetsTitle">Daily targets</h2>
+                            <a class="view-all" href="nutrition.html">Open tracker</a>
+                        </div>
+                        <div class="target-pair">
+                            <div class="target-box">
+                                <span class="icon-box"><i class="bi bi-droplet"></i></span>
+                                <strong>2,200</strong><small>kcal per day</small>
+                            </div>
+                            <div class="target-box">
+                                <span class="icon-box"><i class="bi bi-activity"></i></span>
+                                <strong>140 g</strong><small>protein per day</small>
+                            </div>
+                        </div>
+                        <p class="side-note">Set by your coach, Amina Belkacem.</p>
+                    </section>
+
+                    <section class="card-white" aria-labelledby="accountTitle">
+                        <h2 class="card-title mb-3" id="accountTitle">Account</h2>
+                        <ul class="account-list">
+                            <li><span>Account type</span><strong>Client</strong></li>
+                            <li><span>Member since</span><strong>Sep 2026</strong></li>
+                            <li><span>Your coach</span><strong>Amina Belkacem</strong></li>
+                        </ul>
+                        <div class="account-actions">
+                            <a href="forgot-password.html" class="btn-line btn-small"><i class="bi bi-key"></i> Change password</a>
+                            <a href="login.html" class="btn-navy btn-small"><i class="bi bi-box-arrow-right"></i> Log out</a>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- ===== RIGHT: editable details ===== -->
+                <form class="profile-form" id="profileForm" novalidate>
+                    <div class="profile-toolbar">
+                        <p class="toolbar-note" id="profileNote" role="status" aria-live="polite"></p>
+                        <div class="toolbar-actions">
+                            <button type="button" class="btn-line btn-small" id="cancelBtn" hidden>Cancel</button>
+                            <button type="submit" class="btn-orange btn-small" id="saveBtn" hidden><i class="bi bi-check-lg"></i> Save changes</button>
+                            <button type="button" class="btn-orange btn-small" id="editBtn"><i class="bi bi-pencil"></i> Edit profile</button>
+                        </div>
+                    </div>
+
+                    <fieldset class="profile-fields" id="profileFields" disabled>
+
+                        <section class="card-white" aria-labelledby="personalTitle">
+                            <h2 class="card-title mb-3" id="personalTitle">Personal information</h2>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label" for="fullName">Full name</label>
+                                    <input id="fullName" name="fullName" class="form-control" type="text" required autocomplete="name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="email">Email</label>
+                                    <input id="email" name="email" class="form-control" type="email" required autocomplete="email">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="phone">Phone</label>
+                                    <input id="phone" name="phone" class="form-control" type="tel" autocomplete="tel">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label" for="birth">Date of birth</label>
+                                    <input id="birth" name="birth" class="form-control" type="date" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label" for="gender">Gender</label>
+                                    <select id="gender" name="gender" class="form-select">
+                                        <option>Male</option>
+                                        <option>Female</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label" for="city">City</label>
+                                    <input id="city" name="city" class="form-control" type="text">
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card-white" aria-labelledby="bodyTitle">
+                            <h2 class="card-title mb-3" id="bodyTitle">Body and goals</h2>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label" for="height">Height (cm)</label>
+                                    <input id="height" name="height" class="form-control" type="number" min="100" max="250" required inputmode="numeric">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label" for="weight">Weight (kg)</label>
+                                    <input id="weight" name="weight" class="form-control" type="number" min="30" max="300" step="0.1" required inputmode="decimal">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label" for="targetWeight">Target weight (kg)</label>
+                                    <input id="targetWeight" name="targetWeight" class="form-control" type="number" min="30" max="300" step="0.1" required inputmode="decimal">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label" for="goal">Main goal</label>
+                                    <select id="goal" name="goal" class="form-select">
+                                        <option>Lose weight</option>
+                                        <option>Build muscle</option>
+                                        <option>Stay fit</option>
+                                        <option>Improve mobility</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label" for="level">Level</label>
+                                    <select id="level" name="level" class="form-select">
+                                        <option>Beginner</option>
+                                        <option>Intermediate</option>
+                                        <option>Advanced</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label" for="days">Days per week</label>
+                                    <select id="days" name="days" class="form-select">
+                                        <option>2</option>
+                                        <option>3</option>
+                                        <option>4</option>
+                                        <option>5</option>
+                                        <option>6</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </section>
+
+                    </fieldset>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts at the end: Bootstrap, then YOUR page JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="profile.js"></script>
+</body>
+
+</html>

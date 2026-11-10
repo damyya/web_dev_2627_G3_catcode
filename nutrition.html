@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELVA | Nutrition tracker</title>
+
+    <!-- 1. Bootstrap CSS (first, so our CSS can override it) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 2. Fonts: Manrope (text) + Playfair Display (logo only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons used in the client sidebar -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- 3. Shared CSS, client CSS, then YOUR page CSS (last) -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/client.css">
+    <link rel="stylesheet" href="css/nutrition.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- ===== SIDEBAR (same on every client page, only the "active" link changes) ===== -->
+        <aside class="sidebar">
+            <a class="brand" href="dashboard.html">ELVA</a>
+            <nav class="side-nav" aria-label="Client menu">
+                <a class="side-link" href="dashboard.html"><i class="bi bi-grid"></i>Dashboard</a>
+                <a class="side-link" href="library.html"><i class="bi bi-activity"></i>Workout Library</a>
+                <a class="side-link" href="my-progress.html"><i class="bi bi-bar-chart"></i>My Progress</a>
+                <a class="side-link active" href="nutrition.html" aria-current="page"><i class="bi bi-droplet"></i>Nutrition Tracker</a>
+                <a class="side-link" href="mycoach.html"><i class="bi bi-person"></i>My Coach</a>
+                <a class="side-link" href="session.html"><i class="bi bi-calendar3"></i>My Sessions</a>
+                <a class="side-link" href="profile.html"><i class="bi bi-person"></i>Profile</a>
+            </nav>
+            <div class="help-box">
+                <strong>Need a hand?</strong>
+                <a href="contact.html">Help Center</a>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN ===== -->
+        <main class="app-main">
+            <!-- top bar (same on every client page) -->
+            <div class="topbar">
+                <span class="tag tag-ok account-badge">✓ Client account</span>
+                <div class="topbar-right">
+                    <a class="icon-btn" href="session.html" aria-label="My sessions">
+                        <i class="bi bi-calendar3"></i><span class="dot"></span>
+                    </a>
+                    <a class="user-pill" href="profile.html" aria-label="Open my profile">
+                        <span class="avatar">SM</span>
+                        <div>
+                            <div class="user-name">Sofiane Meziane</div>
+                            <div class="user-role">Client</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <h1 class="title-xl">Fuel <span class="accent">well.</span></h1>
+            <p class="page-sub">Calories and protein only. Totals reset every day, history is kept.</p>
+
+            <!-- today's totals -->
+            <div class="stat-grid">
+                <section class="card-white stat-card" aria-labelledby="calLabel">
+                    <h2 class="stat-label" id="calLabel">Calories today</h2>
+                    <p class="stat-value"><strong id="calValue">1,640</strong> <span>/ <span id="calGoal">2,200</span> kcal</span></p>
+                    <div class="progress-track" id="calBar" role="progressbar" aria-labelledby="calLabel" aria-valuemin="0" aria-valuemax="2200" aria-valuenow="1640">
+                        <div class="progress-fill" style="width: 74.5%"></div>
+                    </div>
+                </section>
+
+                <section class="card-white stat-card" aria-labelledby="proLabel">
+                    <h2 class="stat-label" id="proLabel">Protein today</h2>
+                    <p class="stat-value"><strong id="proValue">96</strong> <span>/ <span id="proGoal">140</span> g</span></p>
+                    <div class="progress-track" id="proBar" role="progressbar" aria-labelledby="proLabel" aria-valuemin="0" aria-valuemax="140" aria-valuenow="96">
+                        <div class="progress-fill" style="width: 68.6%"></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="nutrition-grid">
+                <!-- add entry -->
+                <section class="card-white">
+                    <h2 class="card-title">Add entry</h2>
+                    <form id="entryForm" novalidate>
+                        <label class="form-label" for="calInput">Calories (kcal)</label>
+                        <input id="calInput" class="form-control mb-3" type="number" min="0" inputmode="numeric" placeholder="450">
+
+                        <label class="form-label" for="proInput">Protein (g)</label>
+                        <input id="proInput" class="form-control mb-4" type="number" min="0" inputmode="numeric" placeholder="32">
+
+                        <button class="btn-orange btn-small" type="submit">+ Add entry</button>
+                        <p class="form-note" id="entryNote" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+
+                <!-- history (rendered again by js/nutrition.js) -->
+                <section class="card-white">
+                    <h2 class="card-title">History</h2>
+                    <ul class="history-list" id="historyList">
+                        <li class="history-row">
+                            <span class="history-date">Nov 8</span>
+                            <span class="history-values">2,210 kcal · 141 g</span>
+                            <span class="tag tag-ok tag-up">On target</span>
+                        </li>
+                        <li class="history-row">
+                            <span class="history-date">Nov 7</span>
+                            <span class="history-values">2,050 kcal · 128 g</span>
+                            <span class="tag tag-wait tag-up">Below goal</span>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- progress chart (drawn by nutrition.js from the same data as the History list) -->
+            <section class="card-white progress-card" aria-labelledby="progTitle">
+                <div class="progress-head">
+                    <div>
+                        <h2 class="card-title" id="progTitle">Your eating progress</h2>
+                        <p class="progress-summary" id="chartSummary"></p>
+                    </div>
+                    <div class="metric-chips" id="metricChips" role="group" aria-label="Chart data">
+                        <button type="button" class="chip active" data-metric="cal">Calories</button>
+                        <button type="button" class="chip" data-metric="pro">Protein</button>
+                    </div>
+                </div>
+
+                <div class="nutri-chart" id="nutriChart" role="img" aria-label="Last 7 days chart"></div>
+
+                <ul class="chart-legend">
+                    <li><span class="dot hit"></span> On target</li>
+                    <li><span class="dot low"></span> Below goal</li>
+                    <li><span class="dot goal"></span> Daily goal</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts at the end: Bootstrap, shared JS, then YOUR page JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="nutrition.js"></script>
+</body>
+
+</html>

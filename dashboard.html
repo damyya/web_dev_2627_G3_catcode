@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELVA | Dashboard</title>
+
+    <!-- 1. Bootstrap CSS (first, so our CSS can override it) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 2. Fonts: Manrope (text) + Playfair Display (logo only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons used in the sidebar -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- 3. Shared CSS, sidebar/top bar CSS (client.css), then YOUR page CSS (last) -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/client.css">
+    <link rel="stylesheet" href="css/cssdashboard.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- ===== SIDEBAR (same on every client page, only the "active" link changes) ===== -->
+        <aside class="sidebar">
+            <a class="brand" href="dashboard.html">ELVA</a>
+            <nav class="side-nav" aria-label="Client menu">
+                <a class="side-link active" href="dashboard.html" aria-current="page"><i class="bi bi-grid"></i>Dashboard</a>
+                <a class="side-link" href="library.html"><i class="bi bi-activity"></i>Workout Library</a>
+                <a class="side-link" href="my-progress.html"><i class="bi bi-bar-chart"></i>My Progress</a>
+                <a class="side-link" href="nutrition.html"><i class="bi bi-droplet"></i>Nutrition Tracker</a>
+                <a class="side-link" href="mycoach.html"><i class="bi bi-person"></i>My Coach</a>
+                <a class="side-link" href="session.html"><i class="bi bi-calendar3"></i>My Sessions</a>
+                <a class="side-link" href="profile.html"><i class="bi bi-person"></i>Profile</a>
+            </nav>
+            <div class="help-box">
+                <strong>Need a hand?</strong>
+                <a href="contact.html">Help Center</a>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN ===== -->
+        <main class="app-main">
+            <!-- top bar (same on every client page) -->
+            <div class="topbar">
+                <span class="tag tag-ok account-badge">✓ Client account</span>
+                <div class="topbar-right">
+                    <a class="icon-btn" href="session.html" aria-label="My sessions">
+                        <i class="bi bi-calendar3"></i><span class="dot"></span>
+                    </a>
+                    <a class="user-pill" href="profile.html" aria-label="Open my profile">
+                        <span class="avatar">SM</span>
+                        <div>
+                            <div class="user-name">Sofiane Meziane</div>
+                            <div class="user-role">Client</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <h1 class="title-xl"><span id="greeting">Good afternoon</span>, <span class="accent">Sofiane.</span></h1>
+            <p class="page-sub">You are 3 workouts into your week. Keep going.</p>
+
+            <!-- 3 quick stats -->
+            <div class="dash-stats">
+                <section class="card-white dash-stat">
+                    <span class="icon-box"><i class="bi bi-grid"></i></span>
+                    <div class="dash-stat-label">Workouts<small>This week</small></div>
+                    <div class="dash-stat-value">3 of 4</div>
+                </section>
+
+                <section class="card-white dash-stat">
+                    <span class="icon-box"><i class="bi bi-droplet"></i></span>
+                    <div class="dash-stat-label">Calories<small>Today</small></div>
+                    <div class="dash-stat-value">1,640 kcal</div>
+                </section>
+
+                <section class="card-white dash-stat">
+                    <span class="icon-box"><i class="bi bi-activity"></i></span>
+                    <div class="dash-stat-label">Protein<small>Today</small></div>
+                    <div class="dash-stat-value">96 g</div>
+                </section>
+            </div>
+
+            <div class="dash-grid">
+                <!-- weekly chart: each bar height is set with style="--h: 0..100%" (0% = no workout, 100% = 1 workout) -->
+                <section class="card-white">
+                    <h2 class="card-title">This week</h2>
+                    <div class="week-chart" role="img" aria-label="Workouts this week: one workout on Wednesday, Thursday, Friday, Saturday and Sunday">
+                        <div class="wc-plot">
+                            <span class="wc-line" style="--y: 100%"><i>1</i></span>
+                            <span class="wc-line" style="--y: 50%"><i>0.5</i></span>
+                            <span class="wc-line" style="--y: 0%"><i>0</i></span>
+                            <span class="wc-bar" style="--h: 0%"></span>
+                            <span class="wc-bar" style="--h: 100%"></span>
+                            <span class="wc-bar" style="--h: 100%"></span>
+                            <span class="wc-bar" style="--h: 100%"></span>
+                            <span class="wc-bar" style="--h: 100%"></span>
+                            <span class="wc-bar" style="--h: 100%"></span>
+                            <span class="wc-bar" style="--h: 0%"></span>
+                        </div>
+                        <div class="wc-days">
+                            <span>Tu</span>
+                            <span>We</span>
+                            <span>Th</span>
+                            <span>Fr</span>
+                            <span>Sa</span>
+                            <span>Su</span>
+                            <span>Mo</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- upcoming session -->
+                <section class="card-white upcoming">
+                    <h2 class="upcoming-label">Upcoming session</h2>
+
+                    <div class="upcoming-person">
+                        <span class="avatar orange">YB</span>
+                        <div>
+                            <div class="upcoming-name">Yacine Benali</div>
+                            <div class="upcoming-meta">Tomorrow · 18:30 · 60 min</div>
+                        </div>
+                    </div>
+
+                    <div class="upcoming-actions">
+                        <a href="session.html" class="btn-orange btn-small">View details</a>
+                        <a href="session.html" class="btn-circle" aria-label="Join video session"><i class="bi bi-camera-video"></i></a>
+                    </div>
+                </section>
+            </div>
+                    <!-- weekly program (the column of today is highlighted by dashboard.js) -->
+            <section class="card-white program-card" aria-labelledby="programTitle">
+                <div class="program-head">
+                    <h2 class="card-title" id="programTitle">Your weekly program</h2>
+                    <div class="program-actions">
+                        <button type="button" class="btn-orange btn-small" id="suggestBtn"><i class="bi bi-magic"></i> Suggest again</button>
+                        <a href="library.html" class="btn-line btn-small"><i class="bi bi-pencil"></i> Customize</a>
+                    </div>
+                </div>
+                <p class="program-sub">Based on your goal <strong>Lose weight</strong> and level <strong>Beginner</strong>, ELVA suggests <strong>3 days</strong> a week. You are on <strong>3</strong>.</p>
+
+                <div class="program-scroll">
+                    <ol class="program-days" id="programDays">
+                    <li class="day-col is-rest" data-day="0">
+                        <div class="day-name">Sun</div>
+                        <p class="rest-text">Rest</p>
+                    </li>
+                    <li class="day-col" data-day="1">
+                        <div class="day-name">Mon</div>
+                        <ul class="ex-list">
+                            <li class="ex-chip" title="Jumping jacks">Jumping jacks</li>
+                            <li class="ex-chip" title="High knees">High knees</li>
+                            <li class="ex-chip" title="Bodyweight squats">Bodyweight squats</li>
+                        </ul>
+                    </li>
+                    <li class="day-col is-rest" data-day="2">
+                        <div class="day-name">Tue</div>
+                        <p class="rest-text">Rest</p>
+                    </li>
+                    <li class="day-col" data-day="3">
+                        <div class="day-name">Wed</div>
+                        <ul class="ex-list">
+                            <li class="ex-chip" title="Bodyweight squats">Bodyweight squats</li>
+                            <li class="ex-chip" title="Reverse lunges">Reverse lunges</li>
+                            <li class="ex-chip" title="Forearm plank">Forearm plank</li>
+                        </ul>
+                    </li>
+                    <li class="day-col is-rest" data-day="4">
+                        <div class="day-name">Thu</div>
+                        <p class="rest-text">Rest</p>
+                    </li>
+                    <li class="day-col" data-day="5">
+                        <div class="day-name">Fri</div>
+                        <ul class="ex-list">
+                            <li class="ex-chip" title="Forearm plank">Forearm plank</li>
+                            <li class="ex-chip" title="Jumping jacks">Jumping jacks</li>
+                            <li class="ex-chip" title="High knees">High knees</li>
+                        </ul>
+                    </li>
+                    <li class="day-col is-rest" data-day="6">
+                        <div class="day-name">Sat</div>
+                        <p class="rest-text">Rest</p>
+                    </li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts at the end: Bootstrap, then YOUR page JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

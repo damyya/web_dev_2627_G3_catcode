@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELVA | My sessions</title>
+
+    <!-- 1. Bootstrap CSS (first, so our CSS can override it) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 2. Fonts: Manrope (text) + Playfair Display (logo only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons used in the client sidebar -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- 3. Shared CSS, client CSS, then YOUR page CSS (last) -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/client.css">
+    <link rel="stylesheet" href="css/session.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- ===== SIDEBAR (same on every client page, only the "active" link changes) ===== -->
+        <aside class="sidebar">
+            <a class="brand" href="dashboard.html">ELVA</a>
+            <nav class="side-nav" aria-label="Client menu">
+                <a class="side-link" href="dashboard.html"><i class="bi bi-grid"></i>Dashboard</a>
+                <a class="side-link" href="library.html"><i class="bi bi-activity"></i>Workout Library</a>
+                <a class="side-link" href="my-progress.html"><i class="bi bi-bar-chart"></i>My Progress</a>
+                <a class="side-link" href="nutrition.html"><i class="bi bi-droplet"></i>Nutrition Tracker</a>
+                <a class="side-link" href="mycoach.html"><i class="bi bi-person"></i>My Coach</a>
+                <a class="side-link active" href="session.html" aria-current="page"><i class="bi bi-calendar3"></i>My Sessions</a>
+                <a class="side-link" href="profile.html"><i class="bi bi-person"></i>Profile</a>
+            </nav>
+            <div class="help-box">
+                <strong>Need a hand?</strong>
+                <a href="contact.html">Help Center</a>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN ===== -->
+        <main class="app-main">
+            <!-- top bar (same on every client page) -->
+            <div class="topbar">
+                <span class="tag tag-ok account-badge">✓ Client account</span>
+                <div class="topbar-right">
+                    <a class="icon-btn" href="session.html" aria-label="My sessions">
+                        <i class="bi bi-calendar3"></i><span class="dot"></span>
+                    </a>
+                    <a class="user-pill" href="profile.html" aria-label="Open my profile">
+                        <span class="avatar">SM</span>
+                        <div>
+                            <div class="user-name">Sofiane Meziane</div>
+                            <div class="user-role">Client</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <h1 class="title-xl">My <span class="accent">sessions.</span></h1>
+            <p class="page-sub">No checkout: payment is handled outside ELVA.</p>
+
+            <!-- tabs (js/session.js shows the rows that match) -->
+            <div class="session-tabs" id="sessionTabs" role="group" aria-label="Session status">
+                <button type="button" class="chip active" data-tab="upcoming">Upcoming</button>
+                <button type="button" class="chip" data-tab="completed">Completed</button>
+                <button type="button" class="chip" data-tab="cancelled">Cancelled</button>
+            </div>
+
+            <!-- list of sessions -->
+            <div class="card-white session-list" id="sessionList">
+                <div class="session-row" data-status="upcoming">
+                    <span class="avatar orange">A</span>
+                    <div class="session-info">
+                        <div class="session-name">Amina Belkacem</div>
+                        <div class="session-meta">Today · 5:30 PM · 60 min</div>
+                    </div>
+                    <span class="tag tag-ok tag-up">Paid</span>
+                    <button type="button" class="more-btn" aria-label="Session options"><i class="bi bi-three-dots"></i></button>
+                </div>
+
+                <div class="session-row" data-status="upcoming">
+                    <span class="avatar orange">A</span>
+                    <div class="session-info">
+                        <div class="session-name">Amina Belkacem</div>
+                        <div class="session-meta">Nov 12 · 8:00 AM · 60 min</div>
+                    </div>
+                    <span class="tag tag-ok tag-up">Paid</span>
+                    <button type="button" class="more-btn" aria-label="Session options"><i class="bi bi-three-dots"></i></button>
+                </div>
+
+                <div class="session-row" data-status="completed">
+                    <span class="avatar orange">K</span>
+                    <div class="session-info">
+                        <div class="session-name">Karim Boudiaf</div>
+                        <div class="session-meta">Oct 28 · 6:00 PM · 45 min</div>
+                    </div>
+                    <span class="tag tag-ok tag-up">Paid</span>
+                    <button type="button" class="more-btn" aria-label="Session options"><i class="bi bi-three-dots"></i></button>
+                </div>
+
+                <div class="session-row" data-status="cancelled">
+                    <span class="avatar orange">K</span>
+                    <div class="session-info">
+                        <div class="session-name">Karim Boudiaf</div>
+                        <div class="session-meta">Nov 2 · 45 min</div>
+                    </div>
+                    <span class="tag tag-cancel tag-up">Cancelled</span>
+                    <button type="button" class="more-btn" aria-label="Session options"><i class="bi bi-three-dots"></i></button>
+                </div>
+
+                <p class="empty-note" id="sessionEmpty" hidden>No sessions in this tab yet.</p>
+            </div>
+
+            <a href="#" class="btn-orange mt-4">Join Session</a>
+        </main>
+    </div>
+
+    <!-- Scripts at the end: Bootstrap, shared JS, then YOUR page JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="session.js"></script>
+</body>
+
+</html>

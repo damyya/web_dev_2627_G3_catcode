@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELVA | My coach</title>
+
+    <!-- 1. Bootstrap CSS (first, so our CSS can override it) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 2. Fonts: Manrope (text) + Playfair Display (logo only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons used in the sidebar and on this page -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- 3. Shared CSS, sidebar/top bar CSS (client.css), then YOUR page CSS (last) -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/client.css">
+    <link rel="stylesheet" href="css/mycoach.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- ===== SIDEBAR (same on every client page, only the "active" link changes) ===== -->
+        <aside class="sidebar">
+            <a class="brand" href="dashboard.html">ELVA</a>
+            <nav class="side-nav" aria-label="Client menu">
+                <a class="side-link" href="dashboard.html"><i class="bi bi-grid"></i>Dashboard</a>
+                <a class="side-link" href="library.html"><i class="bi bi-activity"></i>Workout Library</a>
+                <a class="side-link" href="my-progress.html"><i class="bi bi-bar-chart"></i>My Progress</a>
+                <a class="side-link" href="nutrition.html"><i class="bi bi-droplet"></i>Nutrition Tracker</a>
+                <a class="side-link active" href="mycoach.html" aria-current="page"><i class="bi bi-person"></i>My Coach</a>
+                <a class="side-link" href="session.html"><i class="bi bi-calendar3"></i>My Sessions</a>
+                <a class="side-link" href="profile.html"><i class="bi bi-person"></i>Profile</a>
+            </nav>
+            <div class="help-box">
+                <strong>Need a hand?</strong>
+                <a href="contact.html">Help Center</a>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN ===== -->
+        <main class="app-main">
+            <!-- top bar (same on every client page) -->
+            <div class="topbar">
+                <span class="tag tag-ok account-badge">✓ Client account</span>
+                <div class="topbar-right">
+                    <a class="icon-btn" href="session.html" aria-label="My sessions">
+                        <i class="bi bi-calendar3"></i><span class="dot"></span>
+                    </a>
+                    <a class="user-pill" href="profile.html" aria-label="Open my profile">
+                        <span class="avatar">SM</span>
+                        <div>
+                            <div class="user-name">Sofiane Meziane</div>
+                            <div class="user-role">Client</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <h1 class="title-xl">My <span class="accent">coach.</span></h1>
+            <p class="page-sub">Your plans and next session.</p>
+
+            <div class="coach-grid">
+
+                <!-- 1. COACH PROFILE -->
+                <section class="card-white coach-profile" aria-labelledby="coachName">
+                    <div class="coach-head">
+                        <span class="avatar orange coach-avatar">AB</span>
+                        <div class="coach-id">
+                            <h2 class="coach-name" id="coachName">Amina Belkacem</h2>
+                            <p class="coach-spec">Strength · Mobility</p>
+                            <p class="coach-rating">
+                                <i class="bi bi-star-fill"></i> <strong>4.9</strong>
+                                <span>(126 reviews)</span>
+                            </p>
+                        </div>
+                        <span class="tag tag-ok tag-up">Verified</span>
+                    </div>
+
+                    <div class="coach-facts">
+                        <div><strong>6 yrs</strong><span>Experience</span></div>
+                        <div><strong>120+</strong><span>Clients coached</span></div>
+                        <div><strong>Since Sep</strong><span>Your coach</span></div>
+                    </div>
+
+                    <p class="coach-bio">
+                        Amina helps beginners and returning athletes build strength safely. Her sessions mix
+                        compound lifts with mobility work, and she adjusts your plan every week.
+                    </p>
+
+                    <div class="coach-certs">
+                        <span class="tag"><i class="bi bi-patch-check"></i> ACE-CPT</span>
+                        <span class="tag"><i class="bi bi-patch-check"></i> NASM-CPT</span>
+                        <span class="tag">Arabic · French · English</span>
+                    </div>
+
+                    <div class="coach-actions">
+                        <a href="session.html" class="btn-orange btn-small"><i class="bi bi-camera-video"></i> Join Session</a>
+                        <a href="contact.html" class="btn-line btn-small"><i class="bi bi-chat-dots"></i> Message coach</a>
+                    </div>
+                </section>
+
+                <!-- 2. NEXT SESSIONS -->
+                <section class="card-white" aria-labelledby="nextTitle">
+                    <div class="card-head">
+                        <h2 class="card-title" id="nextTitle">Next sessions</h2>
+                        <a class="view-all" href="session.html">View all</a>
+                    </div>
+
+                    <ul class="plain-list">
+                        <li class="session-item">
+                            <span class="avatar orange">F</span>
+                            <div class="item-info">
+                                <div class="item-name">Full-Body Strength</div>
+                                <div class="item-meta">Today · 5:30 PM · 60 min</div>
+                            </div>
+                            <span class="tag tag-ok tag-up">Confirmed</span>
+                            <button type="button" class="more-btn" aria-label="Session options"><i class="bi bi-three-dots"></i></button>
+                        </li>
+                        <li class="session-item">
+                            <span class="avatar orange">M</span>
+                            <div class="item-info">
+                                <div class="item-name">Mobility Flow</div>
+                                <div class="item-meta">Nov 12 · 8:00 AM · 45 min</div>
+                            </div>
+                            <span class="tag tag-ok tag-up">Confirmed</span>
+                            <button type="button" class="more-btn" aria-label="Session options"><i class="bi bi-three-dots"></i></button>
+                        </li>
+                        <li class="session-item">
+                            <span class="avatar orange">U</span>
+                            <div class="item-info">
+                                <div class="item-name">Upper Body</div>
+                                <div class="item-meta">Nov 14 · 6:00 PM · 60 min</div>
+                            </div>
+                            <span class="tag tag-wait tag-up">Pending</span>
+                            <button type="button" class="more-btn" aria-label="Session options"><i class="bi bi-three-dots"></i></button>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 3. TRAINING PLAN -->
+                <section class="card-white" aria-labelledby="trainTitle">
+                    <div class="card-head">
+                        <h2 class="card-title" id="trainTitle">Training plan</h2>
+                        <span class="tag">Week 3 of 8</span>
+                    </div>
+                    <p class="plan-text">3 sessions per week, progressive overload.</p>
+
+                    <div class="plan-track" role="progressbar" aria-label="Plan progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="3">
+                        <div class="plan-fill" style="width: 37.5%"></div>
+                    </div>
+
+                    <ul class="plain-list week-plan">
+                        <li><span class="day-box">Mon</span><div><strong>Full-Body Strength</strong><small>Squat · Bench press · Row</small></div></li>
+                        <li><span class="day-box">Wed</span><div><strong>Mobility Flow</strong><small>Hips · Shoulders · Spine</small></div></li>
+                        <li><span class="day-box">Fri</span><div><strong>Upper Body</strong><small>Pull-up · Overhead press</small></div></li>
+                    </ul>
+                </section>
+
+                <!-- 4. NUTRITION PLAN -->
+                <section class="card-white" aria-labelledby="nutriTitle">
+                    <div class="card-head">
+                        <h2 class="card-title" id="nutriTitle">Nutrition plan</h2>
+                    </div>
+                    <p class="plan-text">2,200 kcal · 140 g protein daily.</p>
+
+                    <div class="goal-pair">
+                        <div class="goal-box">
+                            <span class="icon-box"><i class="bi bi-droplet"></i></span>
+                            <strong>2,200</strong><small>kcal per day</small>
+                        </div>
+                        <div class="goal-box">
+                            <span class="icon-box"><i class="bi bi-activity"></i></span>
+                            <strong>140 g</strong><small>protein per day</small>
+                        </div>
+                    </div>
+
+                    <div class="today-line">
+                        <span>Today</span><span><strong>1,640</strong> / 2,200 kcal</span>
+                    </div>
+                    <div class="plan-track" role="progressbar" aria-label="Calories today" aria-valuemin="0" aria-valuemax="2200" aria-valuenow="1640">
+                        <div class="plan-fill" style="width: 74.5%"></div>
+                    </div>
+
+                    <a href="nutrition.html" class="btn-line btn-small mt-3">Open nutrition tracker</a>
+                </section>
+
+                <!-- 5. NOTE FROM COACH -->
+                <section class="card-white" aria-labelledby="noteTitle">
+                    <div class="card-head">
+                        <h2 class="card-title" id="noteTitle">Note from your coach</h2>
+                    </div>
+                    <blockquote class="coach-note">
+                        Great consistency this week, Sofiane. Keep your protein close to 140 g and add
+                        10 minutes of hip mobility after each session.
+                    </blockquote>
+                    <p class="note-by">Amina · Nov 8</p>
+                </section>
+
+                <!-- 6. GOALS -->
+                <section class="card-white" aria-labelledby="goalTitle">
+                    <div class="card-head">
+                        <h2 class="card-title" id="goalTitle">Your goals</h2>
+                    </div>
+                    <ul class="plain-list goal-list">
+                        <li><span class="icon-box green"><i class="bi bi-check-lg"></i></span><div><strong>Train 3 times a week</strong><small>Done 3 weeks in a row</small></div></li>
+                        <li><span class="icon-box"><i class="bi bi-bullseye"></i></span><div><strong>Squat 60 kg</strong><small>Now at 50 kg</small></div></li>
+                        <li><span class="icon-box"><i class="bi bi-bullseye"></i></span><div><strong>10 minutes of mobility daily</strong><small>4 of 7 days this week</small></div></li>
+                    </ul>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts at the end: Bootstrap (no page JS needed here) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
