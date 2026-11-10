@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile settings | Elva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="app-top">
+  <div class="topbar topbar--light">
+    <a class="logo" href="index.html">ELVA</a>
+    <nav aria-label="App"><a href="#">Dashboard</a><a href="#">Workouts</a><a href="#">Nutrition</a><a href="#">Coaches</a><a href="#">Shop</a></nav>
+    <div class="topbar__actions"><span class="avatar" style="background:var(--orange)">AB</span></div>
+  </div>
+</header>
+
+<div class="settings">
+  <nav class="menu" aria-label="Settings">
+    <a href="#profile" aria-current="page">Profile</a><a href="#account">Account</a><a href="#prefs">Preferences</a><a href="#notifs">Notifications</a><a href="#plan">Subscription</a>
+  </nav>
+
+  <main>
+    <h1 style="font-size:36px;letter-spacing:-.03em;margin-bottom:22px">Profile settings</h1>
+    <form action="#" method="post">
+
+      <section class="panel" id="profile">
+        <div class="profile-head">
+          <span class="avatar-lg">AB</span>
+          <div style="display:flex;gap:10px"><label class="btn" for="photo" style="min-height:42px">Change photo</label>
+            <input type="file" id="photo" name="photo" accept="image/*" hidden>
+            <button class="btn btn--ghost" type="button" style="min-height:42px">Remove</button></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="first">First name</label><input type="text" id="first" name="first_name" autocomplete="given-name"></div>
+          <div class="field"><label for="last">Last name</label><input type="text" id="last" name="last_name" autocomplete="family-name"></div>
+          <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email"></div>
+          <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+          <div class="field"><label for="height">Height (cm)</label><input type="number" id="height" name="height_cm" min="100" max="250"></div>
+          <div class="field"><label for="weight">Weight (kg)</label><input type="number" id="weight" name="weight_kg" min="30" max="250" step="0.1"></div>
+        </div>
+        <div class="field"><span class="label" id="goal-l">Main goal</span>
+          <div class="choices" role="radiogroup" aria-labelledby="goal-l">
+            <label class="choice"><input type="radio" name="goal" value="lose_weight"><span>Lose weight</span></label>
+            <label class="choice"><input type="radio" name="goal" value="build_muscle" checked><span>Build muscle</span></label>
+            <label class="choice"><input type="radio" name="goal" value="stay_fit"><span>Stay fit</span></label>
+            <label class="choice"><input type="radio" name="goal" value="endurance"><span>Endurance</span></label>
+          </div></div>
+      </section>
+
+      <section class="panel" id="account">
+        <h2>Account</h2>
+        <div class="grid-2">
+          <div class="field"><label for="pw-old">Current password</label><input type="password" id="pw-old" name="password_old" autocomplete="current-password"></div>
+          <div class="field"><label for="pw-new">New password</label><input type="password" id="pw-new" name="password_new" minlength="8" autocomplete="new-password"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="prefs">
+        <h2>Preferences</h2>
+        <div class="grid-2">
+          
+          <div class="field"><span class="label" id="unit-l">Units</span>
+            <div class="choices" role="radiogroup" aria-labelledby="unit-l">
+              <label class="choice"><input type="radio" name="units" value="metric" checked><span>kg · cm</span></label>
+              <label class="choice"><input type="radio" name="units" value="imperial"><span>lb · in</span></label>
+            </div></div>
+          <div class="field"><span class="label" id="lang-l">Language</span>
+            <div class="choices" role="radiogroup" aria-labelledby="lang-l">
+              <label class="choice"><input type="radio" name="language" value="ar"><span>العربية</span></label>
+              <label class="choice"><input type="radio" name="language" value="fr"><span>Français</span></label>
+              <label class="choice"><input type="radio" name="language" value="en" checked><span>English</span></label>
+            </div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="notifs">
+        <h2>Notifications</h2>
+        <div class="switch-row"><span>Workout reminders</span><label class="switch"><input type="checkbox" name="n_workout" checked aria-label="Workout reminders"><span></span></label></div>
+        <div class="switch-row"><span>Water reminders</span><label class="switch"><input type="checkbox" name="n_water" checked aria-label="Water reminders"><span></span></label></div>
+        <div class="switch-row"><span>Messages from my coach</span><label class="switch"><input type="checkbox" name="n_coach" checked aria-label="Messages from my coach"><span></span></label></div>
+        <div class="switch-row"><span>Offers and shop news</span><label class="switch"><input type="checkbox" name="n_shop" aria-label="Offers and shop news"><span></span></label></div>
+      </section>
+
+      <section class="panel panel--night" id="plan">
+        <div><strong style="font-size:20px">Free plan</strong><p>Upgrade to Premium to unlock video calls with your coach.</p></div>
+        <a class="btn" href="#">Upgrade</a>
+      </section>
+
+      <div style="display:flex;gap:12px">
+        <button class="btn" type="submit" style="min-height:50px;padding:0 32px">Save changes</button>
+        <a class="btn btn--ghost" href="index.html" style="min-height:50px">Cancel</a>
+      </div>
+    </form>
+  </main>
+</div>
+</body>
+</html>
