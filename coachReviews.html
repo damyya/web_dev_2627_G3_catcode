@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="coachReviews.css">
+
+    <title>Reviews | Sarah Benali - ELVA</title>
+</head>
+
+
+
+<body>
+
+    
+<!-- NAVBAR -->
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
+
+        <a class="navbar-brand brand" href="index.html">
+            ELVA
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainMenu"
+            aria-controls="mainMenu"
+            aria-expanded="false"
+            aria-label="Open menu">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainMenu">
+
+            <ul class="navbar-nav">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="workouts.html">Workouts</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active"
+                        href="browseCoaches.html"
+                        aria-current="page">Coaching</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="progress.html">Progress</a>
+                </li>
+
+            </ul>
+
+            <div class="nav-actions">
+                <a class="nav-link" href="login.html">Login</a>
+            </div>
+
+        </div>
+    </nav>
+</header>
+    
+
+    <main>
+
+        <!-- BACK LINK -->
+        <a href="browseCoaches.html" class="backLink">
+            ← Back to coaches
+        </a>
+
+
+        <!-- COACH HEADER -->
+        <section class="profileHeader">
+
+            <div class="profileMain">
+
+                <div class="coachAvatar">
+                    SB
+                </div>
+
+                <div class="profileInfo">
+
+                    <h1>Sarah Benali</h1>
+
+                    <div class="coachRating">
+                        <span class="star">★</span>
+                        <strong>4.8</strong>
+                        <span class="reviewCount">(120 reviews)</span>
+                    </div>
+
+                    <div class="coachDetails">
+                        <span>◉ Online sessions</span>
+                        <span>◉ English, French, Arabic</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="profileActions">
+
+                <a href="bookSession.html" class="bookButton">
+                    Book a session
+                </a>
+
+                <a href="message.html" class="messageButton">
+                    Message
+                </a>
+
+                <button class="favoriteButton" type="button"
+                    aria-label="Add to favorites">
+                    ♡
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE NAVIGATION -->
+        <nav class="profileTabs">
+
+            <a href="coachProfile.html" class="tab">About</a>
+
+            <a href="coachSessions.html" class="tab">Sessions</a>
+
+            <a href="coachAvailability.html" class="tab">Availability</a>
+
+            <a href="coachReviews.html" class="tab active"
+                aria-current="page">Reviews</a>
+
+        </nav>
+
+
+        <!-- REVIEWS LAYOUT -->
+        <section class="reviewsLayout">
+
+
+            <!-- LEFT COLUMN -->
+            <div class="reviewsContent">
+
+
+                <!-- INTRODUCTION -->
+                <div class="reviewsIntro">
+
+                    <span class="popularLabel">
+                        ● POPULAR
+                    </span>
+
+                    <h2>
+                        What clients say
+                        <span>about Sarah.</span>
+                    </h2>
+
+                    <p>
+                        Honest words from people who trained with her,
+                        so you can book with confidence.
+                    </p>
+
+                </div>
+
+
+                <!-- FILTERS -->
+                <div class="reviewFilters">
+
+                    <button class="filter active" type="button"
+                        data-filter="all">All</button>
+
+                    <button class="filter" type="button"
+                        data-filter="5">5 stars</button>
+
+                    <button class="filter" type="button"
+                        data-filter="4">4 stars</button>
+
+                    <button class="filter" type="button"
+                        data-filter="3">3 stars</button>
+
+                    <span class="reviewCountText">
+                        Showing 6 of 120
+                    </span>
+
+                </div>
+
+
+                <!-- REVIEW CARDS -->
+                <div class="reviewsGrid">
+
+
+                    <!-- REVIEW 1 -->
+                    <article class="reviewCard" data-rating="5">
+
+                        <div class="reviewTop">
+
+                            <div class="reviewPerson">
+
+                                <div class="reviewAvatar">MR</div>
+
+                                <div>
+                                    <h3>Maya R.</h3>
+                                    <span>12 October 2026</span>
+                                </div>
+
+                            </div>
+
+                            <div class="stars" aria-label="5 out of 5 stars">
+                                ★★★★★
+                            </div>
+
+                        </div>
+
+                        <p class="reviewText">
+                            Sarah makes every session feel calm and
+                            unhurried. Her teaching helped me improve
+                            my flexibility classes.
+                        </p>
+
+                        <span class="reviewTag">Flexibility</span>
+
+                    </article>
+
+
+                    <!-- REVIEW 2 -->
+                    <article class="reviewCard" data-rating="5">
+
+                        <div class="reviewTop">
+
+                            <div class="reviewPerson">
+
+                                <div class="reviewAvatar">NK</div>
+
+                                <div>
+                                    <h3>Nadia K.</h3>
+                                    <span>11 October 2026</span>
+                                </div>
+
+                            </div>
+
+                            <div class="stars" aria-label="5 out of 5 stars">
+                                ★★★★★
+                            </div>
+
+                        </div>
+
+                        <p class="reviewText">
+                            Clear instructions, gentle corrections
+                            and a lovely atmosphere. I look forward
+                            to every session!
+                        </p>
+
+                        <span class="reviewTag">Vinyasa</span>
+
+                    </article>
+
+
+                    <!-- REVIEW 3 -->
+                    <article class="reviewCard" data-rating="5">
+
+                        <div class="reviewTop">
+
+                            <div class="reviewPerson">
+
+                                <div class="reviewAvatar">YS</div>
+
+                                <div>
+                                    <h3>Yasmine S.</h3>
+                                    <span>14 October 2026</span>
+                                </div>
+
+                            </div>
+
+                            <div class="stars" aria-label="5 out of 5 stars">
+                                ★★★★★
+                            </div>
+
+                        </div>
+
+                        <p class="reviewText">
+                            Great prenatal sessions. She adapted
+                            every pose to how I felt that day.
+                            I only wish there were more evening slots.
+                        </p>
+
+                        <span class="reviewTag">Prenatal Yoga</span>
+
+                    </article>
+
+
+                    <!-- REVIEW 4 -->
+                    <article class="reviewCard" data-rating="5">
+
+                        <div class="reviewTop">
+
+                            <div class="reviewPerson">
+
+                                <div class="reviewAvatar">OT</div>
+
+                                <div>
+                                    <h3>Omar T.</h3>
+                                    <span>9 October 2026</span>
+                                </div>
+
+                            </div>
+
+                            <div class="stars" aria-label="5 out of 5 stars">
+                                ★★★★★
+                            </div>
+
+                        </div>
+
+                        <p class="reviewText">
+                            I was a complete beginner and never felt
+                            lost. Sarah's breathing work really helps
+                            with my stress.
+                        </p>
+
+                        <span class="reviewTag">Mindfulness</span>
+
+                    </article>
+
+
+                    <!-- REVIEW 5 -->
+                    <article class="reviewCard" data-rating="5">
+
+                        <div class="reviewTop">
+
+                            <div class="reviewPerson">
+
+                                <div class="reviewAvatar">LM</div>
+
+                                <div>
+                                    <h3>Lina M.</h3>
+                                    <span>8 October 2026</span>
+                                </div>
+
+                            </div>
+
+                            <div class="stars" aria-label="5 out of 5 stars">
+                                ★★★★★
+                            </div>
+
+                        </div>
+
+                        <p class="reviewText">
+                            Very professional and kind. The sessions
+                            are well paced and easy to follow online.
+                        </p>
+
+                        <span class="reviewTag">Flexibility</span>
+
+                    </article>
+
+
+                    <!-- REVIEW 6 -->
+                    <article class="reviewCard" data-rating="4">
+
+                        <div class="reviewTop">
+
+                            <div class="reviewPerson">
+
+                                <div class="reviewAvatar">KD</div>
+
+                                <div>
+                                    <h3>Karim D.</h3>
+                                    <span>7 October 2026</span>
+                                </div>
+
+                            </div>
+
+                            <div class="stars" aria-label="4 out of 5 stars">
+                                ★★★★☆
+                            </div>
+
+                        </div>
+
+                        <p class="reviewText">
+                            Good at explaining. I would have liked
+                            a little more time for one-on-one feedback.
+                        </p>
+
+                        <span class="reviewTag">Stress Relief</span>
+
+                    </article>
+
+                </div>
+
+
+                <!-- MORE REVIEWS -->
+                <div class="moreReviews">
+
+                    <button type="button" id="showMore">
+                        Show more reviews
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="reviewsSidebar">
+
+
+                <!-- RATING SUMMARY -->
+                <div class="ratingCard">
+
+                    <div class="ratingOverview">
+
+                        <div class="bigRating">
+
+                            <strong>4.8</strong>
+
+                            <span>★★★★★</span>
+
+                            <small>120 reviews</small>
+
+                        </div>
+
+
+                        <div class="ratingBreakdown">
+
+                            <div class="ratingRow">
+                                <span>5 ★</span>
+                                <div class="ratingBar">
+                                    <span style="width:85%"></span>
+                                </div>
+                                <small>100</small>
+                            </div>
+
+                            <div class="ratingRow">
+                                <span>4 ★</span>
+                                <div class="ratingBar">
+                                    <span style="width:13%"></span>
+                                </div>
+                                <small>15</small>
+                            </div>
+
+                            <div class="ratingRow">
+                                <span>3 ★</span>
+                                <div class="ratingBar">
+                                    <span style="width:3%"></span>
+                                </div>
+                                <small>4</small>
+                            </div>
+
+                            <div class="ratingRow">
+                                <span>2 ★</span>
+                                <div class="ratingBar">
+                                    <span style="width:1%"></span>
+                                </div>
+                                <small>1</small>
+                            </div>
+
+                            <div class="ratingRow">
+                                <span>1 ★</span>
+                                <div class="ratingBar">
+                                    <span style="width:0%"></span>
+                                </div>
+                                <small>0</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="ratingStats">
+
+                        <div>
+                            <small>Years of experience</small>
+                            <strong>5+</strong>
+                        </div>
+
+                        <div>
+                            <small>Clients coached</small>
+                            <strong>300+</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOOKING CARD -->
+                <div class="bookingCard">
+
+                    <span class="bookingLabel">
+                        READY TO FIND YOUR BALANCE?
+                    </span>
+
+                    <h2>
+                        Book a session with Sarah.
+                    </h2>
+
+                    <p>
+                        Start her sessions and take the first step
+                        towards feeling your best.
+                    </p>
+
+                    <a href="coachAvailability.html"
+                        class="availabilityButton">
+                        See availability
+                    </a>
+
+                    <a href="message.html" class="sidebarMessage">
+                        Message Sarah
+                    </a>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>© 2026 ELVA. A little care, every day.</p>
+
+        <nav>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Contact</a>
+        </nav>
+
+    </footer>
+
+</body>
+</html>

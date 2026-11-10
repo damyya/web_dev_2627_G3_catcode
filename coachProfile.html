@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Sarah Benali | ELVA</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/base.css">
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="coachProfile.css">
+
+</head>
+
+<body>
+
+    <!-- NAVBAR: SHARED ELVA TEMPLATE -->
+    <header class="site-header">
+
+        <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
+
+            <a class="navbar-brand brand" href="index.html">ELVA</a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                aria-controls="mainMenu" aria-expanded="false"
+                aria-label="Open menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainMenu">
+
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="workouts.html">Workouts</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="coachingHome.html">Coaching</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="progress.html">Progress</a>
+                    </li>
+
+                </ul>
+
+                <div class="nav-actions">
+
+                    <a class="nav-link" href="login.html">Log in</a>
+
+                    <a class="btn-orange btn-small" href="signup.html">
+                        Get started
+                    </a>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="page-wrap">
+
+        <!-- BACK LINK -->
+        <a href="browseCoaches.html" class="backLink">
+            <span aria-hidden="true">←</span>
+            Back to coaches
+        </a>
+
+
+        <!-- PROFILE HEADER -->
+        <section class="profileHeader">
+
+            <div class="profileMain">
+
+                <!-- COACH AVATAR -->
+                <div class="coachAvatar" aria-label="Sarah Benali initials">
+                    SB
+                </div>
+
+
+                <!-- COACH INFORMATION -->
+                <div class="profileInfo">
+
+                    <span class="coachLabel">
+                        CERTIFIED COACH
+                    </span>
+
+                    <h1>Sarah Benali</h1>
+
+
+                    <!-- RATING -->
+                    <div class="coachRating">
+
+                        <span class="star" aria-hidden="true">★</span>
+
+                        <strong>4.8</strong>
+
+                        <span class="reviewCount">
+                            (120 reviews)
+                        </span>
+
+                    </div>
+
+
+                    <!-- COACH TAGS -->
+                    <div class="coachTags">
+
+                        <span>Yoga</span>
+                        <span>Flexibility</span>
+                        <span>Mindfulness</span>
+
+                    </div>
+
+
+                    <!-- COACH DETAILS -->
+                    <div class="coachDetails">
+
+                        <p>
+                            <span class="detailIcon" aria-hidden="true">◉</span>
+                            Online sessions
+                        </p>
+
+                        <p>
+                            <span class="detailIcon" aria-hidden="true">◎</span>
+                            Speaks: English, French, Arabic
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE ACTIONS -->
+            <div class="profileActions">
+
+                <a href="bookSession.html" class="bookButton">
+                    Book a session
+                    <span aria-hidden="true">→</span>
+                </a>
+
+                <a href="message.html" class="messageButton">
+                    Message
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE NAVIGATION -->
+        <nav class="profileTabs" aria-label="Coach profile navigation">
+
+            <a href="#about" class="tab active" aria-current="page">
+                About
+            </a>
+
+            <a href="coachAvailability.html" class="tab">
+                Availability
+            </a>
+
+            <a href="coachReviews.html" class="tab">
+                Reviews
+            </a>
+
+        </nav>
+
+
+        <!-- ABOUT LAYOUT -->
+        <section class="aboutLayout" id="about">
+
+
+            <!-- LEFT COLUMN -->
+            <div class="aboutContent">
+
+
+                <!-- ABOUT ME -->
+                <article class="aboutSection aboutMe">
+
+                    <div class="sectionHeading">
+
+                        <span class="sectionIcon" aria-hidden="true">
+                            ✦
+                        </span>
+
+                        <h2>About me</h2>
+
+                    </div>
+
+                    <p>
+                        Certified yoga instructor with 5+ years of
+                        experience helping people build a stronger,
+                        healthier and more balanced life.
+
+                        I focus on body awareness, flexibility
+                        and mindfulness.
+                    </p>
+
+                </article>
+
+
+                <!-- CERTIFICATIONS -->
+                <article class="aboutSection certificationsSection">
+
+                    <div class="sectionHeading">
+
+                        <span class="sectionIcon" aria-hidden="true">
+                            ✧
+                        </span>
+
+                        <h2>Certifications</h2>
+
+                    </div>
+
+                    <ul class="certifications">
+
+                        <li>
+                            <span class="certificationCheck" aria-hidden="true">✓</span>
+
+                            <span>
+                                200h Yoga Teacher Training
+                                (Yoga Alliance)
+                            </span>
+                        </li>
+
+                        <li>
+                            <span class="certificationCheck" aria-hidden="true">✓</span>
+
+                            <span>
+                                Prenatal Yoga Certification
+                            </span>
+                        </li>
+
+                        <li>
+                            <span class="certificationCheck" aria-hidden="true">✓</span>
+
+                            <span>
+                                Mindfulness & Meditation Coaching
+                            </span>
+                        </li>
+
+                    </ul>
+
+                </article>
+
+
+                <!-- SPECIALTIES -->
+                <article class="aboutSection specialtiesSection">
+
+                    <div class="sectionHeading">
+
+                        <span class="sectionIcon" aria-hidden="true">
+                            ✧
+                        </span>
+
+                        <h2>Specialties</h2>
+
+                    </div>
+
+                    <div class="specialties">
+
+                        <span>Hatha Yoga</span>
+                        <span>Vinyasa</span>
+                        <span>Prenatal Yoga</span>
+                        <span>Meditation</span>
+                        <span>Flexibility</span>
+                        <span>Stress Relief</span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN / SIDEBAR -->
+            <aside class="profileSidebar">
+
+
+                <!-- COACH VISUAL -->
+                <div class="coachVisual">
+
+                    <div class="visualCircle"></div>
+
+                    <div class="visualContent">
+
+                        <span>ELVA</span>
+
+                        <p>Find your balance.</p>
+
+                    </div>
+
+                    <div class="visualDecoration visualDecorationOne"></div>
+                    <div class="visualDecoration visualDecorationTwo"></div>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="statsCard">
+
+                    <div class="stat">
+
+                        <strong>5+</strong>
+
+                        <span>Years of experience</span>
+
+                    </div>
+
+                    <div class="stat">
+
+                        <strong>300+</strong>
+
+                        <span>Clients coached</span>
+
+                    </div>
+
+                    <div class="stat">
+
+                        <strong>4.8</strong>
+
+                        <span>Average rating</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUOTE -->
+                <div class="quoteCard">
+
+                    <span class="quoteMark" aria-hidden="true">“</span>
+
+                    <p>
+                        Your journey doesn't have to be perfect.
+                        It just has to start.
+                    </p>
+
+                    <span class="quoteAuthor">
+                        Sarah Benali
+                    </span>
+
+                </div>
+
+
+                <!-- BOOKING REMINDER -->
+                <div class="bookingCard">
+
+                    <div class="bookingIcon" aria-hidden="true">
+                        ↗
+                    </div>
+
+                    <div class="bookingText">
+
+                        <h3>Ready to start?</h3>
+
+                        <p>
+                            Take the first step towards a healthier,
+                            more balanced you.
+                        </p>
+
+                    </div>
+
+                    <a href="bookSession.html" class="bookingLink">
+                        Book your session
+                    </a>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            &copy; 2026 ELVA. A little care, every day.
+        </p>
+
+        <nav aria-label="Footer navigation">
+
+            <a href="#">Privacy</a>
+
+            <a href="#">Terms</a>
+
+            <a href="#">Contact</a>
+
+        </nav>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP: MOBILE NAVBAR FUNCTIONALITY -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

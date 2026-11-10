@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>ELVA | Browse Coaches</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Shared fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Shared design -->
+    <link rel="stylesheet" href="css/base.css">
+
+    <!-- Page-specific design -->
+    <link rel="stylesheet" href="browseCoaches.css">
+</head>
+
+<body>
+
+    <!-- HEADER + NAVBAR -->
+    <header class="site-header">
+
+        <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
+
+            <a class="navbar-brand brand" href="index.html">ELVA</a>
+
+            <button class="navbar-toggler border-0 shadow-none"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainMenu"
+                aria-controls="mainMenu"
+                aria-expanded="false"
+                aria-label="Open menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainMenu">
+
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="workouts.html">Workouts</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="browseCoaches.html" aria-current="page">Coaching</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="progress.html">Progress</a>
+                    </li>
+
+                </ul>
+
+                <div class="nav-actions">
+
+                    <a class="nav-link" href="login.html">Login</a>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main class="page-wrap">
+
+        <!-- PAGE INTRO -->
+        <section class="pageIntro">
+
+            <span class="eyebrow">Online Coaching</span>
+
+            <h1 class="title-xl">
+                Find your coach.
+                <span class="accent">Find your balance.</span>
+            </h1>
+
+            <p class="introText text-soft">
+                Discover certified coaches, explore their specialities
+                and find the right support for your fitness journey.
+            </p>
+
+            <div class="introStats">
+
+                <div class="statCard">
+                    <small>COACHES</small>
+                    <strong>6+</strong>
+                </div>
+
+                <div class="statCard">
+                    <small>SESSIONS</small>
+                    <strong>1:1 Online</strong>
+                </div>
+
+                <div class="statCard">
+                    <small>FLEXIBILITY</small>
+                    <strong>Your schedule</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH AND FILTERS -->
+        <section class="finder">
+
+            <label class="srOnly" for="search">
+                Search coaches
+            </label>
+
+            <input
+                class="form-control searchBar"
+                id="search"
+                type="search"
+                placeholder="Search by name or speciality"
+            >
+
+            <div class="filters">
+
+                <select class="form-select filterSelect" aria-label="Filter by category">
+                    <option value="">Category</option>
+                    <option>Fitness</option>
+                    <option>Yoga</option>
+                    <option>Pilates</option>
+                    <option>Strength</option>
+                    <option>Cardio</option>
+                    <option>Nutrition</option>
+                </select>
+
+                <select class="form-select filterSelect" aria-label="Filter by availability">
+                    <option value="">Availability</option>
+                    <option>Today</option>
+                    <option>This week</option>
+                    <option>This weekend</option>
+                </select>
+
+                <select class="form-select filterSelect" aria-label="Filter by rating">
+                    <option value="">Rating</option>
+                    <option>5 stars</option>
+                    <option>4 stars and up</option>
+                    <option>3 stars and up</option>
+                </select>
+
+            </div>
+
+        </section>
+
+
+        <!-- COACH RESULTS -->
+        <section class="results">
+
+            <div class="resultsHeader">
+
+                <div>
+                    <span class="sectionLabel">YOUR NEXT STEP</span>
+                    <h2 class="title-md">Meet our coaches</h2>
+                </div>
+
+                <span class="coachCount">6 coaches</span>
+
+            </div>
+
+
+            <ul class="coachList">
+
+                <!-- COACH 1 -->
+                <li>
+                    <article class="coachCard card-glass lift">
+
+                        <div class="coachTop">
+
+                            <div class="coachPhoto">SM</div>
+
+                            <div class="coachInfo">
+                                <h3>Sarah M.</h3>
+                                <span class="specialty">Yoga</span>
+
+                                <p class="rating" aria-label="Rated 5 out of 5">
+                                    <span>★★★★★</span>
+                                    <small>5.0</small>
+                                </p>
+                            </div>
+
+                            <input class="favInput srOnly" type="checkbox" id="fav1">
+
+                            <label class="favBtn" for="fav1">
+                                <span class="srOnly">Add Sarah to favourites</span>
+                                ♡
+                            </label>
+
+                        </div>
+
+                        <p class="bio">
+                            Gentle, steady sessions to build flexibility and calm.
+                        </p>
+
+                        <div class="coachMeta">
+                            <span>◉ Online sessions</span>
+                            <span class="tag tag-ok">Available this week</span>
+                        </div>
+
+                        <div class="cardBottom">
+
+                            <div class="price">
+                                <small>Starting from</small>
+                                <strong>$25 <span>/ session</span></strong>
+                            </div>
+
+                            <div class="coachActions">
+                                <a href="coachProfile.html" class="btn-line btn-small profileBtn">Profile</a>
+                                <a href="bookSession.html" class="btn-orange btn-small bookBtn">Book</a>
+                            </div>
+
+                        </div>
+
+                    </article>
+                </li>
+
+
+                <!-- COACH 2 -->
+                <li>
+                    <article class="coachCard card-glass lift">
+
+                        <div class="coachTop">
+
+                            <div class="coachPhoto blueAvatar">KB</div>
+
+                            <div class="coachInfo">
+                                <h3>Karim B.</h3>
+                                <span class="specialty">Strength</span>
+
+                                <p class="rating" aria-label="Rated 4 out of 5">
+                                    <span>★★★★☆</span>
+                                    <small>4.8</small>
+                                </p>
+                            </div>
+
+                            <input class="favInput srOnly" type="checkbox" id="fav2">
+
+                            <label class="favBtn" for="fav2">
+                                <span class="srOnly">Add Karim to favourites</span>
+                                ♡
+                            </label>
+
+                        </div>
+
+                        <p class="bio">
+                            Progressive strength plans for beginners and beyond.
+                        </p>
+
+                        <div class="coachMeta">
+                            <span>◉ Online sessions</span>
+                            <span class="tag tag-ok">Available today</span>
+                        </div>
+
+                        <div class="cardBottom">
+
+                            <div class="price">
+                                <small>Starting from</small>
+                                <strong>$30 <span>/ session</span></strong>
+                            </div>
+
+                            <div class="coachActions">
+                                <a href="coachProfile.html" class="btn-line btn-small profileBtn">Profile</a>
+                                <a href="bookSession.html" class="btn-orange btn-small bookBtn">Book</a>
+                            </div>
+
+                        </div>
+
+                    </article>
+                </li>
+
+
+                <!-- COACH 3 -->
+                <li>
+                    <article class="coachCard card-glass lift">
+
+                        <div class="coachTop">
+
+                            <div class="coachPhoto orangeAvatar">LA</div>
+
+                            <div class="coachInfo">
+                                <h3>Lina A.</h3>
+                                <span class="specialty">Pilates</span>
+
+                                <p class="rating" aria-label="Rated 5 out of 5">
+                                    <span>★★★★★</span>
+                                    <small>5.0</small>
+                                </p>
+                            </div>
+
+                            <input class="favInput srOnly" type="checkbox" id="fav3">
+
+                            <label class="favBtn" for="fav3">
+                                <span class="srOnly">Add Lina to favourites</span>
+                                ♡
+                            </label>
+
+                        </div>
+
+                        <p class="bio">
+                            Core-focused sessions with clear, careful guidance.
+                        </p>
+
+                        <div class="coachMeta">
+                            <span>◉ Online sessions</span>
+                            <span class="tag tag-ok">Available this week</span>
+                        </div>
+
+                        <div class="cardBottom">
+
+                            <div class="price">
+                                <small>Starting from</small>
+                                <strong>$28 <span>/ session</span></strong>
+                            </div>
+
+                            <div class="coachActions">
+                                <a href="coachProfile.html" class="btn-line btn-small profileBtn">Profile</a>
+                                <a href="bookSession.html" class="btn-orange btn-small bookBtn">Book</a>
+                            </div>
+
+                        </div>
+
+                    </article>
+                </li>
+
+
+                <!-- COACH 4 -->
+                <li>
+                    <article class="coachCard card-glass lift">
+
+                        <div class="coachTop">
+
+                            <div class="coachPhoto blueAvatar">YD</div>
+
+                            <div class="coachInfo">
+                                <h3>Yanis D.</h3>
+                                <span class="specialty">Cardio</span>
+
+                                <p class="rating" aria-label="Rated 4 out of 5">
+                                    <span>★★★★☆</span>
+                                    <small>4.7</small>
+                                </p>
+                            </div>
+
+                            <input class="favInput srOnly" type="checkbox" id="fav4">
+
+                            <label class="favBtn" for="fav4">
+                                <span class="srOnly">Add Yanis to favourites</span>
+                                ♡
+                            </label>
+
+                        </div>
+
+                        <p class="bio">
+                            Energetic plans to build stamina and keep you moving.
+                        </p>
+
+                        <div class="coachMeta">
+                            <span>◉ Online sessions</span>
+                            <span class="tag tag-wait">Available this weekend</span>
+                        </div>
+
+                        <div class="cardBottom">
+
+                            <div class="price">
+                                <small>Starting from</small>
+                                <strong>$22 <span>/ session</span></strong>
+                            </div>
+
+                            <div class="coachActions">
+                                <a href="coachProfile.html" class="btn-line btn-small profileBtn">Profile</a>
+                                <a href="bookSession.html" class="btn-orange btn-small bookBtn">Book</a>
+                            </div>
+
+                        </div>
+
+                    </article>
+                </li>
+
+
+                <!-- COACH 5 -->
+                <li>
+                    <article class="coachCard card-glass lift">
+
+                        <div class="coachTop">
+
+                            <div class="coachPhoto orangeAvatar">AH</div>
+
+                            <div class="coachInfo">
+                                <h3>Amel H.</h3>
+                                <span class="specialty">Nutrition</span>
+
+                                <p class="rating" aria-label="Rated 5 out of 5">
+                                    <span>★★★★★</span>
+                                    <small>5.0</small>
+                                </p>
+                            </div>
+
+                            <input class="favInput srOnly" type="checkbox" id="fav5">
+
+                            <label class="favBtn" for="fav5">
+                                <span class="srOnly">Add Amel to favourites</span>
+                                ♡
+                            </label>
+
+                        </div>
+
+                        <p class="bio">
+                            Simple, realistic meal habits that support your training.
+                        </p>
+
+                        <div class="coachMeta">
+                            <span>◉ Online sessions</span>
+                            <span class="tag tag-ok">Available today</span>
+                        </div>
+
+                        <div class="cardBottom">
+
+                            <div class="price">
+                                <small>Starting from</small>
+                                <strong>$35 <span>/ session</span></strong>
+                            </div>
+
+                            <div class="coachActions">
+                                <a href="coachProfile.html" class="btn-line btn-small profileBtn">Profile</a>
+                                <a href="bookSession.html" class="btn-orange btn-small bookBtn">Book</a>
+                            </div>
+
+                        </div>
+
+                    </article>
+                </li>
+
+
+                <!-- COACH 6 -->
+                <li>
+                    <article class="coachCard card-glass lift">
+
+                        <div class="coachTop">
+
+                            <div class="coachPhoto">NK</div>
+
+                            <div class="coachInfo">
+                                <h3>Nour K.</h3>
+                                <span class="specialty">Fitness</span>
+
+                                <p class="rating" aria-label="Rated 4 out of 5">
+                                    <span>★★★★☆</span>
+                                    <small>4.8</small>
+                                </p>
+                            </div>
+
+                            <input class="favInput srOnly" type="checkbox" id="fav6">
+
+                            <label class="favBtn" for="fav6">
+                                <span class="srOnly">Add Nour to favourites</span>
+                                ♡
+                            </label>
+
+                        </div>
+
+                        <p class="bio">
+                            All-round coaching shaped around your goals and schedule.
+                        </p>
+
+                        <div class="coachMeta">
+                            <span>◉ Online sessions</span>
+                            <span class="tag tag-ok">Available this week</span>
+                        </div>
+
+                        <div class="cardBottom">
+
+                            <div class="price">
+                                <small>Starting from</small>
+                                <strong>$27 <span>/ session</span></strong>
+                            </div>
+
+                            <div class="coachActions">
+                                <a href="coachProfile.html" class="btn-line btn-small profileBtn">Profile</a>
+                                <a href="bookSession.html" class="btn-orange btn-small bookBtn">Book</a>
+                            </div>
+
+                        </div>
+
+                    </article>
+                </li>
+
+            </ul>
+
+
+            <button type="button" class="btn-line moreButton">
+                Show more coaches
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- SHARED FOOTER -->
+    <footer class="site-footer">
+
+        <div class="footer-inner">
+
+            <span>© 2026 ELVA. A little care, every day.</span>
+
+            <span>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="contact.html">Contact us</a>
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
