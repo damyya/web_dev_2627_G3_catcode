@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- elva | settings -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELVA | Admin Settings</title>
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/basics.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/Admin.css">
+
+</head>
+
+<body id="settingsPage">
+    <div class="admin-shell">
+
+        <!-- sidebar (slides in on phones) -->
+        <div class="admin-side" id="adminMenu">
+            <button type="button" class="side-close" onclick="toggleMenu('adminMenu')">×</button>
+            <a class="brand" href="Admin_Dashboard.html">ELVA</a>
+            <div class="snav">
+                <a href="Admin_Dashboard.html"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Dashboard</a>
+                <a href="Admin_Users.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Users</a>
+                <a href="Admin_Coaches.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Coaches</a>
+                <a href="Admin_Applications.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Applications</a>
+                <a href="Admin_Reports.html"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Reports</a>
+                <a href="Admin_Settings.html" class="on"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</a>
+            </div>
+            <div class="help">Need a hand?<a href="Admin_Settings.html">Help Center</a></div>
+        </div>
+        <div class="content">
+
+            <!-- top bar, phones only -->
+            <div class="mobile-bar">
+                <a class="brand" href="Admin_Dashboard.html">ELVA</a>
+                <button type="button" onclick="toggleMenu('adminMenu')">☰</button>
+            </div>
+            <main>
+
+                <!-- admin label + profile -->
+                <div class="atop">
+                    <span class="tag tag-ok apill">✓ Admin access</span>
+                    <div class="pchip"><span class="avatar">EA</span><div><b>ELVA Admin</b><small>Admin</small></div></div>
+                </div>
+                <h1 class="title-lg">Platform <span class="accent">settings.</span></h1>
+                <p class="text-soft page-sub">Contact details and platform rules.</p>
+
+                <!-- settings form: for now it only validates and shows a message, nothing is saved (no database yet) -->
+                <form class="equal-cols" id="settingsForm" onsubmit="showToast('Settings saved'); return false;">
+                    <div class="card-white">
+                        <div class="form-row"><label class="form-label" for="adminEmail">Admin email</label><input class="form-control" type="email" id="adminEmail" value="admin@elva.com" required></div>
+                        <div class="form-row"><label class="form-label" for="supportEmail">Support email</label><input class="form-control" type="email" id="supportEmail" value="support@elva.com" required></div>
+                    </div>
+                    <div class="card-white">
+                        <div class="form-row"><label class="form-label" for="newPassword">New password</label><input class="form-control" type="password" id="newPassword" minlength="8" placeholder="Leave empty to keep current"></div>
+                        <label class="check"><input type="checkbox" id="acceptCoaches" checked> Accept new coach applications</label>
+                        <label class="check"><input type="checkbox" id="notifyUrgent" checked> Email me about urgent reports</label>
+                        <button class="btn-orange" type="submit" style="margin-top:24px">Save changes</button>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+    <script src="../js/common.js"></script>
+    <script src="../js/Admin.js"></script>
+</body>
+</html>

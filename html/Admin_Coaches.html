@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELVA | Admin Coaches</title>
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/basics.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/Admin.css">
+
+</head>
+
+<body id="coachesPage">
+    <div class="admin-shell">
+
+        <!-- sidebar (slides in on phones) -->
+        <div class="admin-side" id="adminMenu">
+            <button type="button" class="side-close" onclick="toggleMenu('adminMenu')">×</button>
+            <a class="brand" href="Admin_Dashboard.html">ELVA</a>
+            <div class="snav">
+                <a href="Admin_Dashboard.html"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Dashboard</a>
+                <a href="Admin_Users.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Users</a>
+                <a href="Admin_Coaches.html" class="on"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Coaches</a>
+                <a href="Admin_Applications.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Applications</a>
+                <a href="Admin_Reports.html"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Reports</a>
+                <a href="Admin_Settings.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</a>
+            </div>
+            <div class="help">Need a hand?<a href="Admin_Settings.html">Help Center</a></div>
+        </div>
+        <div class="content">
+
+            <!-- top bar, phones only -->
+            <div class="mobile-bar">
+                <a class="brand" href="Admin_Dashboard.html">ELVA</a>
+                <button type="button" onclick="toggleMenu('adminMenu')">☰</button>
+            </div>
+            <main>
+
+                <!-- admin label + profile -->
+                <div class="atop">
+                    <span class="tag tag-ok apill">✓ Admin access</span>
+                    <div class="pchip"><span class="avatar">EA</span><div><b>ELVA Admin</b><small>Admin</small></div></div>
+                </div>
+                <h1 class="title-lg"><span class="accent">coaches.</span></h1>
+                <p class="text-soft page-sub">Review certifications and manage access.</p>
+
+                <!-- stat cards -->
+                <div class="stats">
+                    <div class="card-white"><span class="lbl">Total coaches</span><b>47</b></div>
+                    <div class="card-white"><span class="lbl">Verified</span><b>42</b></div>
+                    <div class="card-white"><span class="lbl">Pending</span><b>2</b></div>
+                    <div class="card-white"><span class="lbl">Rejected</span><b>3</b></div>
+                </div>
+
+                <!-- search + filter -->
+                <div class="card-white filters">
+                    <input class="form-control" type="text" id="search" placeholder="Search coach">
+                    <select class="form-select" id="statusFilter">
+                        <option value="">All statuses</option>
+                        <option value="active">Verified</option>
+                        <option value="revoked">Revoked</option>
+                    </select>
+                </div>
+
+                <!-- list coaches -->
+                <div class="card-white">
+                    <div id="rows">
+                        <div class="arow">
+                            <span class="avatar">AB</span>
+                            <div class="grow"><b>Amina Belkacem</b><div class="sub">Strength · certifications reviewed</div></div>
+                            <span class="tag tag-ok">Active</span>
+                            <div class="acts">
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mCoachView')">Profile</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mCoachRevoke')">Revoke</button>
+                            </div>
+                        </div>
+                        <div class="arow">
+                            <span class="avatar">KB</span>
+                            <div class="grow"><b>Karim Boudiaf</b><div class="sub">Mobility · certifications reviewed</div></div>
+                            <span class="tag tag-ok">Active</span>
+                            <div class="acts">
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mCoachView')">Profile</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mCoachRevoke')">Revoke</button>
+                            </div>
+                        </div>
+                        <div class="arow">
+                            <span class="avatar">NF</span>
+                            <div class="grow"><b>Nadia Ferhat</b><div class="sub">Weight loss · certifications reviewed</div></div>
+                            <span class="tag tag-ok">Active</span>
+                            <div class="acts">
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mCoachView')">Profile</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mCoachRevoke')">Revoke</button>
+                            </div>
+                        </div>
+                        <div class="arow">
+                            <span class="avatar">SB</span>
+                            <div class="grow"><b>Samir Bensalem</b><div class="sub">Cardio · certifications reviewed</div></div>
+                            <span class="tag tag-bad">Revoked</span>
+                            <div class="acts">
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mCoachView')">Profile</button>
+                                <button type="button" class="btn-line btn-small">Restore</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="empty" id="emptyState">No results match your search.</div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- popups -->
+    <div class="modal" id="mCoachView">
+        <div class="modal-box">
+            <div class="modal-head"><h2 class="modal-title">Coach profile</h2><button type="button" class="modal-close" onclick="closeModal('mCoachView')">×</button></div>
+            <div>
+                <p><b id="viewCoachName">Amina Belkacem</b></p>
+                <p class="text-soft"><span id="viewCoachSpecialty">Strength</span> · <span id="viewCoachEmail">amina@mail.com</span><br>Certifications reviewed</p>
+                <div class="modal-foot">
+                    <button type="button" class="btn-navy btn-small" onclick="closeModal('mCoachView')">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="mCoachRevoke">
+        <div class="modal-box">
+            <div class="modal-head"><h2 class="modal-title">Revoke verification?</h2><button type="button" class="modal-close" onclick="closeModal('mCoachRevoke')">×</button></div>
+            <div>
+                <p class="text-soft">The coach will no longer appear as verified.</p>
+                <div class="modal-foot">
+                    <button type="button" class="btn-line btn-small" onclick="closeModal('mCoachRevoke')">Cancel</button>
+                    <button type="button" class="btn-orange btn-small" onclick="closeModal('mCoachRevoke')">Revoke</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+    <script src="../js/common.js"></script>
+    <script src="../js/Admin.js"></script>
+</body>
+</html>
