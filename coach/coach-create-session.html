@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELVA | Create a session</title>
+
+    <!-- 1. Bootstrap CSS (first, so our CSS can override it) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 2. Fonts: Manrope (text) + Playfair Display (logo only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- 3. Shared CSS, then the sidebar layout of the coach pages, then this page's CSS (last).
+            This page is in coach/, so every path starts with ../ -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/coach-layout.css">
+    <link rel="stylesheet" href="../css/coach-create-session.css">
+</head>
+
+<body>
+    <div class="coach-shell">
+
+        <!-- ===== SIDEBAR (same on all coach pages: only the "active" link changes) ===== -->
+        <!-- offcanvas-lg: a normal sidebar on big screens, slides in from the left on small screens -->
+        <aside class="sidebar offcanvas-lg offcanvas-start" id="sideMenu" tabindex="-1" aria-label="Main menu">
+            <div class="sidebar-inner">
+                <div class="d-flex align-items-start justify-content-between">
+                    <a class="side-brand" href="coach-dashboard.html">ELVA</a>
+                    <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas"
+                        data-bs-target="#sideMenu" aria-label="Close menu"></button>
+                </div>
+
+                <nav class="side-nav">
+                    <a class="side-link" href="coach-dashboard.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Dashboard</a>
+                    <a class="side-link active" href="coach-sessions.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Sessions</a>
+                    <a class="side-link" href="coach-clients.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.3"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.4a3.2 3.2 0 0 1 0 6.2M18 14.4c1.7.6 2.7 2 3 4.6"/></svg>Clients</a>
+                    <a class="side-link" href="coach-profile.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.8 3.4-5.8 7-5.8s6.2 2 7 5.8"/></svg>My Profile</a>
+                    <a class="side-link" href="coach-settings.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>Settings</a>
+                </nav>
+
+                <div class="side-help">
+                    <p class="side-help-title">Need a hand?</p>
+                    <p class="side-help-text">Questions about sessions or payments?</p>
+                    <a href="#">Help Center</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== CONTENT ===== -->
+        <main class="coach-main">
+
+            <!-- TOP BAR -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="btn-menu d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sideMenu"
+                        aria-controls="sideMenu" aria-label="Open menu">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu
+                    </button>
+                    <span class="chip-approved d-none d-md-inline-flex">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Approved coach account
+                    </span>
+                </div>
+
+                <div class="topbar-right">
+                    <!-- Bell: opens a small list of recent news -->
+                    <div class="dropdown">
+                        <button class="icon-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                            aria-label="Notifications">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="notif-dot"></span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end notif-menu">
+                            <div class="notif-item"><p class="notif-title">Meriem booked a session</p><p class="notif-sub">HIIT Fat Burn · Tue, Nov 17 · paid · 2 hours ago</p></div>
+                            <div class="notif-item"><p class="notif-title">Karim asks for another date</p><p class="notif-sub">Answer him from your dashboard · 1 day ago</p></div>
+                            <div class="notif-item"><p class="notif-title">Payout sent</p><p class="notif-sub">ELVA paid you for the session with Lina · Nov 3</p></div>
+                        </div>
+                    </div>
+                    <a href="coach-profile.html" class="user-chip">
+                        <span class="user-avatar">AB</span>
+                        <span class="user-text">
+                            <span class="user-name">Amina Belkacem</span>
+                            <span class="user-role">Coach</span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ===== TITLE + BACK BUTTON ===== -->
+            <div class="dash-head">
+                <!-- "Back" goes to the page the coach came from (dashboard or sessions): see the JS -->
+                <a href="coach-sessions.html" class="btn-line btn-back" id="backBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back
+                </a>
+                <h1 class="dash-title" id="pageTitle">Create a session</h1>
+                <p class="dash-sub" id="pageSub">4 short steps. Clients book it from your profile once it is published.</p>
+            </div>
+
+            <!-- ===== STEPS BAR (the circles turn green when a step is complete) ===== -->
+            <nav class="steps" id="steps" aria-label="Steps">
+                <a href="#sec1" class="step" data-step="1"><span class="step-dot">1</span><span class="step-text">Basics</span></a>
+                <span class="step-line"></span>
+                <a href="#sec2" class="step" data-step="2"><span class="step-dot">2</span><span class="step-text">Description</span></a>
+                <span class="step-line"></span>
+                <a href="#sec3" class="step" data-step="3"><span class="step-dot">3</span><span class="step-text">Duration and price</span></a>
+                <span class="step-line"></span>
+                <a href="#sec4" class="step" data-step="4"><span class="step-dot">4</span><span class="step-text">Availability</span></a>
+            </nav>
+
+            <div class="create-grid" id="createGrid">
+
+                <!-- ===== THE FORM: 3 cards ===== -->
+                <form class="create-form" id="sessionForm" novalidate>
+
+                    <section class="form-card" id="sec1" data-card="1">
+                        <h2 class="form-title">Basics</h2>
+                        <p class="form-step">Step 1 of 4</p>
+
+                        <div class="field">
+                            <label class="field-label" for="title">Title</label>
+                            <input type="text" id="title" class="field-input" maxlength="60" placeholder="Ex: Full-Body Strength Foundations" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <span class="field-label" id="kindLabel">Type</span>
+                            <div class="choices" role="radiogroup" aria-labelledby="kindLabel">
+                            <label class="choice"><input type="radio" name="kind" value="Strength"><span>Strength</span></label>
+                            <label class="choice"><input type="radio" name="kind" value="Cardio"><span>Cardio</span></label>
+                            <label class="choice"><input type="radio" name="kind" value="Mobility"><span>Mobility</span></label>
+                            <label class="choice"><input type="radio" name="kind" value="Core"><span>Core</span></label>
+                            <label class="choice"><input type="radio" name="kind" value="Yoga"><span>Yoga</span></label>
+                            <label class="choice"><input type="radio" name="kind" value="Other"><span>Other</span></label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <span class="field-label" id="levelLabel">Level</span>
+                            <div class="choices" role="radiogroup" aria-labelledby="levelLabel">
+                            <label class="choice"><input type="radio" name="level" value="Beginner"><span>Beginner</span></label>
+                            <label class="choice"><input type="radio" name="level" value="All levels" checked><span>All levels</span></label>
+                            <label class="choice"><input type="radio" name="level" value="Advanced"><span>Advanced</span></label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="form-card" id="sec2" data-card="2">
+                        <h2 class="form-title">Description</h2>
+                        <p class="form-step">Step 2 of 4</p>
+
+                        <div class="field">
+                            <label class="field-label" for="description">Description</label>
+                            <textarea id="description" class="field-input field-area" maxlength="400" rows="4" placeholder="What will the client do? What should they prepare?"></textarea>
+                            <p class="field-hint"><span id="descHint">At least 15 characters.</span><span id="descCount" class="field-count">0/400</span></p>
+                        </div>
+                    </section>
+
+                    <section class="form-card" id="sec3" data-card="3">
+                        <h2 class="form-title">Duration and price</h2>
+                        <p class="form-step">Step 3 of 4</p>
+
+                        <div class="field">
+                            <span class="field-label" id="minLabel">Duration</span>
+                            <div class="choices" role="radiogroup" aria-labelledby="minLabel">
+                            <label class="choice"><input type="radio" name="minutes" value="30"><span>30 min</span></label>
+                            <label class="choice"><input type="radio" name="minutes" value="45"><span>45 min</span></label>
+                            <label class="choice"><input type="radio" name="minutes" value="60" checked><span>60 min</span></label>
+                            <label class="choice"><input type="radio" name="minutes" value="90"><span>90 min</span></label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label class="field-label" for="price">Price</label>
+                            <div class="price-box">
+                                <input type="number" id="price" class="field-input" min="500" max="100000" step="100" inputmode="numeric" placeholder="6000">
+                                <span class="price-unit">DA</span>
+                            </div>
+                            <p class="field-hint" id="priceHint">The price the client pays. Between 500 and 100,000 DA.</p>
+                        </div>
+                    </section>
+                    <section class="form-card" id="sec4" data-card="4">
+                        <h2 class="form-title">Availability</h2>
+                        <p class="form-step">Step 4 of 4</p>
+
+                        <!-- 7 rows (Monday to Sunday), written by the JS -->
+                        <div class="schedule" id="scheduleRows"></div>
+                        <p class="schedule-note">These times repeat every week. Clients see the next 4 weeks and can book a free time. A booked time disappears for others.</p>
+                    </section>
+                </form>
+
+                <!-- ===== SUMMARY (follows you when you scroll on a big screen) ===== -->
+                <aside class="create-side">
+                    <section class="summary-card">
+                        <h2 class="summary-title">Summary</h2>
+                        <div class="money-box">
+                            <div class="money-row"><span>Client pays</span><span id="payPrice">0 DA</span></div>
+                            <div class="money-row"><span>ELVA commission (15%)</span><span id="payCut">- 0 DA</span></div>
+                            <div class="money-row money-total"><span>You receive</span><span id="payMine">0 DA</span></div>
+                        </div>
+                        <ul class="check-list" id="checkList">
+                            <li data-check="1"><span class="check-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Basics</li>
+                            <li data-check="2"><span class="check-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Description</li>
+                            <li data-check="3"><span class="check-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Duration and price</li>
+                            <li data-check="4"><span class="check-dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Availability</li>
+                        </ul>
+                        <p class="slot-count" id="slotCount"></p>
+                        <button type="button" class="btn-orange btn-publish" id="publishBtn" disabled>Publish session</button>
+                        <p class="publish-hint" id="publishHint">Complete the 4 steps to publish.</p>
+                    </section>
+                    <p class="info-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3z"/></svg>
+                        One-to-one video session, held on ELVA. The client gets the link after booking.
+                    </p>
+                </aside>
+            </div>
+
+            <!-- ===== SUCCESS MESSAGE (shown after publishing, written by the JS) ===== -->
+            <section class="done-card" id="doneCard" hidden></section>
+
+        </main>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="../js/coach-common.js"></script>
+    <script src="../js/coach-create-session.js"></script>
+</body>
+
+</html>
