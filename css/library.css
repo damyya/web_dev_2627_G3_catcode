@@ -1,8 +1,8 @@
 /* ELVA | workout-library.css (page only: client/workout-library.html) */
- 
+
 .filter-chips { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 22px; }
 .filter-chips .chip { padding: 13px 22px; font-size: 16px; }
- 
+
 /* search + 3 selects in one white card */
 .search-card {
     display: flex;
@@ -14,7 +14,7 @@
 }
 .search-card .search-input { flex: 1 1 280px; width: auto; }
 .search-card .form-select { flex: 0 1 auto; width: auto; min-width: 140px; color: var(--muted); }
- 
+
 /* exercise cards */
 .exercise-grid {
     display: grid;
@@ -23,7 +23,7 @@
 }
 .exercise-card { padding: 16px 16px 18px; border-radius: 28px; }
 .exercise-card[hidden] { display: none; }
- 
+
 .exercise-thumb {
     display: flex;
     align-items: center;
@@ -37,8 +37,12 @@
 }
 .exercise-name { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -.01em; }
 .exercise-muscles { margin: 2px 0 8px; color: var(--muted); font-size: 16px; }
- 
+
 @media (max-width: 575.98px) {
     .search-card { padding: 18px; }
     .search-card .form-select { flex: 1 1 140px; }
 }
+
+/* layout without sidebar (the navbar itself is in nav-bar.css) */
+.app-shell { display: block; min-height: 100vh; }
+.app-main { margin: 0 auto; width: 100%; max-width: 1240px; padding: 32px 16px 56px; }

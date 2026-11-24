@@ -15,53 +15,46 @@
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
         rel="stylesheet">
 
-    <!-- Icons used in the sidebar and on this page -->
+    <!-- Icons used in the top bar and on this page -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-    <!-- 3. Shared CSS, sidebar/top bar CSS (client.css), then YOUR page CSS (last) -->
+    <!-- 3. Shared CSS, client CSS, then YOUR page CSS (last) -->
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/client.css">
     <link rel="stylesheet" href="css/mycoach.css">
+    <link rel="stylesheet" href="user-damya-farah/navbar.css">
 </head>
 
 <body>
     <div class="app-shell">
 
-        <!-- ===== SIDEBAR (same on every client page, only the "active" link changes) ===== -->
-        <aside class="sidebar">
-            <a class="brand" href="dashboard.html">ELVA</a>
-            <nav class="side-nav" aria-label="Client menu">
-                <a class="side-link" href="dashboard.html"><i class="bi bi-grid"></i>Dashboard</a>
-                <a class="side-link" href="library.html"><i class="bi bi-activity"></i>Workout Library</a>
-                <a class="side-link" href="my-progress.html"><i class="bi bi-bar-chart"></i>My Progress</a>
-                <a class="side-link" href="nutrition.html"><i class="bi bi-droplet"></i>Nutrition Tracker</a>
-                <a class="side-link active" href="mycoach.html" aria-current="page"><i class="bi bi-person"></i>My Coach</a>
-                <a class="side-link" href="session.html"><i class="bi bi-calendar3"></i>My Sessions</a>
-                <a class="side-link" href="profile.html"><i class="bi bi-person"></i>Profile</a>
-            </nav>
-            <div class="help-box">
-                <strong>Need a hand?</strong>
-                <a href="contact.html">Help Center</a>
-            </div>
-        </aside>
+        <!-- ===== TOP NAVBAR (same on every client page, only the "active" link changes) ===== -->
+       <!-- ===== NAVBAR: copy from here ===== -->
+     <header class="topnav">
+        <a class="brand" href="index.html" aria-label="ELVA home">elva<span>.</span></a>
+
+        <nav class="top-links" aria-label="Main menu">
+            <a class="top-link" href="dashboard.html">Home</a>
+            <a class="top-link" href="library.html">Workouts</a>
+            <a class="top-link active" href="coaching.html">Coaching</a>
+            <a class="top-link" href="mycoach.html">My Coach</a>
+            <a class="top-link" href="nutrition.html">nutrition</a>
+              <a class="top-link" href="session.html">my sessions </a>
+        </nav>
+
+        <div class="topnav-right">
+            <a class="icon-btn" href="notifications.html" aria-label="Notifications">
+                <i class="bi bi-bell"></i><span class="dot"></span>
+            </a>
+            <a class="avatar" href="profile.html" aria-label="Open my profile">DB</a>
+        </div>
+    </header>
 
         <!-- ===== MAIN ===== -->
         <main class="app-main">
-            <!-- top bar (same on every client page) -->
+            <!-- account badge (kept from the original topbar) -->
             <div class="topbar">
                 <span class="tag tag-ok account-badge">✓ Client account</span>
-                <div class="topbar-right">
-                    <a class="icon-btn" href="session.html" aria-label="My sessions">
-                        <i class="bi bi-calendar3"></i><span class="dot"></span>
-                    </a>
-                    <a class="user-pill" href="profile.html" aria-label="Open my profile">
-                        <span class="avatar">SM</span>
-                        <div>
-                            <div class="user-name">Sofiane Meziane</div>
-                            <div class="user-role">Client</div>
-                        </div>
-                    </a>
-                </div>
             </div>
 
             <h1 class="title-xl">My <span class="accent">coach.</span></h1>
