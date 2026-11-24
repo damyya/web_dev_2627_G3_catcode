@@ -1,3 +1,9 @@
+/* =========================================================
+   ELVA | COACH REVIEWS PAGE
+   Page-specific styling.
+   Fonts, background, navbar base and layout come from base.css.
+   ========================================================= */
+
 
 /* =========================
    1. COLORS
@@ -38,29 +44,6 @@ html {
     scroll-behavior: smooth;
 }
 
-body {
-    margin: 0;
-    /* padding: 16px; */
-
-    /* width: 100%; */
-    /* max-width: 1248px; */
-
-    /* margin-inline: auto; */
-
-    /* min-height: 100vh; */
-
-    font-family: 'Manrope', sans-serif;
-
-    background: linear-gradient(
-        145deg,
-        #EEF3F8,
-        #E5EDF5 65%,
-        #E5F0EB
-    );
-
-    color: var(--text);
-}
-
 a {
     color: inherit;
     text-decoration: none;
@@ -73,160 +56,101 @@ button {
 
 
 /* =========================
-   3. SHARED ELVA NAVBAR
+   3. NAVBAR ADDITIONS (same as coach profile page)
 ========================= */
 
-.site-header {
-    width: 100%;
-    margin-bottom: 25px;
+/* Menu links: orange on hover */
+.site-nav .nav-link:hover {
+    color: #e8702a;
 }
 
-.site-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 12px;
-    width: 100%;
-    padding: 12px 20px;
-
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 25px;
-
-    background: linear-gradient(
-        110deg,
-        var(--navy),
-        var(--navy-light)
-    );
-
-    box-shadow: 0 7px 22px rgba(18,30,60,0.14);
-}
-
-/* Brand */
-
-.site-nav .brand {
-    color: var(--white);
-
-    font-family: 'Playfair Display', serif;
-
-    font-size: 1.2rem;
-    font-weight: 700;
-
-    letter-spacing: 1px;
-    white-space: nowrap;
-    text-decoration: none;
-}
-
-/* Navigation links */
-
-.site-nav .navbar-collapse {
-    align-items: center;
-}
-
-.site-nav .navbar-nav {
+.nav-actions {
     display: flex;
     align-items: center;
-
-    gap: 12px;
-
-    margin: 0 auto;
+    gap: 14px;
 }
 
-.site-nav .nav-link {
-    padding: 8px 14px;
-
-    border-radius: 20px;
-
-    color: #D9E0ED;
-
-    font-size: 0.82rem;
-    font-weight: 600;
-
-    text-decoration: none;
-
-    transition: 0.2s ease;
-}
-
-.site-nav .nav-link:hover,
-.site-nav .nav-link.active {
-    color: var(--orange-hover);
-}
-
-/* Right-side actions */
-
-.site-nav .nav-actions {
+/* Avatar */
+.nav-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    color: #16224a;
+    border: 2px solid transparent;
     display: flex;
     align-items: center;
-
-    gap: 12px;
-
-    margin-left: auto;
-}
-
-.site-nav .nav-actions .nav-link {
-    padding: 8px 12px;
-}
-
-/* Get started button */
-
-.site-nav .btn-orange {
-    display: inline-flex;
     justify-content: center;
-    align-items: center;
-
-    padding: 8px 16px;
-
-    border: none;
-    border-radius: 20px;
-
-    background-color: var(--orange);
-    color: var(--navy);
-
-    font-size: 0.78rem;
-    font-weight: 800;
-
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
     text-decoration: none;
-    white-space: nowrap;
-
-    transition: 0.2s ease;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.site-nav .btn-orange:hover {
-    background-color: var(--orange-hover);
-    color: var(--navy);
+.nav-avatar:hover {
+    color: #e8702a;
+    border-color: #e8702a;
+    transform: scale(1.06);
+    box-shadow: 0 0 0 3px rgba(232, 112, 42, 0.35);
 }
 
-/* Mobile toggler */
-
-.site-nav .navbar-toggler {
-    border: none;
-    box-shadow: none;
+/* Notification bell */
+.nav-notif {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    transition: color 0.2s ease;
 }
 
-.site-nav .navbar-toggler:focus {
-    box-shadow: none;
+.nav-notif:hover {
+    color: #e8702a;
 }
 
+.notif-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    background: #e8702a;
+    border-radius: 50%;
+    border: 2px solid #16224a;
+}
+
+/* Logo */
+.brand {
+    font-family: 'Quicksand', 'Nunito', Arial, sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    text-transform: none;
+    color: #fff;
+    transition: color .25s ease;
+}
+
+.brand-dot {
+    color: #e8702a;
+}
+
+.brand:hover {
+    color: var(--orange);
+    opacity: 1;
+}
 
 /* =========================
-   4. MAIN
+   4. BACK LINK
 ========================= */
-
-main {
-    width: 100%;
-    margin: 25px auto 40px;
-}
 
 .backLink {
     display: inline-block;
-
     margin-bottom: 15px;
-
     color: var(--muted);
-
     font-size: 0.75rem;
     font-weight: 600;
-
     transition: 0.2s ease;
 }
 
@@ -242,23 +166,17 @@ main {
 .profileHeader {
     display: flex;
     flex-direction: column;
-
     gap: 15px;
-
     padding: 16px;
-
     border: 1px solid rgba(255,255,255,0.9);
     border-radius: 18px;
-
     background-color: rgba(255,255,255,0.82);
-
     box-shadow: 0 5px 18px rgba(18,30,60,0.06);
 }
 
 .profileMain {
     display: flex;
     align-items: center;
-
     gap: 13px;
 }
 
@@ -266,45 +184,29 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
-
     flex-shrink: 0;
-
     width: 68px;
     height: 68px;
-
     border: 3px solid var(--white);
     border-radius: 50%;
-
-    background: linear-gradient(
-        145deg,
-        var(--green-light),
-        #A7CFBB
-    );
-
+    background: linear-gradient(145deg, var(--green-light), #A7CFBB);
     color: var(--navy);
-
     font-family: 'Playfair Display', serif;
-
     font-size: 1.2rem;
     font-weight: 700;
 }
 
 .profileInfo h1 {
     margin: 0 0 6px;
-
     color: var(--navy);
-
     font-family: 'Playfair Display', serif;
-
     font-size: 1.35rem;
 }
 
 .coachRating {
     display: flex;
     align-items: center;
-
     gap: 5px;
-
     font-size: 0.73rem;
 }
 
@@ -319,20 +221,15 @@ main {
 .coachDetails {
     display: flex;
     flex-wrap: wrap;
-
     gap: 8px;
-
     margin-top: 8px;
-
     color: var(--muted);
-
     font-size: 0.62rem;
 }
 
 .profileActions {
     display: flex;
     align-items: center;
-
     gap: 8px;
 }
 
@@ -341,22 +238,16 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
-
     min-height: 37px;
-
     padding: 8px 13px;
-
     border-radius: 9px;
-
     font-size: 0.7rem;
     font-weight: 800;
-
     transition: 0.2s ease;
 }
 
 .bookButton {
     flex: 1;
-
     background-color: var(--orange);
     color: var(--navy);
 }
@@ -379,15 +270,11 @@ main {
 .favoriteButton {
     width: 37px;
     height: 37px;
-
     border: 1px solid var(--border);
     border-radius: 50%;
-
     background-color: var(--white);
     color: var(--orange);
-
     font-size: 1.1rem;
-
     transition: 0.2s ease;
 }
 
@@ -406,32 +293,22 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     gap: 4px;
-
     margin-top: 16px;
     padding: 5px;
-
     border: 1px solid rgba(255,255,255,0.8);
     border-radius: 25px;
-
     background-color: rgba(255,255,255,0.75);
 }
 
 .tab {
     flex: 1;
-
     padding: 9px 4px;
-
     border-radius: 20px;
-
     color: var(--muted);
-
     font-size: 0.66rem;
     font-weight: 700;
-
     text-align: center;
-
     transition: 0.2s ease;
 }
 
@@ -452,9 +329,7 @@ main {
 .reviewsLayout {
     display: grid;
     grid-template-columns: 1fr;
-
     gap: 16px;
-
     margin-top: 22px;
 }
 
@@ -469,27 +344,19 @@ main {
 
 .popularLabel {
     display: inline-block;
-
     padding: 5px 10px;
-
     border-radius: 15px;
-
     background-color: var(--orange-light);
     color: #B64E1D;
-
     font-size: 0.6rem;
     font-weight: 800;
-
     letter-spacing: 0.5px;
 }
 
 .reviewsIntro h2 {
     margin: 10px 0 8px;
-
     color: var(--navy);
-
     font-family: 'Playfair Display', serif;
-
     font-size: 1.85rem;
     line-height: 1.15;
 }
@@ -500,11 +367,8 @@ main {
 
 .reviewsIntro p {
     max-width: 450px;
-
     margin: 0;
-
     color: var(--muted);
-
     font-size: 0.75rem;
     line-height: 1.7;
 }
@@ -518,24 +382,18 @@ main {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-
     gap: 6px;
-
     margin: 15px 0;
 }
 
 .filter {
     padding: 7px 11px;
-
     border: 1px solid var(--border);
     border-radius: 20px;
-
     background-color: var(--white);
     color: var(--navy);
-
     font-size: 0.65rem;
     font-weight: 700;
-
     transition: 0.2s ease;
 }
 
@@ -551,9 +409,7 @@ main {
 
 .reviewCountText {
     margin-left: auto;
-
     color: var(--muted);
-
     font-size: 0.6rem;
 }
 
@@ -565,22 +421,16 @@ main {
 .reviewsGrid {
     display: grid;
     grid-template-columns: 1fr;
-
     gap: 11px;
 }
 
 .reviewCard {
     min-width: 0;
-
     padding: 15px;
-
     border: 1px solid rgba(255,255,255,0.95);
     border-radius: 15px;
-
     background-color: rgba(255,255,255,0.9);
-
     box-shadow: 0 4px 13px rgba(18,30,60,0.045);
-
     transition: 0.2s ease;
 }
 
@@ -593,14 +443,12 @@ main {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     gap: 7px;
 }
 
 .reviewPerson {
     display: flex;
     align-items: center;
-
     gap: 9px;
 }
 
@@ -608,26 +456,19 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
-
     flex-shrink: 0;
-
     width: 34px;
     height: 34px;
-
     border-radius: 50%;
-
     background-color: var(--green-light);
     color: var(--green);
-
     font-size: 0.62rem;
     font-weight: 800;
 }
 
 .reviewPerson h3 {
     margin: 0 0 3px;
-
     color: var(--navy);
-
     font-size: 0.72rem;
     font-weight: 800;
 }
@@ -639,32 +480,24 @@ main {
 
 .stars {
     flex-shrink: 0;
-
     color: var(--orange);
-
     font-size: 0.72rem;
     letter-spacing: 1px;
 }
 
 .reviewText {
     margin: 11px 0;
-
     color: var(--text);
-
     font-size: 0.69rem;
     line-height: 1.65;
 }
 
 .reviewTag {
     display: inline-block;
-
     padding: 5px 9px;
-
     border-radius: 15px;
-
     background-color: var(--green-light);
     color: var(--green);
-
     font-size: 0.58rem;
     font-weight: 800;
 }
@@ -677,22 +510,17 @@ main {
 .moreReviews {
     display: flex;
     justify-content: center;
-
     margin-top: 16px;
 }
 
 .moreReviews button {
     padding: 9px 17px;
-
     border: 1px solid var(--navy);
     border-radius: 22px;
-
     background-color: transparent;
     color: var(--navy);
-
     font-size: 0.68rem;
     font-weight: 800;
-
     transition: 0.2s ease;
 }
 
@@ -709,7 +537,6 @@ main {
 .reviewsSidebar {
     display: flex;
     flex-direction: column;
-
     gap: 13px;
 }
 
@@ -718,19 +545,15 @@ main {
 
 .ratingCard {
     padding: 15px;
-
     border: 1px solid rgba(255,255,255,0.95);
     border-radius: 16px;
-
     background-color: rgba(255,255,255,0.9);
-
     box-shadow: 0 4px 14px rgba(18,30,60,0.05);
 }
 
 .ratingOverview {
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;
-
     gap: 11px;
     align-items: center;
 }
@@ -743,25 +566,20 @@ main {
 
 .bigRating strong {
     color: var(--navy);
-
     font-family: 'Playfair Display', serif;
-
     font-size: 2.7rem;
     line-height: 1;
 }
 
 .bigRating span {
     margin-top: 6px;
-
     color: var(--orange);
-
     font-size: 0.75rem;
     letter-spacing: 1px;
 }
 
 .bigRating small {
     margin-top: 5px;
-
     color: var(--muted);
     font-size: 0.58rem;
 }
@@ -772,17 +590,14 @@ main {
 .ratingBreakdown {
     display: flex;
     flex-direction: column;
-
     gap: 7px;
 }
 
 .ratingRow {
     display: grid;
     grid-template-columns: 22px 1fr 21px;
-
     align-items: center;
     gap: 5px;
-
     font-size: 0.58rem;
 }
 
@@ -797,21 +612,15 @@ main {
 
 .ratingBar {
     height: 6px;
-
     overflow: hidden;
-
     border-radius: 10px;
-
     background-color: #E7ECF3;
 }
 
 .ratingBar span {
     display: block;
-
     height: 100%;
-
     border-radius: 10px;
-
     background-color: var(--orange);
 }
 
@@ -821,22 +630,16 @@ main {
 .ratingStats {
     display: grid;
     grid-template-columns: 1fr 1fr;
-
     gap: 8px;
-
     margin-top: 15px;
 }
 
 .ratingStats div {
     display: flex;
     flex-direction: column;
-
     gap: 5px;
-
     padding: 10px;
-
     border-radius: 11px;
-
     background-color: var(--green-light);
 }
 
@@ -851,9 +654,7 @@ main {
 
 .ratingStats strong {
     color: var(--navy);
-
     font-family: 'Playfair Display', serif;
-
     font-size: 1rem;
 }
 
@@ -864,46 +665,31 @@ main {
 
 .bookingCard {
     padding: 18px;
-
     border: 1px solid rgba(255,255,255,0.1);
     border-radius: 17px;
-
-    background: linear-gradient(
-        145deg,
-        var(--navy),
-        var(--navy-light)
-    );
-
+    background: linear-gradient(145deg, var(--navy), var(--navy-light));
     color: var(--white);
-
     box-shadow: 0 8px 20px rgba(18,30,60,0.14);
 }
 
 .bookingLabel {
     color: #A9DCC5;
-
     font-size: 0.59rem;
     font-weight: 800;
-
     letter-spacing: 0.6px;
 }
 
 .bookingCard h2 {
     margin: 9px 0;
-
     color: var(--white);
-
     font-family: 'Playfair Display', serif;
-
     font-size: 1.35rem;
     line-height: 1.25;
 }
 
 .bookingCard p {
     margin: 0 0 15px;
-
     color: #D1D9E8;
-
     font-size: 0.7rem;
     line-height: 1.65;
 }
@@ -913,17 +699,12 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
-
     width: 100%;
     min-height: 38px;
-
     margin-top: 8px;
-
     border-radius: 9px;
-
     font-size: 0.69rem;
     font-weight: 800;
-
     transition: 0.2s ease;
 }
 
@@ -954,15 +735,15 @@ main {
 .footer {
     display: flex;
     flex-wrap: wrap;
-
     justify-content: space-between;
     gap: 10px;
 
-    margin-top: 30px;
+    max-width: 1248px;
+    width: calc(100% - 112px);
+    margin: 30px auto 0;
     padding: 17px 0 8px;
 
     border-top: 1px solid rgba(18,30,60,0.13);
-
     color: var(--muted);
     font-size: 0.65rem;
 }
@@ -991,20 +772,10 @@ main {
 
 @media (min-width: 600px) {
 
-    body {
-        max-width: 900px;
-        padding: 22px;
-    }
-
-    main {
-        margin-top: 32px;
-    }
-
     .profileHeader {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
-
         padding: 20px;
     }
 
@@ -1022,17 +793,13 @@ main {
     }
 
     .reviewsLayout {
-        grid-template-columns:
-            minmax(0, 1.65fr)
-            minmax(220px, 0.8fr);
-
+        grid-template-columns: minmax(0, 1.65fr) minmax(220px, 0.8fr);
         align-items: start;
         gap: 20px;
     }
 
     .reviewsGrid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .reviewsIntro h2 {
@@ -1060,15 +827,8 @@ main {
 
 @media (min-width: 950px) {
 
-    body {
-        max-width: 1150px;
-    }
-
     .reviewsLayout {
-        grid-template-columns:
-            minmax(0, 1.8fr)
-            minmax(270px, 0.8fr);
-
+        grid-template-columns: minmax(0, 1.8fr) minmax(270px, 0.8fr);
         gap: 27px;
     }
 
@@ -1099,11 +859,14 @@ main {
    17. SMALL MOBILE
 ========================= */
 
-@media (max-width: 380px) {
+@media (max-width: 767.98px) {
 
-    body {
-        padding: 10px;
+    .footer {
+        width: calc(100% - 40px);
     }
+}
+
+@media (max-width: 380px) {
 
     .tab {
         font-size: 0.58rem;
@@ -1139,34 +902,5 @@ a:focus-visible {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
-    }
-}
-
-
-/* =========================
-   19. NAVBAR RESPONSIVE
-========================= */
-
-@media (max-width: 991px) {
-
-    .site-nav {
-        flex-wrap: wrap;
-    }
-
-    .site-nav .navbar-collapse {
-        flex-basis: 100%;
-        padding-top: 12px;
-    }
-
-    .site-nav .navbar-nav {
-        align-items: flex-start;
-        gap: 5px;
-        margin: 0;
-    }
-
-    .site-nav .nav-actions {
-        align-items: flex-start;
-        flex-wrap: wrap;
-        margin: 10px 0 0;
     }
 }

@@ -32,6 +32,95 @@ main.page-wrap {
 }
 
 
+/* Liens de la navbar : orange au hover */
+.site-nav .nav-link:hover {
+    color: #e8702a; /* ou ta variable orange */
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Avatar */
+.nav-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    color: #16224a; /* ton bleu marine */
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-avatar:hover {
+    color: #e8702a;
+    border-color: #e8702a;
+    transform: scale(1.06);
+}
+
+/* Cloche de notifications */
+.nav-notif {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    transition: color 0.2s ease;
+}
+
+.nav-notif:hover {
+    color: #e8702a;
+}
+
+.notif-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    background: #e8702a;
+    border-radius: 50%;
+    border: 2px solid #16224a; /* même couleur que le fond de la navbar */
+}
+
+.nav-avatar:hover {
+    color: #e8702a;
+    border-color: #e8702a;
+    transform: scale(1.06);
+    box-shadow: 0 0 0 3px rgba(232, 112, 42, 0.35);
+}
+
+.brand {
+    font-family: 'Quicksand', 'Nunito', Arial, sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    text-transform: none;
+    color: #fff;
+    transition: color .25s ease;
+
+}
+
+.brand-dot {
+    color: #e8702a;
+}
+
+.brand:hover {
+    color: var(--orange);
+    opacity: 1;
+}
+
+
 /* ---------- 2. BACK LINK ---------- */
 
 .backLink {

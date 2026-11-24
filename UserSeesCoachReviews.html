@@ -1,7 +1,5 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 
 <head>
     <meta charset="UTF-8">
@@ -10,77 +8,72 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Fonts: Manrope (text), Playfair Display (titles), Quicksand (logo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@700&display=swap" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="coachReviews.css">
+    <link rel="stylesheet" href="UserSeesCoachReviews.css">
 
     <title>Reviews | Sarah Benali - ELVA</title>
 </head>
 
-
-
 <body>
 
-    
-<!-- NAVBAR: SHARED ELVA TEMPLATE -->
-<header class="site-header">
+    <!-- NAVBAR: SHARED ELVA TEMPLATE (logged-in version) -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
 
-    <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
+            <a class="navbar-brand brand" href="index.html">elva<span class="brand-dot">.</span></a>
 
-        <a class="navbar-brand brand" href="index.html">ELVA</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-        <button class="navbar-toggler border-0 shadow-none" type="button"
-            data-bs-toggle="collapse" data-bs-target="#mainMenu"
-            aria-controls="mainMenu" aria-expanded="false"
-            aria-label="Open menu">
+            <div class="collapse navbar-collapse" id="mainMenu">
 
-            <span class="navbar-toggler-icon"></span>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="workouts.html">Workouts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="coachingHome.html">Coaching</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="my-coach.html">My Coach</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="progress.html">Progress</a>
+                    </li>
+                </ul>
 
-        </button>
+                <div class="nav-actions">
 
-        <div class="collapse navbar-collapse" id="mainMenu">
+                    <!-- Notifications: remove the <span class="notif-dot"> if there are no notifications -->
+                    <a class="nav-notif" href="notifications.html" aria-label="Notifications">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
+                        </svg>
+                        <span class="notif-dot"></span>
+                    </a>
 
-            <ul class="navbar-nav">
+                    <!-- Avatar: first name + last name initials -->
+                    <a class="nav-avatar" href="profile.html" aria-label="Go to my profile">DB</a>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="index.html">Home</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="workouts.html">Workouts</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link active" href="coachingHome.html">Coaching</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="progress.html">Progress</a>
-                </li>
-
-            </ul>
-
-            <div class="nav-actions">
-
-                <a class="nav-link" href="login.html">Log in</a>
-
-                <a class="btn-orange btn-small" href="signup.html">
-                    Get started
-                </a>
+                </div>
 
             </div>
+        </nav>
+    </header>
 
-        </div>
-
-    </nav>
-
-</header>
-
-
-    <main>
+    <main class="page-wrap">
 
         <!-- BACK LINK -->
         <a href="browseCoaches.html" class="backLink">
@@ -93,9 +86,7 @@
 
             <div class="profileMain">
 
-                <div class="coachAvatar">
-                    SB
-                </div>
+                <div class="coachAvatar">SB</div>
 
                 <div class="profileInfo">
 
@@ -116,21 +107,13 @@
 
             </div>
 
-
             <div class="profileActions">
 
-                <a href="bookSession.html" class="bookButton">
-                    Book a session
-                </a>
+                <a href="bookSession.html" class="bookButton">Book a session</a>
 
-                <a href="message.html" class="messageButton">
-                    Message
-                </a>
+                <a href="message.html" class="messageButton">Message</a>
 
-                <button class="favoriteButton" type="button"
-                    aria-label="Add to favorites">
-                    ♡
-                </button>
+                <button class="favoriteButton" type="button" aria-label="Add to favorites">♡</button>
 
             </div>
 
@@ -146,8 +129,7 @@
 
             <a href="coachAvailability.html" class="tab">Availability</a>
 
-            <a href="coachReviews.html" class="tab active"
-                aria-current="page">Reviews</a>
+            <a href="coachReviews.html" class="tab active" aria-current="page">Reviews</a>
 
         </nav>
 
@@ -163,9 +145,7 @@
                 <!-- INTRODUCTION -->
                 <div class="reviewsIntro">
 
-                    <span class="popularLabel">
-                        ● POPULAR
-                    </span>
+                    <span class="popularLabel">● POPULAR</span>
 
                     <h2>
                         What clients say
@@ -183,21 +163,12 @@
                 <!-- FILTERS -->
                 <div class="reviewFilters">
 
-                    <button class="filter active" type="button"
-                        data-filter="all">All</button>
+                    <button class="filter active" type="button" data-filter="all">All</button>
+                    <button class="filter" type="button" data-filter="5">5 stars</button>
+                    <button class="filter" type="button" data-filter="4">4 stars</button>
+                    <button class="filter" type="button" data-filter="3">3 stars</button>
 
-                    <button class="filter" type="button"
-                        data-filter="5">5 stars</button>
-
-                    <button class="filter" type="button"
-                        data-filter="4">4 stars</button>
-
-                    <button class="filter" type="button"
-                        data-filter="3">3 stars</button>
-
-                    <span class="reviewCountText">
-                        Showing 6 of 120
-                    </span>
+                    <span class="reviewCountText">Showing 6 of 120</span>
 
                 </div>
 
@@ -212,19 +183,14 @@
                         <div class="reviewTop">
 
                             <div class="reviewPerson">
-
                                 <div class="reviewAvatar">MR</div>
-
                                 <div>
                                     <h3>Maya R.</h3>
                                     <span>12 October 2026</span>
                                 </div>
-
                             </div>
 
-                            <div class="stars" aria-label="5 out of 5 stars">
-                                ★★★★★
-                            </div>
+                            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
 
                         </div>
 
@@ -245,19 +211,14 @@
                         <div class="reviewTop">
 
                             <div class="reviewPerson">
-
                                 <div class="reviewAvatar">NK</div>
-
                                 <div>
                                     <h3>Nadia K.</h3>
                                     <span>11 October 2026</span>
                                 </div>
-
                             </div>
 
-                            <div class="stars" aria-label="5 out of 5 stars">
-                                ★★★★★
-                            </div>
+                            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
 
                         </div>
 
@@ -278,19 +239,14 @@
                         <div class="reviewTop">
 
                             <div class="reviewPerson">
-
                                 <div class="reviewAvatar">YS</div>
-
                                 <div>
                                     <h3>Yasmine S.</h3>
                                     <span>14 October 2026</span>
                                 </div>
-
                             </div>
 
-                            <div class="stars" aria-label="5 out of 5 stars">
-                                ★★★★★
-                            </div>
+                            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
 
                         </div>
 
@@ -311,19 +267,14 @@
                         <div class="reviewTop">
 
                             <div class="reviewPerson">
-
                                 <div class="reviewAvatar">OT</div>
-
                                 <div>
                                     <h3>Omar T.</h3>
                                     <span>9 October 2026</span>
                                 </div>
-
                             </div>
 
-                            <div class="stars" aria-label="5 out of 5 stars">
-                                ★★★★★
-                            </div>
+                            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
 
                         </div>
 
@@ -344,19 +295,14 @@
                         <div class="reviewTop">
 
                             <div class="reviewPerson">
-
                                 <div class="reviewAvatar">LM</div>
-
                                 <div>
                                     <h3>Lina M.</h3>
                                     <span>8 October 2026</span>
                                 </div>
-
                             </div>
 
-                            <div class="stars" aria-label="5 out of 5 stars">
-                                ★★★★★
-                            </div>
+                            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
 
                         </div>
 
@@ -376,19 +322,14 @@
                         <div class="reviewTop">
 
                             <div class="reviewPerson">
-
                                 <div class="reviewAvatar">KD</div>
-
                                 <div>
                                     <h3>Karim D.</h3>
                                     <span>7 October 2026</span>
                                 </div>
-
                             </div>
 
-                            <div class="stars" aria-label="4 out of 5 stars">
-                                ★★★★☆
-                            </div>
+                            <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
 
                         </div>
 
@@ -406,11 +347,7 @@
 
                 <!-- MORE REVIEWS -->
                 <div class="moreReviews">
-
-                    <button type="button" id="showMore">
-                        Show more reviews
-                    </button>
-
+                    <button type="button" id="showMore">Show more reviews</button>
                 </div>
 
             </div>
@@ -426,62 +363,46 @@
                     <div class="ratingOverview">
 
                         <div class="bigRating">
-
                             <strong>4.8</strong>
-
                             <span>★★★★★</span>
-
                             <small>120 reviews</small>
-
                         </div>
-
 
                         <div class="ratingBreakdown">
 
                             <div class="ratingRow">
                                 <span>5 ★</span>
-                                <div class="ratingBar">
-                                    <span style="width:85%"></span>
-                                </div>
+                                <div class="ratingBar"><span style="width:85%"></span></div>
                                 <small>100</small>
                             </div>
 
                             <div class="ratingRow">
                                 <span>4 ★</span>
-                                <div class="ratingBar">
-                                    <span style="width:13%"></span>
-                                </div>
+                                <div class="ratingBar"><span style="width:13%"></span></div>
                                 <small>15</small>
                             </div>
 
                             <div class="ratingRow">
                                 <span>3 ★</span>
-                                <div class="ratingBar">
-                                    <span style="width:3%"></span>
-                                </div>
+                                <div class="ratingBar"><span style="width:3%"></span></div>
                                 <small>4</small>
                             </div>
 
                             <div class="ratingRow">
                                 <span>2 ★</span>
-                                <div class="ratingBar">
-                                    <span style="width:1%"></span>
-                                </div>
+                                <div class="ratingBar"><span style="width:1%"></span></div>
                                 <small>1</small>
                             </div>
 
                             <div class="ratingRow">
                                 <span>1 ★</span>
-                                <div class="ratingBar">
-                                    <span style="width:0%"></span>
-                                </div>
+                                <div class="ratingBar"><span style="width:0%"></span></div>
                                 <small>0</small>
                             </div>
 
                         </div>
 
                     </div>
-
 
                     <div class="ratingStats">
 
@@ -503,27 +424,18 @@
                 <!-- BOOKING CARD -->
                 <div class="bookingCard">
 
-                    <span class="bookingLabel">
-                        READY TO FIND YOUR BALANCE?
-                    </span>
+                    <span class="bookingLabel">READY TO FIND YOUR BALANCE?</span>
 
-                    <h2>
-                        Book a session with Sarah.
-                    </h2>
+                    <h2>Book a session with Sarah.</h2>
 
                     <p>
                         Start her sessions and take the first step
                         towards feeling your best.
                     </p>
 
-                    <a href="coachAvailability.html"
-                        class="availabilityButton">
-                        See availability
-                    </a>
+                    <a href="coachAvailability.html" class="availabilityButton">See availability</a>
 
-                    <a href="message.html" class="sidebarMessage">
-                        Message Sarah
-                    </a>
+                    <a href="message.html" class="sidebarMessage">Message Sarah</a>
 
                 </div>
 
@@ -548,8 +460,8 @@
     </footer>
 
     <!-- BOOTSTRAP: MOBILE NAVBAR FUNCTIONALITY -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
+
 </html>
