@@ -288,41 +288,63 @@ button {
 }
 
 
-/* =========================
-   6. PROFILE TABS
-========================= */
+/* ---------- 4. PROFILE TABS ---------- */
 
-.profileTabs {
+.profile-tabs {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 4px;
-    margin-top: 16px;
-    padding: 5px;
-    border: 1px solid rgba(255,255,255,0.8);
-    border-radius: 25px;
-    background-color: rgba(255,255,255,0.75);
+    gap: 8px;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin-top: 25px;
+    padding: 7px;
+
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, .7);
+
+    box-shadow: 0 8px 22px -18px rgba(18, 30, 60, .4);
+
+    animation: rise .5s ease .1s both;
 }
 
-.tab {
-    flex: 1;
-    padding: 9px 4px;
-    border-radius: 20px;
+.profile-tabs a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 115px;
+    padding: 11px 20px;
+
+    border-radius: 999px;
+
     color: var(--muted);
-    font-size: 0.66rem;
+
+    font-size: 13px;
     font-weight: 700;
     text-align: center;
-    transition: 0.2s ease;
+
+    transition: background-color .25s ease,
+                color .25s ease;
 }
 
-.tab:hover {
-    color: var(--orange);
+.profile-tabs a:hover {
+    color: var(--orange-text);
 }
 
-.tab.active {
-    background-color: var(--navy);
-    color: var(--white);
+.profile-tabs a.active {
+    background: var(--navy);
+    color: var(--off);
+
+    font-weight: 800;
+
+    box-shadow: 0 6px 14px -9px rgba(18, 30, 60, .7);
 }
+
+
 
 
 /* =========================
