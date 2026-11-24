@@ -45,7 +45,7 @@
             <a class="icon-btn" href="notifications.html" aria-label="Notifications">
                 <i class="bi bi-bell"></i><span class="dot"></span>
             </a>
-            <a class="avatar" href="profile.html" aria-label="Open my profile">DB</a>
+            <a class="avatar" href="profile.html" aria-label="Open my profile" id="user-avatar"></a>
         </div>
     </header>
         <!-- ===== MAIN ===== -->
@@ -55,7 +55,10 @@
                 <span class="tag tag-ok account-badge">✓ Client account</span>
             </div>
 
-            <h1 class="title-xl"><span id="greeting">Good afternoon</span>, <span class="accent">Sofiane.</span></h1>
+            <h1 class="title-xl">
+                <span id="greeting">Good afternoon</span>,
+                <span class="accent" id="user-name"></span>
+             </h1>
             <p class="page-sub">You are 3 workouts into your week. Keep going.</p>
 
             <!-- 3 quick stats -->
@@ -63,19 +66,19 @@
                 <section class="card-white dash-stat">
                     <span class="icon-box"><i class="bi bi-grid"></i></span>
                     <div class="dash-stat-label">Workouts<small>This week</small></div>
-                    <div class="dash-stat-value">3 of 4</div>
+                  <div class="dash-stat-value" id="workouts-count"></div>
                 </section>
 
                 <section class="card-white dash-stat">
                     <span class="icon-box"><i class="bi bi-droplet"></i></span>
                     <div class="dash-stat-label">Calories<small>Today</small></div>
-                    <div class="dash-stat-value">1,640 kcal</div>
+                    <div class="dash-stat-value" id="calories-count"></div>
                 </section>
 
                 <section class="card-white dash-stat">
                     <span class="icon-box"><i class="bi bi-activity"></i></span>
                     <div class="dash-stat-label">Protein<small>Today</small></div>
-                    <div class="dash-stat-value">96 g</div>
+                    <div class="dash-stat-value" id="protein-count"></div>
                 </section>
             </div>
 
@@ -85,16 +88,13 @@
                     <h2 class="card-title">This week</h2>
                     <div class="week-chart" role="img" aria-label="Workouts this week: one workout on Wednesday, Thursday, Friday, Saturday and Sunday">
                         <div class="wc-plot">
-                            <span class="wc-line" style="--y: 100%"><i>1</i></span>
-                            <span class="wc-line" style="--y: 50%"><i>0.5</i></span>
-                            <span class="wc-line" style="--y: 0%"><i>0</i></span>
-                            <span class="wc-bar" style="--h: 0%"></span>
-                            <span class="wc-bar" style="--h: 100%"></span>
-                            <span class="wc-bar" style="--h: 100%"></span>
-                            <span class="wc-bar" style="--h: 100%"></span>
-                            <span class="wc-bar" style="--h: 100%"></span>
-                            <span class="wc-bar" style="--h: 100%"></span>
-                            <span class="wc-bar" style="--h: 0%"></span>
+                            <span class="wc-bar" data-day="Tu"></span>
+                            <span class="wc-bar" data-day="We"></span>
+                            <span class="wc-bar" data-day="Th"></span>
+                            <span class="wc-bar" data-day="Fr"></span>
+                            <span class="wc-bar" data-day="Sa"></span>
+                            <span class="wc-bar" data-day="Su"></span>
+                            <span class="wc-bar" data-day="Mo"></span>
                         </div>
                         <div class="wc-days">
                             <span>Tu</span>
@@ -115,8 +115,8 @@
                     <div class="upcoming-person">
                         <span class="avatar orange">YB</span>
                         <div>
-                            <div class="upcoming-name">Yacine Benali</div>
-                            <div class="upcoming-meta">Tomorrow · 18:30 · 60 min</div>
+                           <div class="upcoming-name" id="upcoming-coach"></div>
+                            <div class="upcoming-meta" id="upcoming-details"></div>
                         </div>
                     </div>
 
@@ -138,56 +138,66 @@
                 </div>
                 <p class="program-sub">Based on your goal <strong>Lose weight</strong> and level <strong>Beginner</strong>, ELVA suggests <strong>3 days</strong> a week. You are on <strong>3</strong>.</p>
 
-                <div class="program-scroll">
-                    <ol class="program-days" id="programDays">
-                    <li class="day-col is-rest" data-day="0">
-                        <div class="day-name">Sun</div>
-                        <p class="rest-text">Rest</p>
-                    </li>
-                    <li class="day-col" data-day="1">
-                        <div class="day-name">Mon</div>
-                        <ul class="ex-list">
-                            <li class="ex-chip" title="Jumping jacks">Jumping jacks</li>
-                            <li class="ex-chip" title="High knees">High knees</li>
-                            <li class="ex-chip" title="Bodyweight squats">Bodyweight squats</li>
-                        </ul>
-                    </li>
-                    <li class="day-col is-rest" data-day="2">
-                        <div class="day-name">Tue</div>
-                        <p class="rest-text">Rest</p>
-                    </li>
-                    <li class="day-col" data-day="3">
-                        <div class="day-name">Wed</div>
-                        <ul class="ex-list">
-                            <li class="ex-chip" title="Bodyweight squats">Bodyweight squats</li>
-                            <li class="ex-chip" title="Reverse lunges">Reverse lunges</li>
-                            <li class="ex-chip" title="Forearm plank">Forearm plank</li>
-                        </ul>
-                    </li>
-                    <li class="day-col is-rest" data-day="4">
-                        <div class="day-name">Thu</div>
-                        <p class="rest-text">Rest</p>
-                    </li>
-                    <li class="day-col" data-day="5">
-                        <div class="day-name">Fri</div>
-                        <ul class="ex-list">
-                            <li class="ex-chip" title="Forearm plank">Forearm plank</li>
-                            <li class="ex-chip" title="Jumping jacks">Jumping jacks</li>
-                            <li class="ex-chip" title="High knees">High knees</li>
-                        </ul>
-                    </li>
-                    <li class="day-col is-rest" data-day="6">
-                        <div class="day-name">Sat</div>
-                        <p class="rest-text">Rest</p>
-                    </li>
-                    </ol>
-                </div>
+              <div class="program-scroll">
+    <ol class="program-days" id="programDays">
+
+        <li class="day-col is-rest" data-day="0">
+            <div class="day-name" id="day-name-0">Sun</div>
+            <p class="rest-text">Rest</p>
+        </li>
+
+        <li class="day-col" data-day="1">
+            <div class="day-name" id="day-name-1">Mon</div>
+            <ul class="ex-list" id="exercises-1">
+                <li class="ex-chip" title="Jumping jacks">Jumping jacks</li>
+                <li class="ex-chip" title="High knees">High knees</li>
+                <li class="ex-chip" title="Bodyweight squats">Bodyweight squats</li>
+            </ul>
+        </li>
+
+        <li class="day-col is-rest" data-day="2">
+            <div class="day-name" id="day-name-2">Tue</div>
+            <p class="rest-text">Rest</p>
+        </li>
+
+        <li class="day-col" data-day="3">
+            <div class="day-name" id="day-name-3">Wed</div>
+            <ul class="ex-list" id="exercises-3">
+                <li class="ex-chip" title="Bodyweight squats">Bodyweight squats</li>
+                <li class="ex-chip" title="Reverse lunges">Reverse lunges</li>
+                <li class="ex-chip" title="Forearm plank">Forearm plank</li>
+            </ul>
+        </li>
+
+        <li class="day-col is-rest" data-day="4">
+            <div class="day-name" id="day-name-4">Thu</div>
+            <p class="rest-text">Rest</p>
+        </li>
+
+        <li class="day-col" data-day="5">
+            <div class="day-name" id="day-name-5">Fri</div>
+            <ul class="ex-list" id="exercises-5">
+                <li class="ex-chip" title="Forearm plank">Forearm plank</li>
+                <li class="ex-chip" title="Jumping jacks">Jumping jacks</li>
+                <li class="ex-chip" title="High knees">High knees</li>
+            </ul>
+        </li>
+
+        <li class="day-col is-rest" data-day="6">
+            <div class="day-name" id="day-name-6">Sat</div>
+            <p class="rest-text">Rest</p>
+        </li>
+
+    </ol>
+</div>
             </section>
         </main>
     </div>
 
     <!-- Scripts at the end: Bootstrap, then YOUR page JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="dashboard.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/data.js"></script>
+<script src="js/user-dashboard.js"></script>
 </body>
 </html>

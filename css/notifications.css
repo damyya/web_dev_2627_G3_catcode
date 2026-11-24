@@ -1,0 +1,393 @@
+
+/* ELVA | Notifications Page */
+
+/* Main layout */
+
+.notifications-page {
+    max-width: 1240px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 42px 20px 70px;
+}
+
+
+/* Navbar: active notification icon */
+
+.topnav-right .icon-btn.active-page {
+    color: var(--orange);
+    background: rgba(255, 255, 255, .10);
+}
+
+.topnav-right .icon-btn.active-page:hover {
+    color: var(--orange-light);
+}
+
+.topnav-right .icon-btn.active-page .dot {
+    background: var(--orange);
+}
+
+
+/* Heading */
+
+.notification-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px;
+}
+
+.notification-heading .title-xl {
+    margin-bottom: 12px;
+}
+
+.notification-heading .page-sub {
+    margin: 0;
+}
+
+
+/* Counter */
+
+.notification-counter {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 22px;
+    background: #fff;
+    border: 1px solid rgba(24, 38, 79, .08);
+    border-radius: 22px;
+}
+
+.counter-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--navy);
+    color: var(--orange);
+    border-radius: 17px;
+    font-size: 23px;
+}
+
+.notification-counter strong {
+    display: block;
+    color: var(--navy);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.notification-counter span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* Filters */
+
+.notification-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 48px;
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 20px;
+    border-radius: 30px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.filter-btn:hover {
+    color: var(--orange);
+    background: rgba(24, 38, 79, .05);
+}
+
+.filter-btn.active {
+    background: var(--navy);
+    color: #fff;
+}
+
+.filter-btn.active span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    background: var(--orange);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+
+/* Notification sections */
+
+.notification-section {
+    margin-bottom: 42px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.section-heading span {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Notification cards */
+
+.notification-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 26px;
+    margin-bottom: 16px;
+    background: rgba(255, 255, 255, .78);
+    border: 1px solid rgba(24, 38, 79, .07);
+    border-radius: 27px;
+    box-shadow: 0 8px 30px rgba(24, 38, 79, .045);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.notification-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 35px rgba(24, 38, 79, .09);
+}
+
+
+/* Icons */
+
+.notification-icon {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    font-size: 24px;
+}
+
+.coaching-icon {
+    background: #E9EDF9;
+    color: var(--navy);
+}
+
+.workout-icon {
+    background: #FFF0E3;
+    color: var(--orange);
+}
+
+.coach-update-icon {
+    background: #E9EFFD;
+    color: #5279D6;
+}
+
+.nutrition-icon {
+    background: #E7F2F0;
+    color: #398C7E;
+}
+
+
+/* Content */
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-category {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 9px;
+    color: #8791AA;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.unread-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--orange);
+    border-radius: 50%;
+}
+
+.notification-content h3 {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.notification-content p {
+    margin: 0 0 15px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* Time */
+
+.notification-time {
+    display: block;
+    margin-bottom: 15px;
+    color: #8791AA;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.notification-time i {
+    margin-right: 5px;
+}
+
+
+/* Action link */
+
+.notification-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--orange);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: gap .25s ease;
+}
+
+.notification-action:hover {
+    gap: 15px;
+    color: var(--orange-light);
+}
+
+
+/* Read notifications */
+
+.notification-card.read .notification-category {
+    color: #A0A8B9;
+}
+
+
+/* Yesterday */
+
+.yesterday-section {
+    margin-top: 46px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .notifications-page {
+        padding: 30px 16px 50px;
+    }
+
+    .notification-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .notification-counter {
+        width: 100%;
+    }
+
+    .notification-filters {
+        gap: 5px;
+        overflow-x: auto;
+    }
+
+    .filter-btn {
+        padding: 10px 14px;
+        white-space: nowrap;
+    }
+
+    .notification-card {
+        padding: 20px;
+        gap: 15px;
+        border-radius: 22px;
+    }
+
+    .notification-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 15px;
+        font-size: 20px;
+    }
+
+    .notification-content h3 {
+        font-size: 15px;
+    }
+
+    .notification-content p {
+        font-size: 13px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .notification-card {
+        flex-direction: column;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+}
+
+/* Fix: Navbar at the top, no sidebar layout */
+
+.app-shell {
+    display: block !important;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.topnav {
+    position: sticky;
+    top: 16px;
+    z-index: 100;
+    grid-column: auto;
+    width: min(1240px, calc(100% - 32px));
+    margin: 16px auto 0;
+}
+
+.notifications-page,
+.app-main {
+    display: block;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 42px 20px 70px;
+}

@@ -1,62 +1,263 @@
-/* ELVA | profile.css (page only: profile.html) */
 
-/* the .btn-* classes set display, which would beat the "hidden" attribute */
-[hidden] { display: none !important; }
+/* ELVA | profile.css */
+
+/* ---------- General ---------- */
+
+[hidden] {
+    display: none !important;
+}
+
 button.btn-orange,
-button.btn-line { font-family: inherit; cursor: pointer; }
+button.btn-line {
+    font-family: inherit;
+    cursor: pointer;
+}
+
 .btn-orange:focus-visible,
 .btn-line:focus-visible,
-.btn-navy:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.btn-navy:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+}
 
-/* 2 columns: summary on the left, forms on the right */
-.profile-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px; margin-top: 24px; align-items: start; }
+
+/* ---------- Profile layout ---------- */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 24px;
+    margin-top: 24px;
+    align-items: start;
+}
+
 .profile-side,
-.profile-fields { display: flex; flex-direction: column; gap: 24px; }
-.profile-grid .card-white { border-radius: 28px; padding: 28px; }
+.profile-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
 
-.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.card-title { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -.01em; }
-.view-all { color: var(--orange-text); font-weight: 800; font-size: 15px; }
-.view-all:hover { text-decoration: underline; }
+.profile-grid .card-white {
+    border-radius: 28px;
+    padding: 28px;
+}
 
-/* ---------- summary card ---------- */
-.profile-card { text-align: center; }
-.profile-avatar { width: 96px; height: 96px; font-size: 32px; margin-bottom: 14px; }
-.profile-name { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin: 0; }
-.profile-meta { color: var(--muted); margin: 4px 0 14px; }
-.profile-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.profile-form {
+    min-width: 0;
+}
 
-.body-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 22px; text-align: left; }
-.body-tile { padding: 14px 16px; border-radius: 18px; background: var(--tint); }
-.body-tile small { display: block; color: var(--muted); font-size: 13px; font-weight: 600; }
-.body-tile strong { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
-.body-tile span { color: var(--muted); font-size: 13px; }
 
-/* ---------- daily targets ---------- */
-.target-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.target-box { padding: 16px; border-radius: 20px; background: var(--tint); }
-.target-box .icon-box { width: 40px; height: 40px; border-radius: 12px; margin-bottom: 10px; }
-.target-box strong { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
-.target-box small { color: var(--muted); font-size: 13px; }
-.side-note { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+/* ---------- Card headings ---------- */
 
-/* ---------- account ---------- */
-.account-list { list-style: none; margin: 0 0 18px; padding: 0; }
-.account-list li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.account-list li:last-child { border-bottom: 0; }
-.account-list span { color: var(--muted); }
-.account-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
 
-/* ---------- form ---------- */
-.profile-form { min-width: 0; }
-.profile-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; min-height: 44px; }
-.toolbar-note { margin: 0; font-size: 14px; font-weight: 700; color: var(--green); }
-.toolbar-note.error { color: #A32A20; }
-.toolbar-actions { display: flex; gap: 10px; margin-left: auto; }
+.card-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -.01em;
+}
 
-.profile-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+.view-all {
+    color: var(--orange-text);
+    font-weight: 800;
+    font-size: 15px;
+    text-decoration: none;
+}
 
-/* read-only look: the fields look like plain information until "Edit profile" is clicked */
+.view-all:hover {
+    text-decoration: underline;
+}
+
+
+/* ---------- Profile summary ---------- */
+
+.profile-card {
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 96px;
+    height: 96px;
+    font-size: 32px;
+    margin-bottom: 14px;
+}
+
+.profile-name {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin: 0;
+}
+
+.profile-meta {
+    color: var(--muted);
+    margin: 4px 0 14px;
+}
+
+.profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+
+/* ---------- Body information ---------- */
+
+.body-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+    text-align: left;
+}
+
+.body-tile {
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--tint);
+}
+
+.body-tile small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.body-tile strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+}
+
+.body-tile span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ---------- Daily targets ---------- */
+
+.target-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.target-box {
+    padding: 16px;
+    border-radius: 20px;
+    background: var(--tint);
+}
+
+.target-box .icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.target-box strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+}
+
+.target-box small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.side-note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ---------- Account ---------- */
+
+.account-list {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+}
+
+.account-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.account-list li:last-child {
+    border-bottom: 0;
+}
+
+.account-list span {
+    color: var(--muted);
+}
+
+.account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* ---------- Edit profile toolbar ---------- */
+
+.profile-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    min-height: 44px;
+}
+
+.toolbar-note {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.toolbar-note.error {
+    color: #A32A20;
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+
+/* ---------- Form fields ---------- */
+
+.profile-fields {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
 .profile-fields:disabled .form-control,
 .profile-fields:disabled .form-select {
     background-color: #F7F9FC;
@@ -65,14 +266,152 @@ button.btn-line { font-family: inherit; cursor: pointer; }
     font-weight: 600;
     opacity: 1;
 }
-.profile-fields:disabled .form-select { background-image: none; }
-.profile-fields .form-control:invalid { border-color: #A32A20; }
 
-/* ---------- responsive ---------- */
-@media (max-width: 1199.98px) {
-    .profile-grid { grid-template-columns: 1fr; }
+.profile-fields:disabled .form-select {
+    background-image: none;
 }
+
+.profile-fields .form-control:invalid {
+    border-color: #A32A20;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1199.98px) {
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
 @media (max-width: 575.98px) {
-    .profile-grid .card-white { padding: 20px; }
-    .target-pair { grid-template-columns: 1fr; }
+
+    .profile-grid .card-white {
+        padding: 20px;
+    }
+
+    .target-pair {
+        grid-template-columns: 1fr;
+    }
+
+    .body-tiles {
+        gap: 10px;
+    }
+
+    .profile-toolbar {
+        align-items: flex-start;
+    }
+
+    .toolbar-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .account-actions {
+        flex-direction: column;
+    }
+
+}
+
+/* ==========================================
+   PROFILE PAGE - TOP NAVBAR FIX
+   Overrides old sidebar layout from client.css
+========================================== */
+
+/* Remove old sidebar completely */
+.sidebar {
+    display: none !important;
+}
+
+/* Main application layout */
+.app-shell {
+    display: block !important;
+    width: 100% !important;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Navbar stays at the TOP */
+.topnav {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    z-index: 1000;
+}
+
+/* Navigation links horizontally */
+.top-links {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    flex: 1;
+}
+
+/* Prevent links from becoming vertical */
+.top-link {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    white-space: nowrap;
+}
+
+/* Right side: notification + avatar */
+.topnav-right {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 14px;
+    margin-left: auto;
+}
+
+/* Main content below navbar */
+.app-main {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1240px !important;
+    margin: 0 auto !important;
+    padding: 32px 16px 56px !important;
+}
+
+/* Responsive navbar */
+@media (max-width: 850px) {
+    .topnav {
+        flex-wrap: wrap !important;
+        gap: 12px;
+    }
+
+    .top-links {
+        order: 3;
+        width: 100%;
+        flex-basis: 100%;
+        overflow-x: auto;
+        justify-content: flex-start !important;
+    }
+}
+/* Use the top navbar layout instead of the old sidebar layout */
+
+.app-shell {
+    display: block !important;
+    min-height: 100vh;
+}
+
+.sidebar {
+    display: none !important;
+}
+
+.app-main {
+    width: 100%;
+    min-width: 0;
 }
