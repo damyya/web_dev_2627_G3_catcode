@@ -1054,27 +1054,6 @@ main.container {
 }
 
 
-/* Message coach */
-
-.message-button {
-    margin-top: 11px;
-
-    border-color: rgba(255, 255, 255, .3);
-
-    background: rgba(255, 255, 255, .07);
-    color: var(--off);
-}
-
-.message-button:hover {
-    border-color: var(--off);
-
-    background: var(--off);
-    color: var(--navy);
-
-    transform: translateY(-3px);
-}
-
-
 /* ---------- 12. FOOTER ---------- */
 
 .footer {

@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Confirm Booking | Sarah Benali - ELVA</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Shared fonts: same as ELVA pages -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+
+    <!-- Shared ELVA design -->
+    <link rel="stylesheet" href="../css/base.css">
+
+    <!-- Page-specific design -->
+    <link rel="stylesheet" href="../css/bookingConfirmation.css">
+
+</head>
+
+<body>
+
+
+    <!-- NAVBAR: SHARED ELVA TEMPLATE (logged-in version) -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
+
+            <a class="navbar-brand brand" href="index.html">elva<span class="brand-dot">.</span></a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainMenu">
+
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="workouts.html">Workouts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="coachingHome.html">Coaching</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="my-coach.html">My Coach</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="progress.html">Nutrition</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="progress.html">My sessions</a>
+                    </li>
+                </ul>
+
+                <div class="nav-actions">
+
+                    <a class="nav-notif" href="notifications.html" aria-label="Notifications">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
+                        </svg>
+                        <span class="notif-dot"></span>
+                    </a>
+
+                    <a class="nav-avatar" href="profile.html" aria-label="Go to my profile">DB</a>
+
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container booking-confirmation-page">
+
+
+        <!-- BACK LINK -->
+        <a href="coachAvailability.html" class="back-link">
+            ← Back to availability
+        </a>
+
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+
+            <span class="availability-label">
+                ● ALMOST THERE
+            </span>
+
+            <h2>
+                One last step before
+                <span>your session.</span>
+            </h2>
+
+            <p>
+                Review your booking details carefully.
+                Make sure everything is correct before confirming your session with Sarah.
+            </p>
+
+        </section>
+
+
+        <!-- BOOKING CONFIRMATION LAYOUT -->
+        <section class="confirmation-layout">
+
+
+            <!-- LEFT COLUMN: BOOKING DETAILS -->
+            <div class="confirmation-content">
+
+                <div class="confirmation-card">
+
+                    <span class="section-label">YOUR BOOKING</span>
+
+                    <h2>Are you sure you want to book this slot?</h2>
+
+                    <p class="card-description">
+                        Here is a summary of the session you selected.
+                    </p>
+
+
+                    <!-- COACH -->
+                    <div class="booking-detail">
+
+                        <div class="detail-icon">♙</div>
+
+                        <div>
+                            <small>YOUR COACH</small>
+                            <h3 id="coach-name">Sarah Benali</h3>
+                            <p id="coach-specialty">Fitness Coach</p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- DATE -->
+                    <div class="booking-detail">
+
+                        <div class="detail-icon">▦</div>
+
+                        <div>
+                            <small>SESSION DATE</small>
+                            <h3 id="booking-date">Wednesday 4 November 2026</h3>
+                        </div>
+
+                    </div>
+
+
+                    <!-- TIME -->
+                    <div class="booking-detail">
+
+                        <div class="detail-icon">◷</div>
+
+                        <div>
+                            <small>SESSION TIME</small>
+                            <h3 id="booking-time">14:00 – 14:45</h3>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ORDER SUMMARY -->
+                <div class="order-summary">
+
+                    <div class="summary-heading">
+                        <h2>Order Summary</h2>
+                        <span>SESSION PAYMENT</span>
+                    </div>
+
+
+                    <div class="summary-table-heading">
+                        <strong>Session</strong>
+                        <strong>Price</strong>
+                    </div>
+
+
+                    <div class="summary-item">
+
+                        <div>
+                            <strong id="summary-coach">Sarah Benali</strong>
+                            <small>One-to-one online coaching session</small>
+                        </div>
+
+                        <strong id="summary-price">2500 DA</strong>
+
+                    </div>
+
+
+                    <div class="summary-calculation">
+
+                        <div>
+                            <span>Discount</span>
+                            <strong>0 DA</strong>
+                        </div>
+
+                        <div>
+                            <span>Total</span>
+                            <strong id="summary-total">2500 DA</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="total-payment">
+
+                        <strong id="final-price">2500 DA</strong>
+
+                        <span>Total amount</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN: ACTION CARD -->
+            <aside class="confirmation-sidebar">
+
+                <span class="session-label">YOUR SESSION</span>
+
+                <div class="confirmation-icon">
+                    ✓
+                </div>
+
+                <h2>Ready to get started?</h2>
+
+                <p>
+                    Confirm your reservation and take the next step
+                    towards reaching your fitness goals.
+                </p>
+
+
+                <button type="button" id="confirm-button" class="confirm-button">
+                    Yes, confirm booking
+                </button>
+
+
+                <a href="UserSeesCoachAvailability.html" class="message-button">
+                    Back to availability
+                </a>
+
+
+                <p class="confirmation-note">
+                    Your booking will only be confirmed after you click the confirmation button.
+                </p>
+
+                <p id="booking-error" class="booking-error"></p>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER: SAME ELVA FOOTER -->
+    <footer class="footer">
+
+        <p>© 2026 ELVA. A little care, every day.</p>
+
+        <nav>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Contact</a>
+        </nav>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- BOOKING DATA -->
+    <script src="../js/data.js" defer></script>
+    <script src="../js/bookingConfirmation.js" defer></script>
+
+</body>
+</html>

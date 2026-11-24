@@ -1,0 +1,178 @@
+
+/* =========================================================
+   ELVA | BOOKING SUCCESS
+========================================================= */
+
+.success-layout {
+    display: flex;
+    justify-content: center;
+    margin: 45px auto 65px;
+    animation: rise .5s ease .15s both;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 38px 45px;
+
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 26px;
+
+    background: rgba(255, 255, 255, .78);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow: 0 18px 40px -25px rgba(18, 30, 60, .35);
+
+    text-align: center;
+}
+
+.success-check {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 20px;
+
+    border: 1px solid rgba(31, 122, 90, .2);
+    border-radius: 50%;
+
+    background: var(--green-light);
+    color: var(--green);
+
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.success-card h1 {
+    margin: 10px 0 0;
+
+    color: var(--navy);
+    font-family: var(--font);
+    font-size: clamp(27px, 4vw, 34px);
+    font-weight: 800;
+}
+
+.success-description {
+    max-width: 430px;
+    margin: 12px auto 25px;
+
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.success-details {
+    display: flex;
+    flex-direction: column;
+
+    padding: 5px 20px;
+
+    border: 1px solid rgba(18, 30, 60, .08);
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, .85);
+    text-align: left;
+}
+
+.success-details > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.success-details > div:last-child {
+    border-bottom: none;
+}
+
+.success-details small {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .07em;
+}
+
+.success-details strong {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+    text-align: right;
+}
+
+.success-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 48px;
+    margin-top: 24px;
+    padding: 13px 20px;
+
+    border: 1px solid var(--navy);
+    border-radius: 12px;
+
+    background: var(--navy);
+    color: var(--off);
+
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+
+    transition: background-color .25s ease,
+                transform .25s ease;
+}
+
+.success-button:hover {
+    background: var(--navy-2);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.success-secondary {
+    display: inline-block;
+    margin-top: 16px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: color .2s ease;
+}
+
+.success-secondary:hover {
+    color: var(--orange-text);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+
+    .success-layout {
+        margin: 25px auto 40px;
+    }
+
+    .success-card {
+        padding: 30px 20px;
+    }
+
+    .success-details {
+        padding: 5px 13px;
+    }
+
+    .success-details > div {
+        gap: 10px;
+    }
+
+    .success-details strong {
+        font-size: 11px;
+    }
+}
