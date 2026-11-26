@@ -1,172 +1,149 @@
-
 "use strict";
 
+// All the data of the coaching pages, in ONE object.
+// The data decides what exists; the pages only show it.
 const siteData = {
+  accounts: [
+    { id: 1, name: "Dina Brahimi", address: "12 rue Didouche, Algiers", email: "dina@example.dz", username: "dina", password: "Elva2026!" },
+    { id: 2, name: "Sami Belkacem", address: "5 avenue de l'ALN, Oran", email: "sami@example.dz", username: "sami", password: "Fit4ever" },
+    { id: 3, name: "Nour Haddad", address: "3 boulevard Zighout, Constantine", email: "nour@example.dz", username: "nour", password: "Yoga2026" },
+  ],
 
-    // USER ACCOUNTS
-    accounts: [
-        {
-            id: 1,
-            name: "Nour Haddad",
-            address: "Algiers",
-            email: "nour@example.dz",
-            username: "nour",
-            password: "Nour2026!"
-        },
-        {
-            id: 2,
-            name: "Sami Belkacem",
-            address: "Oran",
-            email: "sami@example.dz",
-            username: "sami",
-            password: "Sami2026!"
-        },
-        {
-            id: 3,
-            name: "Lina Amrani",
-            address: "Tizi Ouzou",
-            email: "lina@example.dz",
-            username: "lina",
-            password: "Lina2026!"
-        }
-    ],
+  categories: [
+    { id: 1, name: "Fitness" },
+    { id: 2, name: "Yoga" },
+    { id: 3, name: "Pilates" },
+    { id: 4, name: "Strength" },
+    { id: 5, name: "Cardio" },
+    { id: 6, name: "Nutrition" },
+  ],
 
-    // COACHES
-    coaches: [
-        {
-            id: 1,
-            name: "Sarah Benali",
-            specialty: "Fitness",
-            rating: 4.8,
-            reviewsCount: 124,
-            experience: 5,
-            clients: 300,
-            price: 2500,
-            available: true,
-            bio: "Certified fitness coach helping people build healthy habits.",
-            initials: "SB"
-        },
-        {
-            id: 2,
-            name: "Yasmine Karim",
-            specialty: "Yoga",
-            rating: 4.9,
-            reviewsCount: 98,
-            experience: 7,
-            clients: 250,
-            price: 2000,
-            available: true,
-            bio: "Yoga instructor focused on flexibility and balance.",
-            initials: "YK"
-        },
-        {
-            id: 3,
-            name: "Adam Haddad",
-            specialty: "Strength",
-            rating: 4.7,
-            reviewsCount: 86,
-            experience: 6,
-            clients: 180,
-            price: 3000,
-            available: false,
-            bio: "Strength coach helping clients improve their performance.",
-            initials: "AH"
-        },
-        {
-            id: 4,
-            name: "Maya Karim",
-            specialty: "Pilates",
-            rating: 4.9,
-            reviewsCount: 76,
-            experience: 4,
-            clients: 150,
-            price: 2200,
-            available: true,
-            bio: "Pilates coach focused on mobility and posture.",
-            initials: "MK"
-        },
-        {
-            id: 5,
-            name: "Adam Rahmani",
-            specialty: "Cardio",
-            rating: 4.6,
-            reviewsCount: 65,
-            experience: 3,
-            clients: 120,
-            price: 1800,
-            available: true,
-            bio: "Cardio coach helping clients improve endurance.",
-            initials: "AR"
-        }
-    ],
+  // ratingCounts = number of reviews with [5, 4, 3, 2, 1] stars
+  // dayOff: 0 = Sunday, 1 = Monday, ... 6 = Saturday
+  coaches: [
+    {
+      id: 1, name: "Sarah Benali", initials: "SB", color: "", specialty: "Yoga", price: 2500,
+      availability: "week", ratingCounts: [100, 15, 4, 1, 0], dayOff: 1, takenTimes: ["11:00", "17:00"],
+      bio: "Gentle, steady sessions to build flexibility and calm.",
+      about: "Certified yoga instructor with 5+ years of experience helping people build a stronger, healthier and more balanced life. I focus on body awareness, flexibility and mindfulness.",
+      tags: ["Yoga", "Flexibility", "Mindfulness"], languages: "English, French, Arabic", years: 5, clients: 300,
+      certifications: ["200h Yoga Teacher Training (Yoga Alliance)", "Prenatal Yoga Certification", "Mindfulness & Meditation Coaching"],
+      specialties: ["Hatha Yoga", "Vinyasa", "Prenatal Yoga", "Meditation", "Flexibility", "Stress Relief"],
+      quote: "Your journey doesn't have to be perfect. It just has to start.",
+    },
+    {
+      id: 2, name: "Karim B.", initials: "KB", color: "blueAvatar", specialty: "Strength", price: 3000,
+      availability: "today", ratingCounts: [70, 16, 1, 0, 0], dayOff: 5, takenTimes: ["09:30", "18:30"],
+      bio: "Progressive strength plans for beginners and beyond.",
+      about: "Strength coach who builds clear, progressive programmes. We start with good technique, then add weight step by step.",
+      tags: ["Strength", "Technique", "Mobility"], languages: "French, Arabic", years: 6, clients: 220,
+      certifications: ["Strength and Conditioning Certificate", "First Aid Certification"],
+      specialties: ["Beginner Strength", "Powerlifting", "Mobility", "Home Training"],
+      quote: "Small steps, repeated often, make you strong.",
+    },
+    {
+      id: 3, name: "Lina A.", initials: "LA", color: "orangeAvatar", specialty: "Pilates", price: 2800,
+      availability: "week", ratingCounts: [64, 0, 0, 0, 0], dayOff: 2, takenTimes: ["08:00", "15:30"],
+      bio: "Core-focused sessions with clear, careful guidance.",
+      about: "Pilates instructor focused on posture, breathing and core control, with careful corrections in every session.",
+      tags: ["Pilates", "Core", "Posture"], languages: "English, French", years: 4, clients: 180,
+      certifications: ["Mat Pilates Instructor Certification", "Posture and Core Training"],
+      specialties: ["Mat Pilates", "Core Strength", "Posture", "Breathing"],
+      quote: "Control comes before speed.",
+    },
+    {
+      id: 4, name: "Yanis D.", initials: "YD", color: "blueAvatar", specialty: "Cardio", price: 2200,
+      availability: "weekend", ratingCounts: [40, 12, 2, 0, 0], dayOff: 3, takenTimes: ["12:30", "19:30"],
+      bio: "Energetic plans to build stamina and keep you moving.",
+      about: "Cardio coach who mixes intervals and endurance work so that training stays fun and effective.",
+      tags: ["Cardio", "Endurance", "HIIT"], languages: "French, Arabic", years: 3, clients: 140,
+      certifications: ["Group Fitness Instructor", "HIIT Coaching Certificate"],
+      specialties: ["HIIT", "Running", "Endurance", "Fat Loss"],
+      quote: "Keep moving, even slowly.",
+    },
+    {
+      id: 5, name: "Amel H.", initials: "AH", color: "orangeAvatar", specialty: "Nutrition", price: 3500,
+      availability: "today", ratingCounts: [51, 0, 0, 0, 0], dayOff: 0, takenTimes: ["08:00", "14:00"],
+      bio: "Simple, realistic meal habits that support your training.",
+      about: "Nutrition coach who helps you build simple meal habits that fit your daily life and your training.",
+      tags: ["Nutrition", "Habits", "Wellness"], languages: "English, French, Arabic", years: 7, clients: 260,
+      certifications: ["Sports Nutrition Certificate", "Nutrition Coaching Diploma"],
+      specialties: ["Meal Planning", "Sports Nutrition", "Healthy Habits"],
+      quote: "A good habit beats a perfect plan.",
+    },
+    {
+      id: 6, name: "Nour K.", initials: "NK", color: "", specialty: "Fitness", price: 2700,
+      availability: "week", ratingCounts: [58, 12, 1, 0, 0], dayOff: 4, takenTimes: ["11:00", "12:30"],
+      bio: "All-round coaching shaped around your goals and schedule.",
+      about: "Fitness coach offering all-round training shaped around your goals, your level and your schedule.",
+      tags: ["Fitness", "Strength", "Cardio"], languages: "English, Arabic", years: 4, clients: 190,
+      certifications: ["Personal Trainer Certification", "First Aid Certification"],
+      specialties: ["Full Body", "Home Training", "Weight Management"],
+      quote: "Train for the life you want.",
+    },
+    {
+      id: 7, name: "Rania T.", initials: "RT", color: "blueAvatar", specialty: "Yoga", price: 2400,
+      availability: "weekend", ratingCounts: [22, 16, 2, 0, 0], dayOff: 1, takenTimes: ["09:30", "17:00"],
+      bio: "Relaxing flows to release tension after a busy week.",
+      about: "Yoga coach who offers slow, relaxing sessions to release tension and sleep better.",
+      tags: ["Yoga", "Relaxation", "Breathing"], languages: "French, Arabic", years: 3, clients: 90,
+      certifications: ["200h Yoga Teacher Training"],
+      specialties: ["Yin Yoga", "Breathing", "Relaxation"],
+      quote: "Rest is part of the practice.",
+    },
+    {
+      id: 8, name: "Mehdi L.", initials: "ML", color: "orangeAvatar", specialty: "Strength", price: 2000,
+      availability: "today", ratingCounts: [8, 10, 8, 2, 0], dayOff: 2, takenTimes: ["14:00", "18:30"],
+      bio: "Straightforward weight training for busy students.",
+      about: "Strength coach with short, efficient programmes designed for students.",
+      tags: ["Strength", "Beginners"], languages: "Arabic", years: 2, clients: 45,
+      certifications: ["Gym Instructor Certificate"],
+      specialties: ["Beginner Strength", "Short Workouts"],
+      quote: "Show up first. The rest follows.",
+    },
+    {
+      id: 9, name: "Ines Z.", initials: "IZ", color: "", specialty: "Pilates", price: 2600,
+      availability: "later", ratingCounts: [18, 10, 1, 0, 0], dayOff: 6, takenTimes: ["12:30", "19:30"],
+      bio: "Low-impact Pilates to move comfortably again.",
+      about: "Pilates coach specialised in gentle, low-impact sessions for all levels.",
+      tags: ["Pilates", "Mobility"], languages: "English, French", years: 5, clients: 120,
+      certifications: ["Mat Pilates Instructor Certification"],
+      specialties: ["Gentle Pilates", "Mobility", "Posture"],
+      quote: "Move well, then move more.",
+    },
+  ],
 
-    // COACHING CATEGORIES
-    categories: [
-        { id: 1, name: "Fitness" },
-        { id: 2, name: "Yoga" },
-        { id: 3, name: "Pilates" },
-        { id: 4, name: "Strength" },
-        { id: 5, name: "Cardio" },
-        { id: 6, name: "Nutrition" }
-    ],
+  timeSlots: [
+    { id: 1, time: "08:00", period: "morning" },
+    { id: 2, time: "09:30", period: "morning" },
+    { id: 3, time: "11:00", period: "morning" },
+    { id: 4, time: "12:30", period: "afternoon" },
+    { id: 5, time: "14:00", period: "afternoon" },
+    { id: 6, time: "15:30", period: "afternoon" },
+    { id: 7, time: "17:00", period: "evening" },
+    { id: 8, time: "18:30", period: "evening" },
+    { id: 9, time: "19:30", period: "evening" },
+  ],
 
-    // BOOKING AVAILABILITY
-    availability: [
-        {
-            id: 1,
-            coachId: 1,
-            date: "2026-11-25",
-            time: "10:00",
-            available: true
-        },
-        {
-            id: 2,
-            coachId: 1,
-            date: "2026-11-25",
-            time: "14:00",
-            available: true
-        },
-        {
-            id: 3,
-            coachId: 1,
-            date: "2026-11-26",
-            time: "16:00",
-            available: false
-        },
-        {
-            id: 4,
-            coachId: 2,
-            date: "2026-11-26",
-            time: "11:00",
-            available: true
-        }
-    ],
-
-    // REVIEWS
-    reviews: [
-        {
-            id: 1,
-            coachId: 1,
-            username: "Nour",
-            rating: 5,
-            comment: "Amazing coaching experience!",
-            date: "2026-11-10"
-        },
-        {
-            id: 2,
-            coachId: 1,
-            username: "Lina",
-            rating: 4,
-            comment: "Very professional and motivating.",
-            date: "2026-11-12"
-        },
-        {
-            id: 3,
-            coachId: 2,
-            username: "Sami",
-            rating: 5,
-            comment: "Great yoga sessions.",
-            date: "2026-11-15"
-        }
-    ]
+  reviews: [
+    { id: 1, coachId: 1, name: "Maya R.", date: "12 October 2026", rating: 5, tag: "Flexibility", text: "Sarah makes every session feel calm and unhurried. Her teaching helped me improve my flexibility classes." },
+    { id: 2, coachId: 1, name: "Nadia K.", date: "11 October 2026", rating: 5, tag: "Vinyasa", text: "Clear instructions, gentle corrections and a lovely atmosphere. I look forward to every session!" },
+    { id: 3, coachId: 1, name: "Yasmine S.", date: "14 October 2026", rating: 5, tag: "Prenatal Yoga", text: "Great prenatal sessions. She adapted every pose to how I felt that day. I only wish there were more evening slots." },
+    { id: 4, coachId: 1, name: "Omar T.", date: "9 October 2026", rating: 5, tag: "Mindfulness", text: "I was a complete beginner and never felt lost. Sarah's breathing work really helps with my stress." },
+    { id: 5, coachId: 1, name: "Lina M.", date: "8 October 2026", rating: 5, tag: "Flexibility", text: "Very professional and kind. The sessions are well paced and easy to follow online." },
+    { id: 6, coachId: 1, name: "Karim D.", date: "7 October 2026", rating: 4, tag: "Stress Relief", text: "Good at explaining. I would have liked a little more time for one-on-one feedback." },
+    { id: 7, coachId: 1, name: "Samia B.", date: "5 October 2026", rating: 4, tag: "Meditation", text: "Peaceful sessions. The sound was not always perfect, but the guidance was." },
+    { id: 8, coachId: 1, name: "Adel F.", date: "2 October 2026", rating: 3, tag: "Hatha Yoga", text: "Nice session, although the pace was a bit slow for me." },
+    { id: 9, coachId: 1, name: "Hana L.", date: "28 September 2026", rating: 5, tag: "Vinyasa", text: "I feel stronger and more relaxed after every class." },
+    { id: 10, coachId: 2, name: "Walid S.", date: "10 October 2026", rating: 5, tag: "Technique", text: "Karim fixed my squat technique in two sessions." },
+    { id: 11, coachId: 2, name: "Meriem A.", date: "3 October 2026", rating: 4, tag: "Beginner Strength", text: "A clear plan that is easy to follow." },
+    { id: 12, coachId: 3, name: "Sofia R.", date: "9 October 2026", rating: 5, tag: "Posture", text: "My posture has really improved." },
+    { id: 13, coachId: 4, name: "Amine K.", date: "6 October 2026", rating: 5, tag: "HIIT", text: "Intense and fun. The time flies." },
+    { id: 14, coachId: 4, name: "Sara M.", date: "1 October 2026", rating: 4, tag: "Running", text: "Helpful advice to prepare my first run." },
+    { id: 15, coachId: 5, name: "Rym H.", date: "8 October 2026", rating: 5, tag: "Meal Planning", text: "Realistic advice, with no strict diet." },
+    { id: 16, coachId: 6, name: "Yacine B.", date: "4 October 2026", rating: 5, tag: "Full Body", text: "Nour adapts every session to my schedule." },
+    { id: 17, coachId: 7, name: "Lydia N.", date: "7 October 2026", rating: 4, tag: "Relaxation", text: "Very relaxing after a long week." },
+    { id: 18, coachId: 8, name: "Anis T.", date: "2 October 2026", rating: 3, tag: "Short Workouts", text: "Useful workouts, but sessions sometimes start late." },
+    { id: 19, coachId: 9, name: "Kenza O.", date: "30 September 2026", rating: 5, tag: "Mobility", text: "Gentle and effective." },
+  ],
 };

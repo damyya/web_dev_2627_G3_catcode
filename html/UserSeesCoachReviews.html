@@ -42,7 +42,7 @@
                         <a class="nav-link" href="workouts.html">Workouts</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="coachingHome.html">Coaching</a>
+                        <a class="nav-link active" href="UserSeesCoachingHome.html">Coaching</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="my-coach.html">My Coach</a>
@@ -80,7 +80,7 @@
     <main class="page-wrap">
 
         <!-- BACK LINK -->
-        <a href="browseCoaches.html" class="backLink">
+        <a href="UserBrowseCoaches.html" class="backLink">
             ← Back to coaches
         </a>
 
@@ -94,17 +94,17 @@
 
                 <div class="profileInfo">
 
-                    <h1>Sarah Benali</h1>
+                    <h1 id="coach-name">Sarah Benali</h1>
 
                     <div class="coachRating">
                         <span class="star">★</span>
-                        <strong>4.8</strong>
+                        <strong id="coach-rating">4.8</strong>
                         <span class="reviewCount">(120 reviews)</span>
                     </div>
 
                     <div class="coachDetails">
                         <span>◉ Online sessions</span>
-                        <span>◉ English, French, Arabic</span>
+                        <span id="coach-languages">◉ English, French, Arabic</span>
                     </div>
 
                 </div>
@@ -113,9 +113,9 @@
 
             <div class="profileActions">
 
-                <a href="bookSession.html" class="bookButton">Book a session</a>
+                <a href="UserSeesCoachAvailability.html" class="bookButton to-availability">Book a session</a>
 
-                <a href="message.html" class="messageButton">Leave review</a>
+                <a href="#" class="messageButton leave-review">Leave review</a>
 
                 <button class="favoriteButton" type="button" aria-label="Add to favorites">♡</button>
 
@@ -127,13 +127,11 @@
          <!-- PROFILE TABS -->
         <nav class="profile-tabs">
 
-            <a href="coachProfile.html">About</a>
+            <a href="UserSeesCoachProfile.html" class="to-profile">About</a>
             
-            <a href="coachAvailability.html" class="active">
-                Availability
-            </a>
+            <a href="UserSeesCoachAvailability.html" class="to-availability">Availability</a>
 
-            <a href="coachReviews.html">Reviews</a>
+            <a href="UserSeesCoachReviews.html" class="active to-reviews">Reviews</a>
 
         </nav>
 
@@ -154,7 +152,7 @@
 
                     <h2>
                         What clients say
-                        <span>about Sarah.</span>
+                        <span id="intro-name">about Sarah.</span>
                     </h2>
 
                     <p>
@@ -179,175 +177,11 @@
 
 
                 <!-- REVIEW CARDS -->
-                <div class="reviewsGrid">
+                <!-- cards built by js/coachReviews.js -->
+                <div class="reviewsGrid"></div>
 
+                <p id="no-review" class="text-soft" hidden>No written review for this filter yet.</p>
 
-                    <!-- REVIEW 1 -->
-                    <article class="reviewCard" data-rating="5">
-
-                        <div class="reviewTop">
-
-                            <div class="reviewPerson">
-                                <div class="reviewAvatar">MR</div>
-                                <div>
-                                    <h3>Maya R.</h3>
-                                    <span>12 October 2026</span>
-                                </div>
-                            </div>
-
-                            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-
-                        </div>
-
-                        <p class="reviewText">
-                            Sarah makes every session feel calm and
-                            unhurried. Her teaching helped me improve
-                            my flexibility classes.
-                        </p>
-
-                        <span class="reviewTag">Flexibility</span>
-
-                    </article>
-
-
-                    <!-- REVIEW 2 -->
-                    <article class="reviewCard" data-rating="5">
-
-                        <div class="reviewTop">
-
-                            <div class="reviewPerson">
-                                <div class="reviewAvatar">NK</div>
-                                <div>
-                                    <h3>Nadia K.</h3>
-                                    <span>11 October 2026</span>
-                                </div>
-                            </div>
-
-                            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-
-                        </div>
-
-                        <p class="reviewText">
-                            Clear instructions, gentle corrections
-                            and a lovely atmosphere. I look forward
-                            to every session!
-                        </p>
-
-                        <span class="reviewTag">Vinyasa</span>
-
-                    </article>
-
-
-                    <!-- REVIEW 3 -->
-                    <article class="reviewCard" data-rating="5">
-
-                        <div class="reviewTop">
-
-                            <div class="reviewPerson">
-                                <div class="reviewAvatar">YS</div>
-                                <div>
-                                    <h3>Yasmine S.</h3>
-                                    <span>14 October 2026</span>
-                                </div>
-                            </div>
-
-                            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-
-                        </div>
-
-                        <p class="reviewText">
-                            Great prenatal sessions. She adapted
-                            every pose to how I felt that day.
-                            I only wish there were more evening slots.
-                        </p>
-
-                        <span class="reviewTag">Prenatal Yoga</span>
-
-                    </article>
-
-
-                    <!-- REVIEW 4 -->
-                    <article class="reviewCard" data-rating="5">
-
-                        <div class="reviewTop">
-
-                            <div class="reviewPerson">
-                                <div class="reviewAvatar">OT</div>
-                                <div>
-                                    <h3>Omar T.</h3>
-                                    <span>9 October 2026</span>
-                                </div>
-                            </div>
-
-                            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-
-                        </div>
-
-                        <p class="reviewText">
-                            I was a complete beginner and never felt
-                            lost. Sarah's breathing work really helps
-                            with my stress.
-                        </p>
-
-                        <span class="reviewTag">Mindfulness</span>
-
-                    </article>
-
-
-                    <!-- REVIEW 5 -->
-                    <article class="reviewCard" data-rating="5">
-
-                        <div class="reviewTop">
-
-                            <div class="reviewPerson">
-                                <div class="reviewAvatar">LM</div>
-                                <div>
-                                    <h3>Lina M.</h3>
-                                    <span>8 October 2026</span>
-                                </div>
-                            </div>
-
-                            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-
-                        </div>
-
-                        <p class="reviewText">
-                            Very professional and kind. The sessions
-                            are well paced and easy to follow online.
-                        </p>
-
-                        <span class="reviewTag">Flexibility</span>
-
-                    </article>
-
-
-                    <!-- REVIEW 6 -->
-                    <article class="reviewCard" data-rating="4">
-
-                        <div class="reviewTop">
-
-                            <div class="reviewPerson">
-                                <div class="reviewAvatar">KD</div>
-                                <div>
-                                    <h3>Karim D.</h3>
-                                    <span>7 October 2026</span>
-                                </div>
-                            </div>
-
-                            <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
-
-                        </div>
-
-                        <p class="reviewText">
-                            Good at explaining. I would have liked
-                            a little more time for one-on-one feedback.
-                        </p>
-
-                        <span class="reviewTag">Stress Relief</span>
-
-                    </article>
-
-                </div>
 
 
                 <!-- MORE REVIEWS -->
@@ -413,12 +247,12 @@
 
                         <div>
                             <small>Years of experience</small>
-                            <strong>5+</strong>
+                            <strong id="stat-years">5+</strong>
                         </div>
 
                         <div>
                             <small>Clients coached</small>
-                            <strong>300+</strong>
+                            <strong id="stat-clients">300+</strong>
                         </div>
 
                     </div>
@@ -438,9 +272,9 @@
                         towards feeling your best.
                     </p>
 
-                    <a href="coachAvailability.html" class="availabilityButton">See availability</a>
+                    <a href="UserSeesCoachAvailability.html" class="availabilityButton to-availability">See availability</a>
 
-                    <a href="message.html" class="sidebarMessage">Leave a review </a>
+                    <a href="#" class="sidebarMessage leave-review">Leave a review </a>
 
                 </div>
 
@@ -466,6 +300,10 @@
 
     <!-- BOOTSTRAP: MOBILE NAVBAR FUNCTIONALITY -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/coachReviews.js" defer></script>
 
 </body>
 

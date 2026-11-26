@@ -46,7 +46,7 @@
                         <a class="nav-link" href="workouts.html">Workouts</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="coachingHome.html">Coaching</a>
+                        <a class="nav-link active" href="UserSeesCoachingHome.html">Coaching</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="my-coach.html">My Coach</a>
@@ -84,7 +84,7 @@
     <main class="container">
 
         <!-- BACK TO COACHES -->
-        <a href="browseCoaches.html" class="back-link">
+        <a href="UserBrowseCoaches.html" class="back-link">
             ← Back to coaches
         </a>
 
@@ -96,12 +96,12 @@
 
             <div class="coach-info">
 
-                <h1>Sarah Benali</h1>
+                <h1 id="coach-name">Sarah Benali</h1>
 
                 <div class="rating">
                     <span>★</span>
-                    <strong>4.8</strong>
-                    <small>(120 reviews)</small>
+                    <strong id="coach-rating">4.8</strong>
+                    <small id="review-count">(120 reviews)</small>
                 </div>
 
                 <p>◉ Online sessions</p>
@@ -114,13 +114,13 @@
         <!-- PROFILE TABS -->
         <nav class="profile-tabs">
 
-            <a href="coachProfile.html">About</a>
+            <a href="UserSeesCoachProfile.html" class="to-profile">About</a>
             
-            <a href="coachAvailability.html" class="active">
+            <a href="UserSeesCoachAvailability.html" class="active to-availability">
                 Availability
             </a>
 
-            <a href="coachReviews.html">Reviews</a>
+            <a href="UserSeesCoachReviews.html" class="to-reviews">Reviews</a>
 
         </nav>
 
@@ -138,7 +138,7 @@
 
             <p>
                 Choose a day, then tap a free slot.
-                Sessions with Sarah are live, one to one and online.
+                Sessions with <span id="coach-first-name">Sarah</span> are live, one to one and online.
             </p>
 
             <div class="session-info">
@@ -170,8 +170,8 @@
                     <h3>November 2026</h3>
 
                     <div class="month-buttons">
-                        <button type="button" aria-label="Previous month">‹</button>
-                        <button type="button" aria-label="Next month">›</button>
+                        <button type="button" aria-label="Previous week">‹</button>
+                        <button type="button" aria-label="Next week">›</button>
                     </div>
 
                 </div>
@@ -187,41 +187,8 @@
                     <div class="day-heading">Sat</div>
                     <div class="day-heading">Sun</div>
 
+                    <!-- the 7 days are created by js/coachAvailability.js -->
 
-                    <label class="day unavailable">
-                        <input type="radio" name="date" disabled>
-                        <span>2</span>
-                    </label>
-
-                    <label class="day available">
-                        <input type="radio" name="date">
-                        <span>3</span>
-                    </label>
-
-                    <label class="day selected">
-                        <input type="radio" name="date" checked>
-                        <span>4</span>
-                    </label>
-
-                    <label class="day available">
-                        <input type="radio" name="date">
-                        <span>5</span>
-                    </label>
-
-                    <label class="day available">
-                        <input type="radio" name="date">
-                        <span>6</span>
-                    </label>
-
-                    <label class="day available">
-                        <input type="radio" name="date">
-                        <span>7</span>
-                    </label>
-
-                    <label class="day available">
-                        <input type="radio" name="date">
-                        <span>8</span>
-                    </label>
 
                 </div>
 
@@ -242,24 +209,7 @@
 
                     <h3>☀ Morning</h3>
 
-                    <div class="time-slots">
-
-                        <label class="time-slot">
-                            <input type="radio" name="time">
-                            <span>08:00</span>
-                        </label>
-
-                        <label class="time-slot">
-                            <input type="radio" name="time">
-                            <span>09:30</span>
-                        </label>
-
-                        <label class="time-slot taken">
-                            <input type="radio" name="time" disabled>
-                            <span>11:00</span>
-                        </label>
-
-                    </div>
+                    <div class="time-slots" id="slots-morning"></div>
 
                 </div>
 
@@ -269,24 +219,7 @@
 
                     <h3>☀ Afternoon</h3>
 
-                    <div class="time-slots">
-
-                        <label class="time-slot">
-                            <input type="radio" name="time">
-                            <span>12:30</span>
-                        </label>
-
-                        <label class="time-slot selected-time">
-                            <input type="radio" name="time" checked>
-                            <span>14:00</span>
-                        </label>
-
-                        <label class="time-slot">
-                            <input type="radio" name="time">
-                            <span>15:30</span>
-                        </label>
-
-                    </div>
+                    <div class="time-slots" id="slots-afternoon"></div>
 
                 </div>
 
@@ -296,24 +229,7 @@
 
                     <h3>☾ Evening</h3>
 
-                    <div class="time-slots">
-
-                        <label class="time-slot taken">
-                            <input type="radio" name="time" disabled>
-                            <span>17:00</span>
-                        </label>
-
-                        <label class="time-slot">
-                            <input type="radio" name="time">
-                            <span>18:30</span>
-                        </label>
-
-                        <label class="time-slot">
-                            <input type="radio" name="time">
-                            <span>19:30</span>
-                        </label>
-
-                    </div>
+                    <div class="time-slots" id="slots-evening"></div>
 
                 </div>
 
@@ -377,6 +293,12 @@
         </div>
 
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/coachAvailability.js" defer></script>
 
 </body>
 </html>

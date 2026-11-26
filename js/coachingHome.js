@@ -1,20 +1,13 @@
-
 "use strict";
 
-// Select all category links
-const categoryLinks = document.querySelectorAll(".categoryChip");
+// Coaching home: the category chips come from the data.
+// Each chip opens the browse page already filtered.
+const categoryList = document.querySelector("#category-list");
 
-// Fill categories using siteData
-siteData.categories.forEach(function(category, index) {
+function createChip(category) {
+  const link = makeElement("a", "categoryChip", category.name);
+  link.href = `UserBrowseCoaches.html?category=${category.name}`;
+  return link;
+}
 
-    const link = categoryLinks[index];
-
-    if (link) {
-
-        link.querySelector(".categoryName").textContent = category.name;
-
-        link.dataset.id = category.id;
-
-    }
-
-});
+categoryList.replaceChildren(...siteData.categories.map(createChip));

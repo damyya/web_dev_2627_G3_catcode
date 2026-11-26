@@ -45,7 +45,7 @@
                         <a class="nav-link" href="workouts.html">Workouts</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="coachingHome.html">Coaching</a>
+                        <a class="nav-link active" href="UserSeesCoachingHome.html">Coaching</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="my-coach.html">My Coach</a>
@@ -187,14 +187,8 @@
                 <a href="UserBrowseCoaches.html">View all</a>
             </div>
 
-            <div class="categoryList">
-                <a class="categoryChip" href="UserBrowseCoaches.html">Fitness</a>
-                <a class="categoryChip" href="UserBrowseCoaches.html">Yoga</a>
-                <a class="categoryChip" href="UserBrowseCoaches.html">Pilates</a>
-                <a class="categoryChip" href="UserBrowseCoaches.html">Strength</a>
-                <a class="categoryChip" href="UserBrowseCoaches.html">Cardio</a>
-                <a class="categoryChip" href="UserBrowseCoaches.html">Nutrition</a>
-            </div>
+            <!-- filled by js/coachingHome.js -->
+            <div class="categoryList" id="category-list"></div>
 
         </section>
 
@@ -215,8 +209,10 @@
 
     <!-- Bootstrap only: mobile navbar functionality -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/data.js" defer></script>
-    <script src="js/coachingHome.js" defer></script>
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/coachingHome.js" defer></script>
 
 
 </body>

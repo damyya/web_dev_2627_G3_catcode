@@ -1,14 +1,9 @@
-
 "use strict";
 
-// Find an account using its username and password
+// For the login page (Lab 6, Task 3). Load data.js before this file.
+// Returns the matching account, or undefined.
 function findAccount(username, password) {
-
-    return siteData.accounts.find(function(account) {
-
-        return account.username === username &&
-               account.password === password;
-
-    });
-
+  return siteData.accounts.find(
+    (account) => account.username === username && account.password === password
+  );
 }

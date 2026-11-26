@@ -54,7 +54,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link active" href="coachingHome.html">Coaching</a>
+                        <a class="nav-link active" href="UserSeesCoachingHome.html">Coaching</a>
                     </li>
 
                     <li class="nav-item">
@@ -167,7 +167,7 @@
                 </div>
 
 
-                <form id="payment-form">
+                <form id="payment-form" novalidate>
 
                     <div class="form-field">
                         <label for="card-number">Card Number</label>
@@ -210,7 +210,7 @@
                         Your card information is used only for this payment demonstration.
                     </div>
 
-                    <p id="payment-error" class="payment-error"></p>
+                    <p id="payment-error" class="payment-error" role="alert"></p>
 
                 </form>
 
@@ -302,8 +302,7 @@
                     <span>Total amount due</span>
                 </div>
 
-                <button type="button" class="complete-payment-button"
-                    onclick="window.location.href='bookingSuccess.html'">
+                <button type="submit" form="payment-form" class="complete-payment-button">
                     Complete Payment
                 </button>
 
@@ -341,7 +340,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+    <script src="../js/data.js" defer></script>
+    <script src="../js/common.js" defer></script>
     <script src="../js/onlinePayment.js" defer></script>
+
 
 </body>
 
