@@ -11,6 +11,8 @@
 const COMMISSION = 0.15;                    // ELVA keeps 15%, the coach gets 85%
 const TODAY = new Date(2026, 10, 8);        // fixed "today" for the demo (month 10 = November). Later: new Date()
 const COACH = siteData.coaches[0];
+const DEMO_CLOCK = "17:25";                 // fixed "now" (time of day) for the demo. Later: the real clock
+const JOIN_BEFORE = 10;                     // the room opens 10 minutes before the start
 
 // Sessions created or edited on coach-create-session.html are kept in the browser (localStorage)
 // so they also show up on the Sessions page. Only a demo: PHP + the database will do this job later.
@@ -57,6 +59,19 @@ function dayLong(iso) {                     // "Tuesday, November 10"
 function money(n) { return Math.round(n).toLocaleString("en-US") + " DA"; }
 function mine(price) { return price * (1 - COMMISSION); }          // what the coach receives
 function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+function minutesOf(hhmm) { const p = hhmm.split(":"); return Number(p[0]) * 60 + Number(p[1]); }   // "17:30" -> 1050
+function hhmmOf(total) { return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0"); }   // 1050 -> "17:30"
+// Can the coach join this session now? "later" (not yet), "open" (from 10 minutes before until the end) or "over"
+function joinState(s) {
+    const diff = daysFromToday(s.date);
+    if (diff > 0) return "later";
+    if (diff < 0) return "over";
+    const now = minutesOf(DEMO_CLOCK);
+    const start = minutesOf(s.time);
+    if (now < start - JOIN_BEFORE) return "later";
+    if (now >= start + s.minutes) return "over";
+    return "open";
+}
 function byDate(a, b) { return (a.date + a.time).localeCompare(b.date + b.time); }
 
 // Find things by their id
@@ -104,6 +119,10 @@ const ICONS = {
     key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/>',
     out: '<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/>',
     trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    micoff: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/>',
+    camoff: '<rect x="3" y="6" width="12.5" height="12" rx="3"/><path d="M15.5 10.5 21 7.5v9l-5.5-3M4 4l16 16"/>',
+    end: '<path d="M3 14c5-4 13-4 18 0l-2 3-4-1.5v-2.5c-2-.7-4-.7-6 0V15.5L5 17z"/>',
     idcard: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16c.5-1.6 1.5-2.3 2.5-2.3s2 .7 2.5 2.3M14 10h4M14 14h3"/>'
 };
 function icon(name, size, stroke) {

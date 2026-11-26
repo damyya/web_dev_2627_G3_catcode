@@ -58,11 +58,14 @@ function createUpcomingRow(s) {
     meta.append(gain, make("span", "tag tag-ok", "Client paid"));
 
     const actions = make("div", "row-actions");
-    if (diff === 0) {                       // today: the coach can join the video session
+    const room = joinState(s);              // the room is open from 10 minutes before the start until the end
+    if (room === "open") {
         const join = make("a", "btn-join");
-        join.href = "session-room.html";
+        join.href = "session-room.html?id=" + s.id;
         join.append(icon("cam", 16), "Join session");
         actions.append(join);
+    } else if (diff === 0) {
+        actions.append(make("span", "row-hint", room === "later" ? "Opens at " + timeText(hhmmOf(minutesOf(s.time) - JOIN_BEFORE)) : "Session time is over"));
     } else {
         actions.append(make("span", "row-hint", s.isNew ? "New booking" : "In " + plural(diff, "day")));
     }
