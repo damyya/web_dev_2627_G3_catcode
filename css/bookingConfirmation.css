@@ -867,6 +867,47 @@ a {
     color: var(--orange-text);
 }
 
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    max-width: 1248px;
+    width: calc(100% - 112px);
+
+    margin: 0 auto;
+
+    padding: 22px 0;
+
+    border-top: 1px solid var(--line);
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer p {
+    margin: 0;
+}
+
+.footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.footer a {
+    color: inherit;
+
+    transition: color .2s ease;
+}
+
+.footer a:hover {
+    color: var(--orange-text);
+}
+
 
 @media (max-width: 576px) {
 
