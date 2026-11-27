@@ -8,6 +8,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/login.js" defer></script>
 </head>
 <body>
 <div class="auth">
@@ -15,7 +19,7 @@
 
   <main class="auth__main">
     <!-- Frontend only: action="#" will be replaced later with the real address -->
-    <form class="form form--narrow" action="#" method="post">
+    <form class="form form--narrow" id="login-form" action="#" method="post">
       <h1>Log in</h1>
       <p class="form__intro">Choose your account type, then enter your details.</p>
 
@@ -31,9 +35,10 @@
 
       <div class="row-between">
         <label><input type="checkbox" name="remember"> Remember me</label>
-        <a href="#"><strong>Forgot password?</strong></a>
+        <a href="forgot-password.html"><strong>Forgot password?</strong></a>
       </div>
 
+      <p id="login-error" class="form__intro" role="alert" aria-live="polite"></p>
       <button class="btn btn--full" type="submit">Log in</button>
       <p class="form__links">New here? <a href="signup.html#athlete">Sign up as an athlete</a> or <a href="signup.html#coach">as a coach</a></p>
     </form>
