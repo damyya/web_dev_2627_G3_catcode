@@ -8,6 +8,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/signup.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/signup.js" defer></script>
 </head>
 <body>
 <div class="auth">
@@ -36,7 +40,7 @@
             <div class="field"><label for="a-first">First name</label><input type="text" id="a-first" name="first_name" autocomplete="given-name" required></div>
             <div class="field"><label for="a-last">Last name</label><input type="text" id="a-last" name="last_name" autocomplete="family-name" required></div>
             <div class="field"><label for="a-email">Email</label><input type="email" id="a-email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
-            <div class="field"><label for="a-phone">Phone (optional)</label><input type="tel" id="a-phone" name="phone" placeholder="+213" autocomplete="tel"></div>
+            <div class="field"><label for="a-phone">Phone (optional)</label><input type="tel" id="a-phone" name="phone" placeholder="0551234567 or +213551234567" autocomplete="tel" pattern="(\+213|0)(5|6|7)[0-9]{8}" title="Use an Algerian mobile number, for example 0551234567 or +213551234567"></div>
             <div class="field"><label for="a-pw">Password</label><input type="password" id="a-pw" name="password" minlength="8" placeholder="Min. 8 characters" autocomplete="new-password" required></div>
             <div class="field"><label for="a-pw2">Confirm password</label><input type="password" id="a-pw2" name="password_confirm" minlength="8" placeholder="Repeat password" autocomplete="new-password" required></div>
           </div>
@@ -88,6 +92,7 @@
         </fieldset>
 
         <label class="terms"><input type="checkbox" name="terms" required> I agree to the terms and privacy policy</label>
+        <p id="athlete-error" role="alert"></p>
         <button class="btn btn--full" type="submit">Create account</button>
         <p class="form__links">Already have an account? <a href="login.html">Log in</a></p>
       </form>
@@ -103,7 +108,7 @@
             <div class="field"><label for="c-first">First name</label><input type="text" id="c-first" name="first_name" autocomplete="given-name" required></div>
             <div class="field"><label for="c-last">Last name</label><input type="text" id="c-last" name="last_name" autocomplete="family-name" required></div>
             <div class="field"><label for="c-email">Email</label><input type="email" id="c-email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
-            <div class="field"><label for="c-phone">Phone / WhatsApp</label><input type="tel" id="c-phone" name="phone" placeholder="+213" autocomplete="tel" required></div>
+            <div class="field"><label for="c-phone">Phone / WhatsApp</label><input type="tel" id="c-phone" name="phone" placeholder="0551234567 or +213551234567" autocomplete="tel" pattern="(\+213|0)(5|6|7)[0-9]{8}" title="Use an Algerian mobile number, for example 0551234567 or +213551234567" required></div>
             <div class="field"><label for="c-pw">Password</label><input type="password" id="c-pw" name="password" minlength="8" placeholder="Min. 8 characters" autocomplete="new-password" required></div>
             <div class="field"><label for="c-pw2">Confirm password</label><input type="password" id="c-pw2" name="password_confirm" minlength="8" placeholder="Repeat password" autocomplete="new-password" required></div>
           </div>
@@ -153,6 +158,7 @@
         </fieldset>
 
         <label class="terms"><input type="checkbox" name="confirm" required> I confirm my documents are genuine and accept the terms</label>
+        <p id="coach-error" role="alert"></p>
         <button class="btn btn--full" type="submit">Submit for review</button>
         <p class="form__links">Already approved? <a href="login.html">Log in</a></p>
       </form>
