@@ -92,7 +92,7 @@ function filteredCoaches() {
 
   return siteData.coaches.filter((coach) =>
     `${coach.name} ${coach.specialty}`.toLowerCase().includes(text) &&
-    (category === "" || coach.specialty === category) &&
+    (category === "" || coach.specialty.startsWith(category)) &&
     matchesAvailability(coach, availabilityFilter.value) &&
     averageRating(coach) >= minRating
   );

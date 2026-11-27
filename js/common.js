@@ -2,7 +2,7 @@
 
 // Functions shared by the coaching pages. Load it after data.js.
 
-const SESSION_MINUTES = 45;
+const SESSION_MINUTES = 60;
 const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
   "August", "September", "October", "November", "December"];
