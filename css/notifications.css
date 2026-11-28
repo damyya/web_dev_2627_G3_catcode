@@ -391,3 +391,20 @@
     margin: 0 auto;
     padding: 42px 20px 70px;
 }
+.notification-section[hidden] { display: none; }
+
+.notification-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+    padding: 16px 20px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(24, 38, 79, .06);
+}
+.notification-card.is-unread { border-left: 4px solid var(--orange); }
+.notification-body { flex: 1; min-width: 0; }
+.notification-body strong { display: block; }
+.notification-body p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.notification-time { color: var(--muted); font-size: 13px; white-space: nowrap; }

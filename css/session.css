@@ -46,3 +46,10 @@
 /* layout without sidebar (the navbar itself is in nav-bar.css) */
 .app-shell { display: block; min-height: 100vh; }
 .app-main { margin: 0 auto; width: 100%; max-width: 1240px; padding: 32px 16px 56px; }
+button.btn-orange, button.btn-line { font-family: inherit; cursor: pointer; }
+button.btn-orange:disabled { opacity: .45; cursor: not-allowed; }
+.session-row .cancel-btn { flex: none; }
+.form-note { min-height: 20px; margin: 12px 0 0; font-size: 14px; font-weight: 700; color: #A32A20; }
+.form-note.ok { color: var(--green); }
+.session-row { cursor: pointer; }
+.session-row.is-selected { background: rgba(227, 107, 31, .08); border-radius: 16px; }

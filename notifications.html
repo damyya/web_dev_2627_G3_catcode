@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,342 +6,97 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ELVA | Notifications</title>
 
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-    <!-- Shared CSS -->
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/client.css">
     <link rel="stylesheet" href="user-damya-farah/navbar.css">
-
-    <!-- Page CSS -->
     <link rel="stylesheet" href="css/notifications.css">
 </head>
 
-<body>
+<body class="page-notifications">
+    <div class="app-shell">
 
-<div class="app-shell">
-
-    <!-- NAVBAR -->
+    <!-- ===== NAVBAR: copy from here ===== -->
     <header class="topnav">
-
-        <a class="brand" href="index.html" aria-label="ELVA home">
-            elva<span>.</span>
-        </a>
+        <a class="brand" href="index.html" aria-label="ELVA home">elva<span>.</span></a>
 
         <nav class="top-links" aria-label="Main menu">
-            <a class="top-link" href="dashboard.html">Home</a>
-            <a class="top-link" href="library.html">Workouts</a>
-            <a class="top-link" href="coaching.html">Coaching</a>
-            <a class="top-link" href="mycoach.html">My Coach</a>
-            <a class="top-link" href="nutrition.html">nutrition</a>
-            <a class="top-link" href="session.html">my sessions</a>
+            <a class="top-link link-home"      href="dashboard.html" aria-current="page">Home</a>
+            <a class="top-link link-workout"  href="library.html">Workouts</a>
+            <a class="top-link link-coaching"  href="coaching.html">Coaching</a>
+            <a class="top-link link-mycoach"   href="mycoach.html">My Coach</a>
+            <a class="top-link link-nutrition" href="nutrition.html">Nutrition</a>
+            <a class="top-link link-session"  href="session.html">My Sessions</a>
         </nav>
 
         <div class="topnav-right">
-
-            <!-- Active notification icon -->
-            <a class="icon-btn active-page"
-               href="notifications.html"
-               aria-label="Notifications"
-               aria-current="page">
-
-                <i class="bi bi-bell"></i>
-                <span class="dot"></span>
-
+            <a class="icon-btn" href="notifications.html" aria-label="Notifications">
+                <i class="bi bi-bell"></i><span class="dot"></span>
             </a>
-
-            <a class="avatar" href="profile.html"
-               aria-label="Open my profile">DB</a>
-
+            <a class="avatar" href="profile.html" aria-label="Open my profile" id="user-avatar"></a>
         </div>
     </header>
+    <!-- ===== NAVBAR: end ===== -->
 
+        <main class="app-main notifications-page">
 
-    <!-- MAIN CONTENT -->
-    <main class="app-main notifications-page">
-
-        <!-- Page heading -->
-        <section class="notification-heading">
-
-            <div>
-                <h1 class="title-xl">
-                    Notifications<span class="accent">.</span>
-                </h1>
-
-                <p class="page-sub">
-                    Stay updated with your workouts, coaching and progress.
-                </p>
-            </div>
-
-            <div class="notification-counter">
-                <div class="counter-icon">
-                    <i class="bi bi-bell"></i>
-                </div>
-
+            <section class="notification-heading">
                 <div>
-                    <strong>3</strong>
-                    <span>new notifications</span>
-                </div>
-            </div>
-
-        </section>
-
-
-        <!-- FILTERS -->
-        <section class="notification-filters">
-
-            <a href="#" class="filter-btn active">
-                All <span>6</span>
-            </a>
-
-            <a href="#" class="filter-btn">Coaching</a>
-
-            <a href="#" class="filter-btn">Workouts</a>
-
-            <a href="#" class="filter-btn">Nutrition</a>
-
-        </section>
-
-
-        <!-- TODAY -->
-        <section class="notification-section">
-
-            <div class="section-heading">
-                <h2>Today</h2>
-                <span>Recent activity</span>
-            </div>
-
-
-            <!-- Notification 1 -->
-            <article class="notification-card">
-
-                <div class="notification-icon coaching-icon">
-                    <i class="bi bi-calendar2-check"></i>
+                    <h1 class="title-xl">Notifications<span class="accent">.</span></h1>
+                    <p class="page-sub">Stay updated with your workouts, coaching and progress.</p>
                 </div>
 
-                <div class="notification-content">
-
-                    <div class="notification-category">
-                        COACHING
-                        <span class="unread-dot"></span>
+                <div class="notification-counter">
+                    <div class="counter-icon"><i class="bi bi-bell"></i></div>
+                    <div>
+                        <strong id="newCount"></strong>
+                        <span id="newLabel"></span>
                     </div>
-
-                    <h3>Your coaching session is confirmed</h3>
-
-                    <p>
-                        Your upcoming session with your coach has been scheduled.
-                        Check your sessions for the details.
-                    </p>
-
-                    <span class="notification-time">
-                        <i class="bi bi-clock"></i>
-                        2 hours ago
-                    </span>
-
-                    <a href="session.html" class="notification-action">
-                        View session <i class="bi bi-arrow-right"></i>
-                    </a>
-
                 </div>
+            </section>
 
-            </article>
+            <!-- filters -->
+            <section class="notification-filters">
+                <a href="#" class="filter-btn active" data-filter="all">All <span id="allCount"></span></a>
+                <a href="#" class="filter-btn" data-filter="coaching">Coaching</a>
+                <a href="#" class="filter-btn" data-filter="workouts">Workouts</a>
+                <a href="#" class="filter-btn" data-filter="nutrition">Nutrition</a>
+            </section>
 
-
-            <!-- Notification 2 -->
-            <article class="notification-card">
-
-                <div class="notification-icon workout-icon">
-                    <i class="bi bi-lightning-charge"></i>
+            <!-- the cards are created by notifications.js -->
+            <section class="notification-section" id="todaySection">
+                <div class="section-heading">
+                    <h2>Today</h2>
+                    <span>Recent activity</span>
                 </div>
+            </section>
 
-                <div class="notification-content">
-
-                    <div class="notification-category">
-                        WORKOUTS
-                        <span class="unread-dot"></span>
-                    </div>
-
-                    <h3>Ready for your next workout?</h3>
-
-                    <p>
-                        Your workout library is waiting.
-                        Pick a session and keep building your routine.
-                    </p>
-
-                    <span class="notification-time">
-                        <i class="bi bi-clock"></i>
-                        5 hours ago
-                    </span>
-
-                    <a href="library.html" class="notification-action">
-                        Explore workouts <i class="bi bi-arrow-right"></i>
-                    </a>
-
+            <section class="notification-section yesterday-section" id="yesterdaySection">
+                <div class="section-heading">
+                    <h2>Yesterday</h2>
+                    <span>Previous activity</span>
                 </div>
+            </section>
 
-            </article>
+            <p class="empty-note" id="emptyNotes" hidden>No notification in this category.</p>
+             <footer class="site-footer">
+            <p class="footer-copy">© 2026 ELVA. A little care, every day.</p>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </footer> 
+        </main>
+    </div>
 
-
-            <!-- Notification 3 -->
-            <article class="notification-card">
-
-                <div class="notification-icon coach-update-icon">
-                    <i class="bi bi-chat-dots"></i>
-                </div>
-
-                <div class="notification-content">
-
-                    <div class="notification-category">
-                        COACHING
-                        <span class="unread-dot"></span>
-                    </div>
-
-                    <h3>A new update from your coach</h3>
-
-                    <p>
-                        Your coach has updated your training plan.
-                        Check your coaching page for the latest details.
-                    </p>
-
-                    <span class="notification-time">
-                        <i class="bi bi-clock"></i>
-                        8 hours ago
-                    </span>
-
-                    <a href="mycoach.html" class="notification-action">
-                        View update <i class="bi bi-arrow-right"></i>
-                    </a>
-
-                </div>
-
-            </article>
-
-        </section>
-
-
-        <!-- YESTERDAY -->
-        <section class="notification-section yesterday-section">
-
-            <div class="section-heading">
-                <h2>Yesterday</h2>
-                <span>Previous activity</span>
-            </div>
-
-
-            <!-- Notification 4 -->
-            <article class="notification-card read">
-
-                <div class="notification-icon nutrition-icon">
-                    <i class="bi bi-bar-chart-line"></i>
-                </div>
-
-                <div class="notification-content">
-
-                    <div class="notification-category">
-                        NUTRITION
-                    </div>
-
-                    <h3>Your daily nutrition summary is ready</h3>
-
-                    <p>
-                        Review your calories and protein intake
-                        and keep track of your daily progress.
-                    </p>
-
-                    <span class="notification-time">
-                        <i class="bi bi-clock"></i>
-                        Yesterday
-                    </span>
-
-                    <a href="nutrition.html" class="notification-action">
-                        View nutrition <i class="bi bi-arrow-right"></i>
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- Notification 5 -->
-            <article class="notification-card read">
-
-                <div class="notification-icon workout-icon">
-                    <i class="bi bi-trophy"></i>
-                </div>
-
-                <div class="notification-content">
-
-                    <div class="notification-category">
-                        WORKOUTS
-                    </div>
-
-                    <h3>Keep up your consistency!</h3>
-
-                    <p>
-                        You have completed another workout.
-                        Every session brings you one step forward.
-                    </p>
-
-                    <span class="notification-time">
-                        <i class="bi bi-clock"></i>
-                        Yesterday
-                    </span>
-
-                    <a href="dashboard.html" class="notification-action">
-                        View progress <i class="bi bi-arrow-right"></i>
-                    </a>
-
-                </div>
-
-            </article>
-
-
-            <!-- Notification 6 -->
-            <article class="notification-card read">
-
-                <div class="notification-icon coaching-icon">
-                    <i class="bi bi-person-check"></i>
-                </div>
-
-                <div class="notification-content">
-
-                    <div class="notification-category">
-                        COACHING
-                    </div>
-
-                    <h3>Your coach profile is ready</h3>
-
-                    <p>
-                        Visit your coach profile to see your
-                        training information and coaching details.
-                    </p>
-
-                    <span class="notification-time">
-                        <i class="bi bi-clock"></i>
-                        Yesterday
-                    </span>
-
-                    <a href="mycoach.html" class="notification-action">
-                        View my coach <i class="bi bi-arrow-right"></i>
-                    </a>
-
-                </div>
-
-            </article>
-
-        </section>
-
-    </main>
-
-</div>
-
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/notification.js"></script>
 </body>
+
 </html>

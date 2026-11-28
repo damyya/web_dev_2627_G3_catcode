@@ -69,14 +69,40 @@
     text-transform: uppercase;
     color: var(--orange-text);
 }
-.upcoming-person { display: flex; align-items: center; gap: 16px; }
-.upcoming-person .avatar { width: 60px; height: 60px; font-size: 18px; }
-.upcoming-name { font-size: 20px; font-weight: 800; line-height: 1.2; }
-.upcoming-meta { color: var(--muted); font-size: 15px; }
+.upcoming {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 16px 40px rgba(24, 38, 79, .18);
+}
+.upcoming .upcoming-label { color: var(--orange-light); margin: 0; }
+.upcoming-person { display: flex; align-items: center; gap: 14px; }
+.upcoming .upcoming-name { color: #fff; font-size: 20px; font-weight: 800; }
+.upcoming .upcoming-meta { color: rgba(255, 255, 255, .7); }
 
-.upcoming-actions { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
-.upcoming-actions .btn-orange { flex: 1; }
+.upcoming-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.up-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, .9);
+}
+.up-chip-accent { background: var(--orange); color: #fff; }
 
+.upcoming-note {
+    padding: 14px 16px; border-radius: 18px;
+    background: rgba(255, 255, 255, .07);
+    border-left: 3px solid var(--orange);
+}
+.upcoming-note small { color: rgba(255, 255, 255, .6); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.upcoming-note p { margin: 4px 0 0; font-size: 14px; color: rgba(255, 255, 255, .9); }
+
+.upcoming-actions { display: flex; align-items: center; gap: 10px; margin-top: auto; }
+.upcoming-actions .btn-small { flex: 1; text-align: center; }
+.upcoming .btn-circle { border-color: rgba(255, 255, 255, .4); color: #fff; }
+.upcoming .btn-circle:hover { background: rgba(255, 255, 255, .12); }
 /* round outlined button (video icon) */
 .btn-circle {
     flex: none;
@@ -146,3 +172,72 @@
 /* layout without sidebar (the navbar itself is in nav-bar.css) */
 .app-shell { display: block; min-height: 100vh; }
 .app-main { margin: 0 auto; width: 100%; max-width: 1240px; padding: 32px 16px 56px; }
+/* Weekly chart: 7 columns, bars grow from the bottom */
+.wc-plot {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    align-items: end;
+    justify-items: center;
+    height: 200px;
+    border-bottom: 1px solid rgba(24, 38, 79, .15);
+}
+
+.wc-bar {
+    display: block;
+    width: min(38px, 70%);
+    height: var(--h, 0%);          /* set by dashboard.js */
+    border-radius: 10px 10px 0 0;
+    background: var(--orange);
+    transition: height .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Days under the chart */
+.wc-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+/* Customize program window */
+.cz-day { margin-bottom: 18px; }
+.cz-day-name { font-size: 16px; font-weight: 800; margin: 0 0 8px; color: var(--navy); }
+.cz-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 16px;
+    background: #F3F6FB;
+    font-weight: 600;
+}
+.cz-del {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #A32A20;
+    cursor: pointer;
+    transition: background-color .25s ease;
+}
+.cz-del:hover, .cz-del:focus-visible { background: rgba(163, 42, 32, .12); }
+.cz-del:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* the same styles the library window uses (copy here if dashboard does not load library.css) */
+.ex-modal { border: 0; border-radius: 28px; font-family: 'Manrope', sans-serif; }
+.ex-title { font-size: 24px; font-weight: 800; color: var(--navy); }
+.ex-footer { display: flex; gap: 12px; border-top: 1px solid var(--line); }
+.wc-bar {
+    min-height: 6px;
+}
+.wc-bar[style*="--h: 0%"] {
+    background: rgba(24, 38, 79, .12);
+}
+.wc-plot { height: 200px; }
+.week-chart { padding-top: 8px; }
+.dash-grid { align-items: stretch; }

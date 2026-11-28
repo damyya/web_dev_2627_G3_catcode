@@ -1,4 +1,3 @@
-
 /* ELVA | Shared Navbar */
 
 /* Colors */
@@ -68,12 +67,6 @@
     transition: color .25s ease, background-color .25s ease;
 }
 
-/* Current Page: white text + orange underline */
-.top-link[aria-current="page"] {
-    color: #fff;
-    background: transparent;
-}
-
 /* Orange Underline */
 .top-link::after {
     content: "";
@@ -88,8 +81,24 @@
     transition: width .25s ease;
 }
 
-/* Underline stays visible on current page */
-.top-link[aria-current="page"]::after {
+/* Current Page: white text */
+.page-home      .link-home,
+.page-workout  .link-workout,
+.page-coaching  .link-coaching,
+.page-mycoach   .link-mycoach,
+.page-nutrition .link-nutrition,
+.page-session  .link-session {
+    color: #fff;
+    background: transparent;
+}
+
+/* Current Page: orange underline stays visible */
+.page-home      .link-home::after,
+.page-workout  .link-workout::after,
+.page-coaching  .link-coaching::after,
+.page-mycoach   .link-mycoach::after,
+.page-nutrition .link-nutrition::after,
+.page-session  .link-session::after {
     width: 18px;
 }
 
@@ -215,4 +224,79 @@
     .top-link::after {
         transition: none;
     }
+}
+/* ELVA | Shared Footer */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    width: min(1240px, calc(100% - 32px));
+    margin: 24px auto 0;
+    padding: 24px 0 32px;
+    border-top: 1px solid rgba(24, 38, 79, .12);
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    color: var(--muted, #5B6785);
+}
+
+.footer-copy {
+    margin: 0;
+}
+
+.footer-links {
+    display: flex;
+    gap: 32px;
+}
+
+.footer-links a {
+    color: inherit;
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+    color: var(--orange);
+}
+
+.footer-links a:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+@media (max-width: 575.98px) {
+    .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.app-shell > .app-main {
+    flex: 1;
+}
+body { margin: 0; font-family: 'Manrope', sans-serif; }
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.app-shell {
+    margin: 0;
+    padding: 0;
+}
+
+.app-shell > .topnav,
+.topnav {
+    margin: 16px auto 0;
+}
+html {
+    overflow-y: scroll;
 }
