@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Online Payment | ELVA</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- ELVA fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Shared website styles -->
+    <link rel="stylesheet" href="../css/base.css">
+
+    <!-- Payment page styles -->
+    <link rel="stylesheet" href="../css/onlinePayment.css">
+</head>
+
+<body>
+
+    <!-- ELVA NAVBAR -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
+
+            <a class="navbar-brand brand" href="index.html">
+                elva<span class="brand-dot">.</span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false"
+                aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainMenu">
+
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="workouts.html">Workouts</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="UserSeesCoachingHome.html">Coaching</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="my-coach.html">My Coach</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="progress.html">Nutrition</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="progress.html">My sessions</a>
+                    </li>
+                </ul>
+
+                <div class="nav-actions">
+
+                    <a class="nav-notif" href="notifications.html" aria-label="Notifications">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
+                        </svg>
+                        <span class="notif-dot"></span>
+                    </a>
+
+                    <a class="nav-avatar" href="profile.html">DB</a>
+
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- PAYMENT PAGE -->
+    <main class="container payment-page">
+
+        <!-- PAGE TITLE -->
+        <section class="payment-heading">
+            <span class="payment-eyebrow">SECURE CHECKOUT</span>
+            <h1>Online <span>Payment</span></h1>
+            <p>Complete your booking and get ready for your next session.</p>
+        </section>
+
+
+        <!-- PAYMENT METHOD -->
+        <section class="payment-method-card">
+
+            <div class="payment-section-heading">
+                <div>
+                    <span class="section-label">STEP 01</span>
+                    <h2>Payment Method</h2>
+                </div>
+                <span class="secure-label">🔒 Secure payment</span>
+            </div>
+
+
+            <div class="payment-method-options">
+
+                <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="Edahabia" checked>
+
+                    <span class="custom-radio"></span>
+
+                    <span class="payment-method-name">Edahabia Card</span>
+
+                    <span class="method-tag">Algeria</span>
+                </label>
+
+
+                <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="BNA">
+
+                    <span class="custom-radio"></span>
+
+                    <span class="payment-method-name">BNA Card</span>
+
+                    <span class="method-tag">Algeria</span>
+                </label>
+
+
+                <label class="payment-option">
+                    <input type="radio" name="paymentMethod" value="Visa">
+
+                    <span class="custom-radio"></span>
+
+                    <span class="payment-method-name">Visa Card</span>
+
+                    <span class="method-tag">International</span>
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAYMENT DETAILS + ILLUSTRATION -->
+        <section class="payment-details-layout">
+
+
+            <!-- CARD INFORMATION FORM -->
+            <div class="card-details-panel">
+
+                <div class="payment-section-heading">
+                    <div>
+                        <span class="section-label">STEP 02</span>
+                        <h2>Card Details</h2>
+                    </div>
+                </div>
+
+
+                <form id="payment-form" novalidate>
+
+                    <div class="form-field">
+                        <label for="card-number">Card Number</label>
+
+                        <input type="text" id="card-number" name="cardNumber" placeholder="Enter 16-digit card number"
+                            maxlength="19" inputmode="numeric" autocomplete="cc-number" required>
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-field">
+                            <label for="expiry-date">Expiry Date</label>
+
+                            <input type="text" id="expiry-date" name="expiryDate" placeholder="MM/YY" maxlength="5"
+                                autocomplete="cc-exp" required>
+                        </div>
+
+
+                        <div class="form-field">
+                            <label for="cvv">CVV</label>
+
+                            <input type="password" id="cvv" name="cvv" placeholder="***" maxlength="4"
+                                inputmode="numeric" autocomplete="cc-csc" required>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-field">
+                        <label for="card-holder">Name on Card</label>
+
+                        <input type="text" id="card-holder" name="cardHolder" placeholder="Enter cardholder name"
+                            autocomplete="cc-name" required>
+                    </div>
+
+
+                    <div class="payment-security-note">
+                        <span>🔒</span>
+                        Your card information is used only for this payment demonstration.
+                    </div>
+
+                    <p id="payment-error" class="payment-error" role="alert"></p>
+
+                </form>
+
+            </div>
+
+
+            <!-- PAYMENT ILLUSTRATION -->
+            <div class="payment-visual">
+
+                <div class="visual-decoration decoration-one"></div>
+                <div class="visual-decoration decoration-two"></div>
+
+                <div class="payment-illustration-card">
+
+                    <div class="illustration-card-icon">ELVA</div>
+
+                    <div class="illustration-card-lines">
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="illustration-card-chip"></div>
+
+                </div>
+
+                <div class="payment-illustration-circle">
+                    <span>✓</span>
+                </div>
+
+                <div class="payment-visual-text">
+                    <h3>Your progress deserves care.</h3>
+                    <p>Simple, secure and ready for your next session.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ORDER SUMMARY -->
+        <section class="payment-summary">
+
+            <div class="payment-section-heading">
+                <div>
+                    <span class="section-label">STEP 03</span>
+                    <h2>Order Summary</h2>
+                </div>
+            </div>
+
+
+            <div class="summary-table-heading">
+                <strong>Session</strong>
+                <strong>Price</strong>
+            </div>
+
+
+            <div class="payment-summary-item">
+
+                <div>
+                    <strong id="payment-coach-name">Sarah Benali</strong>
+                    <span>One-to-one coaching session</span>
+                    <small id="payment-session-date">Selected session date and time</small>
+                </div>
+
+                <strong id="payment-price">2500 DA</strong>
+
+            </div>
+
+
+            <div class="summary-totals">
+
+                <div class="summary-total-box">
+                    <span>Discount</span>
+                    <strong>0 DA</strong>
+                </div>
+
+                <div class="summary-total-box">
+                    <span>Total</span>
+                    <strong id="payment-total">2500 DA</strong>
+                </div>
+
+            </div>
+
+
+            <div class="complete-payment-bar">
+
+                <div class="amount-due">
+                    <strong id="amount-due">2500 DA</strong>
+                    <span>Total amount due</span>
+                </div>
+
+                <button type="submit" form="payment-form" class="complete-payment-button">
+                    Complete Payment
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <a href="bookingConfirmation.html" class="payment-back-link">
+            ← Back to booking confirmation
+        </a>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            &copy; 2026 ELVA. A little care, every day.
+        </p>
+
+        <nav aria-label="Footer navigation">
+
+            <a href="#">Privacy</a>
+
+            <a href="#">Terms</a>
+
+            <a href="#">Contact</a>
+
+        </nav>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="../js/data.js" defer></script>
+    <script src="../js/common.js" defer></script>
+    <script src="../js/onlinePayment.js" defer></script>
+
+
+</body>
+
+</html>
