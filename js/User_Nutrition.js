@@ -1,25 +1,3 @@
-// data (written here for now, later it can come from data.js: delete these 3 variables then)
-var nutritionGoals = { calories: 2200, protein: 140, carbs: 250, fats: 70 };
-var bmiInfo = { height: 175, weight: 72 };
-var nutritionEntries = [
-    { date: "2026-10-28", time: "08:00", calories: 450,  protein: 25, carbs: 52,  fats: 14 },
-    { date: "2026-10-28", time: "19:00", calories: 800,  protein: 48, carbs: 85,  fats: 26 },
-    { date: "2026-10-30", time: "13:00", calories: 1100, protein: 60, carbs: 120, fats: 36 },
-    { date: "2026-11-06", time: "09:00", calories: 500,  protein: 30, carbs: 55,  fats: 15 },
-    { date: "2026-11-06", time: "14:00", calories: 900,  protein: 55, carbs: 100, fats: 28 },
-    { date: "2026-11-06", time: "19:45", calories: 820,  protein: 50, carbs: 82,  fats: 30 },
-    { date: "2026-11-07", time: "12:30", calories: 1250, protein: 70, carbs: 140, fats: 40 },
-    { date: "2026-11-09", time: "08:30", calories: 350,  protein: 20, carbs: 40,  fats: 10 },
-    { date: "2026-11-09", time: "13:00", calories: 810,  protein: 50, carbs: 88,  fats: 25 },
-    { date: "2026-11-09", time: "20:15", calories: 700,  protein: 42, carbs: 65,  fats: 22 },
-    { date: "2026-11-10", time: "12:40", calories: 900,  protein: 52, carbs: 95,  fats: 30 },
-    { date: "2026-11-10", time: "19:30", calories: 760,  protein: 48, carbs: 70,  fats: 26 },
-    { date: "2026-11-11", time: "08:00", calories: 480,  protein: 28, carbs: 50,  fats: 16 },
-    { date: "2026-11-11", time: "13:15", calories: 720,  protein: 45, carbs: 80,  fats: 22 },
-    { date: "2026-11-11", time: "20:00", calories: 640,  protein: 40, carbs: 60,  fats: 24 },
-    { date: "2026-11-12", time: "08:10", calories: 420,  protein: 24, carbs: 48,  fats: 14 }
-];
-
 // settings
 var metrics = ['calories', 'protein', 'carbs', 'fats'];
 var units = { calories: 'kcal', protein: 'g', carbs: 'g', fats: 'g' };
@@ -69,45 +47,99 @@ function setText(id, text) {
     document.getElementById(id).textContent = text;
 }
 
-// data functions
-function getDayEntries(date) {
-    var result = [];
-    for (var i = 0; i < nutritionEntries.length; i++) {
-        if (nutritionEntries[i].date === date) {
-            result.push(nutritionEntries[i]);
+function getRecord(date) {
+    for (var i = 0; i < nutritionData.length; i++) {
+        if (nutritionData[i].date === date) {
+            return nutritionData[i];
         }
     }
-    return result;
+    return null;
+}
+
+function getGoals(date) {
+    var record = getRecord(date);
+    if (record !== null) {
+        return record.goals;
+    }
+    var best = null;
+    for (var i = 0; i < nutritionData.length; i++) {
+        if (nutritionData[i].date < date && (best === null || nutritionData[i].date > best.date)) {
+            best = nutritionData[i];
+        }
+    }
+    if (best !== null) {
+        return best.goals;
+    }
+    return defaultGoals;
 }
 
 function getDayTotals(date) {
-    var totals = { calories: 0, protein: 0, carbs: 0, fats: 0 };
-    var entries = getDayEntries(date);
-    for (var i = 0; i < entries.length; i++) {
-        totals.calories = totals.calories + entries[i].calories;
-        totals.protein = totals.protein + entries[i].protein;
-        totals.carbs = totals.carbs + entries[i].carbs;
-        totals.fats = totals.fats + entries[i].fats;
+    var record = getRecord(date);
+    if (record !== null) {
+        return record.intake;
     }
-    return totals;
+    return { calories: 0, protein: 0, carbs: 0, fats: 0 };
+}
+
+function getOrCreateRecord(date) {
+    var record = getRecord(date);
+    if (record === null) {
+        var g = getGoals(date);
+        record = {
+            date: date,
+            intake: { calories: 0, protein: 0, carbs: 0, fats: 0 },
+            goals: { calories: g.calories, protein: g.protein, carbs: g.carbs, fats: g.fats }
+        };
+        nutritionData.push(record);
+    }
+    return record;
 }
 
 function getLatestDate() {
     var latest = '';
-    for (var i = 0; i < nutritionEntries.length; i++) {
-        if (nutritionEntries[i].date > latest) {
-            latest = nutritionEntries[i].date;
+    for (var i = 0; i < nutritionData.length; i++) {
+        if (nutritionData[i].intake.calories > 0 && nutritionData[i].date > latest) {
+            latest = nutritionData[i].date;
         }
     }
     return latest;
 }
 
+function saveData() {
+    localStorage.setItem('elva_nutrition', JSON.stringify({ data: nutritionData, bmi: bmiInfo }));
+}
+
+function loadData() {
+    var text = localStorage.getItem('elva_nutrition');
+    if (text !== null) {
+        var saved = JSON.parse(text);
+        nutritionData = saved.data;
+        bmiInfo = saved.bmi;
+    }
+}
+
+function resetData() {
+    localStorage.removeItem('elva_nutrition');
+    location.reload();
+}
+
+function exportData() {
+    var text = 'var nutritionData = ' + JSON.stringify(nutritionData, null, 4) + ';\n\n' +
+        'var bmiInfo = ' + JSON.stringify(bmiInfo) + ';\n';
+    var link = document.createElement('a');
+    link.href = 'data:text/javascript;charset=utf-8,' + encodeURIComponent(text);
+    link.download = 'nutrition_data.js';
+    link.click();
+}
+
+
 // nut-circles
 function drawRings() {
     var totals = getDayTotals(selectedDate);
+    var goals = getGoals(selectedDate);
     for (var i = 0; i < metrics.length; i++) {
         var m = metrics[i];
-        var goal = nutritionGoals[m];
+        var goal = goals[m];
         var value = totals[m];
         var percent = Math.round(value / goal * 100);
         var left = goal - value;
@@ -155,7 +187,7 @@ function drawCalendar() {
         if (date === selectedDate) {
             css = css + ' sel';
         }
-        if (getDayEntries(date).length > 0) {
+        if (getDayTotals(date).calories > 0) {
             css = css + ' has';
         }
         html = html + '<button type="button" class="' + css + '" onclick="selectDay(\'' + date + '\')">' + day + '</button>';
@@ -190,67 +222,30 @@ function goToday() {
     selectDay(today);
 }
 
-// selected day + list of entries
+//on selecting day 
 function drawDay() {
-    var entries = getDayEntries(selectedDate);
     var totals = getDayTotals(selectedDate);
     setText('selTitle', longDate(selectedDate));
     document.getElementById('selTag').style.display = (selectedDate === today) ? 'inline-block' : 'none';
-    if (entries.length > 0) {
+    // no intake on that day? show the empty message
+    if (totals.calories > 0) {
         document.getElementById('selData').style.display = 'block';
         document.getElementById('selEmpty').style.display = 'none';
         setText('selKcal', totals.calories);
-        if (entries.length === 1) {
-            setText('selCount', '1 entry');
-        } else {
-            setText('selCount', entries.length + ' entries');
-        }
         setText('selMacros', 'Protein ' + totals.protein + ' g · Carbs ' + totals.carbs + ' g · Fats ' + totals.fats + ' g');
     } else {
         document.getElementById('selData').style.display = 'none';
         document.getElementById('selEmpty').style.display = 'block';
     }
-    if (selectedDate === today) {
-        setText('entTitle', 'Today’s entries');
-    } else {
-        setText('entTitle', 'Entries · ' + shortDate(selectedDate));
-    }
-    var list = [];
-    for (var i = 0; i < nutritionEntries.length; i++) {
-        if (nutritionEntries[i].date === selectedDate) {
-            list.push({ index: i, entry: nutritionEntries[i] });
-        }
-    }
-    list.sort(function (a, b) {
-        if (a.entry.time < b.entry.time) { return 1; }
-        if (a.entry.time > b.entry.time) { return -1; }
-        return 0;
-    });
-    var html = '';
-    for (var j = 0; j < list.length; j++) {
-        var e = list[j].entry;
-        html = html + '<div class="entry">' +
-            '<span class="time">' + e.time + '</span>' +
-            '<b>' + e.calories + ' kcal</b>' +
-            '<span class="macros">P ' + e.protein + ' g · C ' + e.carbs + ' g · F ' + e.fats + ' g</span>' +
-            '<button type="button" class="x" onclick="deleteEntry(' + list[j].index + ')">×</button>' +
-            '</div>';
-    }
-    document.getElementById('entries').innerHTML = html;
-    document.getElementById('entriesEmpty').style.display = (list.length === 0) ? 'block' : 'none';
-}
-
-function deleteEntry(index) {
-    nutritionEntries.splice(index, 1);
-    drawAll();
-    showToast('Entry deleted');
 }
 
 // week chart (7 days ending on the selected day)
 function drawWeek() {
     var days = [];
     var values = [];
-    var biggest = nutritionGoals.calories * 1.15;
+    var goals = getGoals(selectedDate);
+    var biggest = goals.calories * 1.15;
+
     for (var i = 6; i >= 0; i--) {
         var d = textToDate(selectedDate);
         d.setDate(d.getDate() - i);
@@ -262,7 +257,7 @@ function drawWeek() {
             biggest = kcal;
         }
     }
-    var goalPosition = nutritionGoals.calories / biggest * 100 * 0.78;
+    var goalPosition = goals.calories / biggest * 100 * 0.78;
     var html = '<div class="week-goal" style="bottom: calc(' + goalPosition + '% + 22px)"></div>';
     var total = 0;
     var daysWithData = 0;
@@ -286,8 +281,7 @@ function drawWeek() {
     document.getElementById('week').innerHTML = html;
     setText('weekTitle', 'Week ending ' + shortDate(selectedDate));
     if (daysWithData > 0) {
-        setText('weekText', 'Average ' + Math.round(total / daysWithData) + ' kcal on ' + daysWithData +
-            ' logged day(s) · goal ' + nutritionGoals.calories + ' kcal (dashed line)');
+        setText('weekText', 'Average ' + Math.round(total / daysWithData) + ' kcal on ' + daysWithData + ' logged day(s) · goal ' + goals.calories + ' kcal (dashed line)');
     } else {
         setText('weekText', 'No records this week yet.');
     }
@@ -330,14 +324,12 @@ function drawAll() {
 
 // popups (open + save)
 function openIntake() {
-    var now = new Date();
     document.getElementById('intakeDate').max = today;
     if (selectedDate > today) {
         document.getElementById('intakeDate').value = today;
     } else {
         document.getElementById('intakeDate').value = selectedDate;
     }
-    document.getElementById('intakeTime').value = pad(now.getHours()) + ':' + pad(now.getMinutes());
     document.getElementById('intakeCalories').value = '';
     document.getElementById('intakeProtein').value = '';
     document.getElementById('intakeCarbs').value = '';
@@ -359,33 +351,33 @@ function addIntake() {
         return;
     }
     var date = document.getElementById('intakeDate').value;
-    
-    nutritionEntries.push({
-        date: date,
-        time: document.getElementById('intakeTime').value,
-        calories: calories,
-        protein: protein,
-        carbs: carbs,
-        fats: fats
-    });
+    var record = getOrCreateRecord(date);
+    record.intake.calories = record.intake.calories + calories;
+    record.intake.protein = record.intake.protein + protein;
+    record.intake.carbs = record.intake.carbs + carbs;
+    record.intake.fats = record.intake.fats + fats;
+    saveData();
     closeModal('intakeModal');
     selectDay(date);
     showToast('Intake added to your day');
 }
 
 function openGoals() {
-    document.getElementById('goalCalories').value = nutritionGoals.calories;
-    document.getElementById('goalProtein').value = nutritionGoals.protein;
-    document.getElementById('goalCarbs').value = nutritionGoals.carbs;
-    document.getElementById('goalFats').value = nutritionGoals.fats;
+    var goals = getGoals(selectedDate);
+    document.getElementById('goalCalories').value = goals.calories;
+    document.getElementById('goalProtein').value = goals.protein;
+    document.getElementById('goalCarbs').value = goals.carbs;
+    document.getElementById('goalFats').value = goals.fats;
     openModal('goalsModal');
 }
 
 function saveGoals() {
-    nutritionGoals.calories = getNumber('goalCalories');
-    nutritionGoals.protein = getNumber('goalProtein');
-    nutritionGoals.carbs = getNumber('goalCarbs');
-    nutritionGoals.fats = getNumber('goalFats');
+    var record = getOrCreateRecord(selectedDate);
+    record.goals.calories = getNumber('goalCalories');
+    record.goals.protein = getNumber('goalProtein');
+    record.goals.carbs = getNumber('goalCarbs');
+    record.goals.fats = getNumber('goalFats');
+    saveData();
     closeModal('goalsModal');
     drawAll();
     showToast('Daily goals updated');
@@ -400,13 +392,14 @@ function openBmi() {
 function saveBmi() {
     bmiInfo.height = getNumber('bmiHeight');
     bmiInfo.weight = getNumber('bmiWeight');
+    saveData();
     closeModal('bmiModal');
     drawBmi();
     showToast('BMI updated');
 }
 
 // if today is empty show the last day that has data
-if (getDayEntries(today).length === 0 && nutritionEntries.length > 0) {
+if (getDayTotals(today).calories === 0 && nutritionData.length > 0) {
     selectedDate = getLatestDate();
     var start = textToDate(selectedDate);
     viewYear = start.getFullYear();

@@ -1,4 +1,4 @@
-/* nutrition page styles, loaded after base.css */
+/* nutrition page styles
 
 /* header + layout */
 .n-head {
@@ -279,47 +279,6 @@
 .week-text {
     margin-top: 16px;
     font-size: 14px;
-}
-
-/* entries */
-.entry {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-    flex-wrap: wrap;
-}
-
-.entry:last-child {
-    border-bottom: 0;
-}
-
-.entry .time {
-    font-weight: 800;
-    min-width: 56px;
-}
-
-.entry .macros {
-    flex: 1;
-    min-width: 170px;
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.entry .x {
-    border: 0;
-    background: var(--tint);
-    border-radius: 50%;
-    width: 34px;
-    height: 34px;
-    color: var(--navy);
-    font-weight: 800;
-    font-size: 18px;
-}
-
-.entry .x:hover {
-    background: var(--peach);
 }
 
 .n-empty {
