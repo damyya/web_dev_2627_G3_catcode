@@ -251,19 +251,21 @@ const siteData = {
     ],
 
 
-    //========================SECTION 4 - NUTRITION PAGE DATA ====================================
-// var defaultGoals = { calories: 2200, protein: 140, carbs: 250, fats: 70 };
 
-// var nutritionData = [
-//     { date: "2026-10-28", intake: { calories: 1250, protein: 73,  carbs: 137, fats: 40 }, goals: { calories: 2000, protein: 130, carbs: 230, fats: 65 } },
-//     { date: "2026-10-30", intake: { calories: 1100, protein: 60,  carbs: 120, fats: 36 }, goals: { calories: 2000, protein: 130, carbs: 230, fats: 65 } },
-//     { date: "2026-11-06", intake: { calories: 2220, protein: 135, carbs: 237, fats: 73 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
-//     { date: "2026-11-07", intake: { calories: 1250, protein: 70,  carbs: 140, fats: 40 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
-//     { date: "2026-11-09", intake: { calories: 1860, protein: 112, carbs: 193, fats: 57 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
-//     { date: "2026-11-10", intake: { calories: 1660, protein: 100, carbs: 165, fats: 56 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
-//     { date: "2026-11-11", intake: { calories: 1840, protein: 113, carbs: 190, fats: 62 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
-//     { date: "2026-11-12", intake: { calories: 420,  protein: 24,  carbs: 48,  fats: 14 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } }
-// ];
-
-// var bmiInfo = { height: 175, weight: 72 };
 };
+
+    //========================SECTION 4 - NUTRITION PAGE DATA ====================================
+var defaultGoals = { calories: 2200, protein: 140, carbs: 250, fats: 70 };
+
+var nutritionData = [
+    { date: "2026-10-28", intake: { calories: 1250, protein: 73,  carbs: 137, fats: 40 }, goals: { calories: 2000, protein: 130, carbs: 230, fats: 65 } },
+    { date: "2026-10-30", intake: { calories: 1100, protein: 60,  carbs: 120, fats: 36 }, goals: { calories: 2000, protein: 130, carbs: 230, fats: 65 } },
+    { date: "2026-11-06", intake: { calories: 2220, protein: 135, carbs: 237, fats: 73 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
+    { date: "2026-11-07", intake: { calories: 1250, protein: 70,  carbs: 140, fats: 40 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
+    { date: "2026-11-09", intake: { calories: 1860, protein: 112, carbs: 193, fats: 57 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
+    { date: "2026-11-10", intake: { calories: 1660, protein: 100, carbs: 165, fats: 56 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
+    { date: "2026-11-11", intake: { calories: 1840, protein: 113, carbs: 190, fats: 62 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
+    { date: "2026-11-12", intake: { calories: 420,  protein: 24,  carbs: 48,  fats: 14 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } }
+];
+
+var bmiInfo = { height: 175, weight: 72 };
