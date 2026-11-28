@@ -1,0 +1,65 @@
+/* ELVA | application-pending.css  (only for coach/application-pending.html) */
+
+/* ---------- Layout: 1 column on small screens, 2 columns from 992px ---------- */
+.page-wrap { display: flex; align-items: center; }
+.hero { width: 100%; max-width: 640px; margin-inline: auto; display: grid; grid-template-columns: 1fr; gap: 48px; }
+@media (min-width: 992px) {
+    .hero { max-width: 1136px; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
+}
+
+.hero-text { font-size: 18px; max-width: 520px; }
+
+/* The orange dot inside the badge pulses (the badge itself is .eyebrow from base.css) */
+.eyebrow::before { display: none; }
+.status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); animation: pulse 2s ease-out infinite; }
+.eyebrow { gap: 10px; }
+
+/* Hand-drawn underline under "with care." */
+.accent-line { position: relative; display: inline-block; }
+.accent-line svg { position: absolute; left: 0; bottom: -10px; width: 100%; height: 12px; }
+
+/* ---------- Status card ---------- */
+.status-card { padding: 32px; animation: rise .6s cubic-bezier(.2, .8, .2, 1) backwards; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease; }
+.status-card:hover { box-shadow: 0 34px 60px -30px rgba(18, 30, 60, .45), inset 0 1px 0 rgba(255, 255, 255, .95); }
+.card-label { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.card-heading { margin: 4px 0 0; font-size: clamp(26px, 3vw, 32px); font-weight: 800; letter-spacing: -.02em; }
+
+/* ---------- Steps ---------- */
+.step { padding: 12px; border-radius: 18px; transition: background-color .25s ease; }
+.step:hover { background: rgba(255, 255, 255, .8); }
+.step-track { display: flex; flex-direction: column; align-items: center; }
+.step-dot { flex: none; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
+.step-done { background: var(--green); color: #fff; }
+.step-current { background: var(--orange); color: var(--navy); animation: pulse 2s ease-out infinite; }
+.step-todo { border: 2px dashed rgba(18, 30, 60, .3); }
+
+.step-line { flex: 1; width: 3px; min-height: 28px; margin-top: 6px; border-radius: 3px; }
+.line-done { background: var(--green); }
+/* dashed orange line that moves down = "in progress" */
+.line-flow {
+    width: 3px;
+    background: repeating-linear-gradient(180deg, var(--orange) 0 8px, rgba(232, 108, 43, .2) 8px 16px);
+    background-size: 3px 16px;
+    animation: flow 1.2s linear infinite;
+}
+
+.step-title { margin: 4px 0; font-size: 16px; font-weight: 800; }
+.title-current { color: var(--orange-text); }
+.title-todo { color: var(--muted); }
+.step-text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+/* ---------- Animations ---------- */
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(232, 108, 43, .55); }
+    70%  { box-shadow: 0 0 0 12px rgba(232, 108, 43, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(232, 108, 43, 0); }
+}
+@keyframes flow { from { background-position: 0 0; } to { background-position: 0 16px; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 575.98px) {
+    .status-card { padding: 22px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .status-dot, .step-current, .line-flow, .status-card { animation: none; }
+}

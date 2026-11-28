@@ -1,0 +1,95 @@
+/* ELVA | coach-layout.css
+   Shared by ALL coach pages that have the sidebar (dashboard, sessions, clients, profile, settings).
+   Load it after base.css and before the page's own CSS. */
+
+/* ---------- Frame: sidebar on the left, content on the right ---------- */
+.coach-shell { display: flex; gap: 28px; min-height: 100vh; padding: 20px 28px 28px; }
+.coach-main { flex: 1 1 0; min-width: 0; }          /* min-width 0: the content can shrink instead of overflowing */
+
+/* ---------- Sidebar (a normal sidebar on big screens, slides in on small screens) ---------- */
+.sidebar {
+    --bs-offcanvas-width: 290px;
+    --bs-offcanvas-bg: transparent;                 /* the navy panel is .sidebar-inner */
+    --bs-offcanvas-border-width: 0;
+}
+@media (min-width: 992px) { .sidebar { flex: 0 0 232px; } }
+
+.sidebar-inner {
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - 24px);
+    margin: 12px;
+    padding: 24px 16px 16px;
+    border-radius: 32px;
+    background: linear-gradient(170deg, var(--navy) 0%, var(--navy-2) 100%);
+    box-shadow: 0 30px 60px -34px rgba(18, 30, 60, .7);
+    overflow-y: auto;                               /* screen too short: the sidebar scrolls */
+}
+@media (min-width: 992px) {
+    .sidebar-inner { position: sticky; top: 20px; height: calc(100vh - 40px); margin: 0; }
+}
+
+.side-brand { display: block; padding: 4px 12px 26px; font-family: var(--font-logo); font-size: 28px; font-weight: 800; letter-spacing: .02em; color: var(--off); }
+.side-brand:hover { color: var(--off); opacity: .85; }
+
+.side-nav { display: flex; flex-direction: column; gap: 6px; }
+.side-link { display: flex; align-items: center; gap: 14px; padding: 13px 16px; border-radius: 16px; font-size: 15px; font-weight: 600; color: var(--off); transition: background-color .25s ease, transform .25s ease; }
+.side-link:hover { background: rgba(255, 255, 255, .1); color: var(--off); transform: translateX(3px); }
+.side-link.active { background: var(--orange); color: var(--navy); font-weight: 800; }
+.side-link.active:hover { transform: none; }
+
+.side-help { margin-top: auto; padding: 16px; border-radius: 22px; background: rgba(255, 255, 255, .08); }
+.side-help-title { margin: 0; font-size: 13px; font-weight: 800; color: var(--off); }
+.side-help-text { margin: 4px 0 10px; font-size: 12.5px; line-height: 1.5; color: rgba(244, 246, 250, .7); }
+.side-help a { font-size: 13px; font-weight: 800; color: #FFB48A; }
+.side-help a:hover { text-decoration: underline; }
+
+/* short laptop screens: more compact sidebar */
+@media (min-width: 992px) and (max-height: 760px) {
+    .side-brand { padding-bottom: 14px; }
+    .side-link { padding: 10px 16px; }
+    .side-help-text { display: none; }
+}
+
+/* ---------- Top bar ---------- */
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.topbar-left, .topbar-right { display: flex; align-items: center; gap: 12px; }
+
+.chip-approved { align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--mint); color: #14573F; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+
+.btn-menu { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .95); background: rgba(255, 255, 255, .8); color: var(--navy); font-size: 14px; font-weight: 800; box-shadow: 0 10px 24px -14px rgba(18, 30, 60, .5); }
+
+.icon-btn, .user-chip { position: relative; display: flex; align-items: center; background: rgba(255, 255, 255, .7); border: 1px solid rgba(255, 255, 255, .95); color: var(--navy); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 18px 40px -26px rgba(18, 30, 60, .4); transition: transform .25s ease, background-color .25s ease; }
+.icon-btn { width: 48px; height: 48px; justify-content: center; border-radius: 50%; padding: 0; }
+.user-chip { gap: 10px; padding: 6px 18px 6px 6px; border-radius: 999px; }
+.icon-btn:hover, .user-chip:hover { background: #fff; color: var(--navy); transform: translateY(-2px); }
+.notif-dot { position: absolute; top: 12px; right: 14px; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); animation: pulse 2s ease-out infinite; }
+.user-avatar { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--orange); color: var(--navy); font-size: 13px; font-weight: 800; }
+.user-name { display: block; font-size: 14px; font-weight: 800; line-height: 1.25; }
+.user-role { display: block; font-size: 12px; color: var(--muted); }
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(232, 108, 43, .55); }
+    70%  { box-shadow: 0 0 0 10px rgba(232, 108, 43, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(232, 108, 43, 0); }
+}
+
+/* ---------- Small menus (bell and "...") use Bootstrap dropdowns, styled here ---------- */
+.dropdown-menu { padding: 8px; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 50px -16px rgba(18, 30, 60, .45); font-family: var(--font); }
+.dropdown-item { padding: 10px 12px; border-radius: 12px; font-size: 14px; font-weight: 700; color: var(--navy); }
+.dropdown-item:hover, .dropdown-item:focus { background: var(--off); color: var(--navy); }
+.dropdown-item.danger { color: #9A3F12; }
+.notif-menu { width: 330px; max-width: calc(100vw - 32px); }
+.notif-item { padding: 10px 12px; border-radius: 12px; }
+.notif-item + .notif-item { margin-top: 2px; }
+.notif-item:hover { background: var(--off); }
+.notif-title { margin: 0; font-size: 14px; font-weight: 800; }
+.notif-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) { .coach-shell { padding: 16px 20px 28px; } }
+@media (max-width: 575.98px) {
+    .coach-shell { padding: 14px 16px 24px; }
+    .user-text { display: none; }
+    .user-chip { padding-right: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .notif-dot { animation: none; } }
