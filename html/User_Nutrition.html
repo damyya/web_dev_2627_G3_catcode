@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELVA | Nutrition</title>
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/basics.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/User_Nutrition.css">
+
+</head>
+
+<body>
+
+    <!-- menu bar-->
+    <header class="site-header">
+        <nav class="site-nav">
+            <a class="brand" href="User_Dashboard.html">ELVA</a>
+            <button type="button" class="nav-toggle" onclick="toggleMenu('mainMenu')">☰</button>
+            <div class="nav-menu" id="mainMenu">
+                <ul class="navbar-nav">
+                    <li><a class="nav-link" href="User_Dashboard.html">Dashboard</a></li>
+                    <li><a class="nav-link" href="User_Workouts.html">Workouts</a></li>
+                    <li><a class="nav-link active" href="User_Nutrition.html">Nutrition</a></li>
+                    <li><a class="nav-link" href="User_Coaches.html">Coaches</a></li>
+                </ul>
+                <div class="nav-actions"><a class="nav-link" href="../index.html">Log out</a></div>
+            </div>
+        </nav>
+    </header>
+    <main class="page-wrap">
+
+        <!-- page header + buttons -->
+        <div class="n-head">
+            <div>
+                <span class="eyebrow">Nutrition</span>
+                <h1 class="title-lg">Your daily <span class="accent">intake.</span></h1>
+                <p class="text-soft">Log what you eat and watch your day fill up.</p>
+            </div>
+            <div class="n-buttons">
+                <button class="btn-line" type="button" onclick="openGoals()">Edit goals</button>
+                <button class="btn-orange" type="button" onclick="openIntake()">+ Add intake</button>
+            </div>
+        </div>
+
+        <div class="n-layout">
+            <div class="n-left">
+
+                <!-- 4 nut-circles -->
+                <div class="rings">
+                    <div class="card-white ring-card">
+                        <div class="ring" id="ring-calories"
+                            style="background: conic-gradient(#E86C2B 68.7deg, #EEF3FA 0deg)">
+                            <div class="ring-inner" id="pct-calories">19%</div>
+                        </div>
+                        <div class="name">Calories</div>
+                        <div class="amt"><span id="val-calories">420</span> / <span id="goal-calories">2200</span> kcal
+                        </div>
+                        <span class="tag tag-wait left" id="left-calories">1780 kcal left</span>
+                    </div>
+                    <div class="card-white ring-card">
+                        <div class="ring" id="ring-protein"
+                            style="background: conic-gradient(#121E3C 61.7deg, #EEF3FA 0deg)">
+                            <div class="ring-inner" id="pct-protein">17%</div>
+                        </div>
+                        <div class="name">Protein</div>
+                        <div class="amt"><span id="val-protein">24</span> / <span id="goal-protein">140</span> g</div>
+                        <span class="tag tag-wait left" id="left-protein">116 g left</span>
+                    </div>
+                    <div class="card-white ring-card">
+                        <div class="ring" id="ring-carbs"
+                            style="background: conic-gradient(#C2511A 69.1deg, #EEF3FA 0deg)">
+                            <div class="ring-inner" id="pct-carbs">19%</div>
+                        </div>
+                        <div class="name">Carbs</div>
+                        <div class="amt"><span id="val-carbs">48</span> / <span id="goal-carbs">250</span> g</div>
+                        <span class="tag tag-wait left" id="left-carbs">202 g left</span>
+                    </div>
+                    <div class="card-white ring-card">
+                        <div class="ring" id="ring-fats"
+                            style="background: conic-gradient(#4A5675 72.0deg, #EEF3FA 0deg)">
+                            <div class="ring-inner" id="pct-fats">20%</div>
+                        </div>
+                        <div class="name">Fats</div>
+                        <div class="amt"><span id="val-fats">14</span> / <span id="goal-fats">70</span> g</div>
+                        <span class="tag tag-wait left" id="left-fats">56 g left</span>
+                    </div>
+                </div>
+
+                <!-- week chart -->
+                <div class="card-white">
+                    <h2 class="card-title" id="weekTitle">Week ending 12 Nov</h2>
+                    <div class="week" id="week">
+                        <div class="week-goal" style="bottom: calc(67.8% + 22px)"></div>
+                        <button type="button" onclick="selectDay('2026-11-06')"><span>2220</span><i
+                                style="height:68.4%"></i><span>Fri</span></button>
+                        <button type="button" onclick="selectDay('2026-11-07')"><span>1250</span><i
+                                style="height:38.5%"></i><span>Sat</span></button>
+                        <button type="button" onclick="selectDay('2026-11-08')"><span>–</span><i
+                                style="height:0.0%"></i><span>Sun</span></button>
+                        <button type="button" onclick="selectDay('2026-11-09')"><span>1860</span><i
+                                style="height:57.3%"></i><span>Mon</span></button>
+                        <button type="button" onclick="selectDay('2026-11-10')"><span>1660</span><i
+                                style="height:51.2%"></i><span>Tue</span></button>
+                        <button type="button" onclick="selectDay('2026-11-11')"><span>1840</span><i
+                                style="height:56.7%"></i><span>Wed</span></button>
+                        <button type="button" class="sel" onclick="selectDay('2026-11-12')"><span>420</span><i
+                                style="height:12.9%"></i><span>Thu</span></button>
+                    </div>
+                    <p class="text-soft week-text" id="weekText">Average 1542 kcal on 6 logged day(s) · goal 2200 kcal
+                        (dashed line)</p>
+                </div>
+
+                <!-- entries of the selected day -->
+            </div>
+            <div class="n-right">
+
+                <!-- calendar-->
+                <div class="card-white">
+                    <div class="cal-top">
+                        <button type="button" onclick="changeMonth(-1)">‹</button>
+                        <h2 class="card-title" id="calTitle">November 2026</h2>
+                        <button type="button" onclick="changeMonth(1)">›</button>
+                    </div>
+                    <div class="cal-grid cal-names">
+                        <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+                    </div>
+                    <div class="cal-grid" id="calGrid">
+                        <span></span><span></span><span></span><span></span><span></span><span></span>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-01')">1</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-02')">2</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-03')">3</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-04')">4</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-05')">5</button>
+                        <button type="button" class="cal-day has" onclick="selectDay('2026-11-06')">6</button>
+                        <button type="button" class="cal-day has" onclick="selectDay('2026-11-07')">7</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-08')">8</button>
+                        <button type="button" class="cal-day has" onclick="selectDay('2026-11-09')">9</button>
+                        <button type="button" class="cal-day has" onclick="selectDay('2026-11-10')">10</button>
+                        <button type="button" class="cal-day has" onclick="selectDay('2026-11-11')">11</button>
+                        <button type="button" class="cal-day today sel has"
+                            onclick="selectDay('2026-11-12')">12</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-13')">13</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-14')">14</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-15')">15</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-16')">16</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-17')">17</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-18')">18</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-19')">19</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-20')">20</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-21')">21</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-22')">22</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-23')">23</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-24')">24</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-25')">25</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-26')">26</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-27')">27</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-28')">28</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-29')">29</button>
+                        <button type="button" class="cal-day" onclick="selectDay('2026-11-30')">30</button>
+                    </div>
+                    <div class="cal-bottom"><span><span class="dot"></span>Has records</span><button
+                            class="btn-line btn-small" type="button" onclick="goToday()">Today</button></div>
+                </div>
+
+                <!-- selected day -->
+                <div class="card-white">
+                    <div class="row-between">
+                        <h2 class="card-title" id="selTitle">Thursday 12 November</h2>
+                        <span class="tag tag-ok" id="selTag">Today</span>
+                    </div>
+                    <div id="selData" style="margin-top:8px">
+                        <span class="big" id="selKcal">420</span> kcal
+                        <div class="sub" id="selMacros">Protein 24 g · Carbs 48 g · Fats 14 g</div>
+                    </div>
+                    <div class="n-empty" id="selEmpty">No intake recorded for this day.<br><button
+                            class="btn-line btn-small" type="button" onclick="openIntake()" style="margin-top:12px">Add
+                            intake</button></div>
+                </div>
+
+                <!-- bmi bar -->
+                <div class="card-white">
+                    <div class="row-between">
+                        <h2 class="card-title">BMI</h2>
+                        <button class="btn-line btn-small" type="button" onclick="openBmi()">Update</button>
+                    </div>
+                    <div style="margin-top:8px"><span class="big" id="bmiVal">23.5</span> <span class="tag tag-ok"
+                            id="bmiTag">Healthy range</span></div>
+                    <div class="sub" id="bmiInfo">175 cm · 72 kg</div>
+                    <div class="bmi-bar"><span class="bmi-under"></span><span class="bmi-ok"></span><span
+                            class="bmi-over"></span><span class="bmi-obese"></span></div>
+                    <div class="bmi-mark"><b id="bmiMark" style="left:34%"></b></div>
+                    <div class="bmi-scale"><span style="left:0">15</span><span style="left:14%">18.5</span><span
+                            style="left:40%">25</span><span style="left:60%">30</span><span style="left:100%">40</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- footer -->
+    <footer class="site-footer">
+        <div class="footer-inner"><span>© 2026 ELVA. A little care, every day.</span></div>
+    </footer>
+
+    <!-- popups -->
+    <div class="modal" id="intakeModal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2 class="modal-title">Add intake</h2><button type="button" class="modal-close"
+                    onclick="closeModal('intakeModal')">×</button>
+            </div>
+            <form onsubmit="addIntake(); return false;">
+                <p class="text-soft" style="margin-bottom:16px">Amounts are added to the totals of the chosen day. Leave
+                    calories empty to estimate them from the macros.</p>
+                <div class="form-grid">
+                    <div style="grid-column: span 2"><label class="form-label" for="intakeDate">Date</label><input
+                            class="form-control" id="intakeDate" type="date" required></div>
+                    <div style="grid-column: span 2"><label class="form-label" for="intakeCalories">Calories
+                            (kcal)</label><input class="form-control" id="intakeCalories" type="number" min="0"
+                            max="6000"></div>
+                    <div><label class="form-label" for="intakeProtein">Protein (g)</label><input class="form-control"
+                            id="intakeProtein" type="number" min="0" max="1000"></div>
+                    <div><label class="form-label" for="intakeCarbs">Carbs (g)</label><input class="form-control"
+                            id="intakeCarbs" type="number" min="0" max="1000"></div>
+                    <div><label class="form-label" for="intakeFats">Fats (g)</label><input class="form-control"
+                            id="intakeFats" type="number" min="0" max="1000"></div>
+                </div>
+                <div class="modal-foot"><button type="button" class="btn-line btn-small"
+                        onclick="closeModal('intakeModal')">Cancel</button><button type="submit"
+                        class="btn-orange btn-small">Add to my day</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- goals -->
+    <div class="modal" id="goalsModal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2 class="modal-title">Daily goals</h2><button type="button" class="modal-close"
+                    onclick="closeModal('goalsModal')">×</button>
+            </div>
+            <form onsubmit="saveGoals(); return false;">
+                <div class="form-grid">
+                    <div><label class="form-label" for="goalCalories">Calories (kcal)</label><input class="form-control"
+                            id="goalCalories" type="number" min="1" max="10000" value="2200" required></div>
+                    <div><label class="form-label" for="goalProtein">Protein (g)</label><input class="form-control"
+                            id="goalProtein" type="number" min="1" max="1500" value="140" required></div>
+                    <div><label class="form-label" for="goalCarbs">Carbs (g)</label><input class="form-control"
+                            id="goalCarbs" type="number" min="1" max="1500" value="250" required></div>
+                    <div><label class="form-label" for="goalFats">Fats (g)</label><input class="form-control"
+                            id="goalFats" type="number" min="1" max="1500" value="70" required></div>
+                </div>
+                <div class="modal-foot"><button type="button" class="btn-line btn-small"
+                        onclick="closeModal('goalsModal')">Cancel</button><button type="submit"
+                        class="btn-orange btn-small">Save goals</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- height and weight -->
+    <div class="modal" id="bmiModal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2 class="modal-title">Height &amp; weight</h2><button type="button" class="modal-close"
+                    onclick="closeModal('bmiModal')">×</button>
+            </div>
+            <form onsubmit="saveBmi(); return false;">
+                <div class="form-grid">
+                    <div><label class="form-label" for="bmiHeight">Height (cm)</label><input class="form-control"
+                            id="bmiHeight" type="number" min="100" max="250" value="175" required></div>
+                    <div><label class="form-label" for="bmiWeight">Weight (kg)</label><input class="form-control"
+                            id="bmiWeight" type="number" min="30" max="300" step="0.1" value="72" required></div>
+                </div>
+                <div class="modal-foot"><button type="button" class="btn-line btn-small"
+                        onclick="closeModal('bmiModal')">Cancel</button><button type="submit"
+                        class="btn-orange btn-small">Update</button></div>
+            </form>
+        </div>
+    </div>
+    <div id="toast"></div>
+    <script src="../js/common.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/User_Nutrition.js"></script>
+</body>
+
+</html>

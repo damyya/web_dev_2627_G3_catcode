@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELVA | Session room</title>
+
+    <!-- 1. Bootstrap CSS (first, so our CSS can override it) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 2. Fonts: Manrope (text) + Playfair Display (logo only) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- 3. Shared CSS, then this page's CSS (last). This page is in coach/, so every path starts with ../ -->
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/session-room.css">
+</head>
+
+<body class="room-page">
+
+    <!-- ===== TOP BAR: no sidebar here, the coach should focus on the call ===== -->
+    <header class="room-top">
+        <div class="room-top-left">
+            <a class="room-brand" href="coach-dashboard.html">ELVA</a>
+            <a class="room-back" href="coach-sessions.html" id="backLink">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>My sessions
+            </a>
+        </div>
+        <div class="room-top-right">
+            <span class="room-pill" id="liveBadge"></span>
+            <span class="room-pill" id="timer" role="timer"></span>
+        </div>
+    </header>
+
+    <!-- The room is written by session-room.js from the data (js/data.js) -->
+    <main class="room-grid" id="roomMain">
+
+        <section class="stage" aria-label="Video call">
+            <div class="stage-remote">
+                <span class="stage-avatar" id="remoteAvatar"></span>
+                <p class="stage-name" id="remoteName"></p>
+                <p class="stage-status" id="remoteStatus" role="status"></p>
+                <p class="stage-note" id="camNote" role="status"></p>
+            </div>
+            <span class="stage-tag" id="stageTag"></span>
+
+            <!-- Your own camera (the browser asks for permission). The avatar shows when the camera is off. -->
+            <div class="stage-self" id="selfBox">
+                <video id="selfVideo" autoplay playsinline muted></video>
+                <span class="self-avatar" id="selfAvatar"></span>
+                <span class="self-tag">You</span>
+            </div>
+
+            <div class="controls" id="controls"></div>
+        </section>
+
+        <aside class="side">
+            <section class="side-card" id="infoCard" aria-labelledby="infoName"></section>
+
+            <section class="side-card side-notes" aria-labelledby="notesTitle">
+                <div class="side-notes-head">
+                    <h2 class="side-title" id="notesTitle">Private notes</h2>
+                    <span class="side-lock" id="lockLabel"></span>
+                </div>
+                <label class="visually-hidden" for="notes">Private notes about this session</label>
+                <textarea class="notes-input" id="notes" placeholder="Write what you notice: pain, progress, what to do next time."></textarea>
+                <p class="notes-saved" id="notesSaved" role="status"></p>
+            </section>
+        </aside>
+    </main>
+
+    <!-- One pop-up window, reused for "End the session?" -->
+    <div class="modal fade" id="actionModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="modalBody"></div>
+                <div class="modal-footer" id="modalFooter"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/data.js" defer></script>
+    <script src="../js/coach-common.js" defer></script>
+    <script src="../js/session-room.js" defer></script>
+</body>
+
+</html>

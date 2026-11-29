@@ -1,0 +1,389 @@
+/* nutrition page styles
+
+/* header + layout */
+.n-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.n-head h1 {
+    margin-top: 8px;
+}
+
+.n-head p {
+    margin-top: 8px;
+}
+
+.n-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.n-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+.n-left,
+.n-right {
+    min-width: 0;
+}
+
+.n-right {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.n-left .card-white {
+    margin-bottom: 24px;
+}
+
+.n-left .card-white:last-child {
+    margin-bottom: 0;
+}
+
+.row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sub {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.big {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+/* rings (conic-gradient circle + white circle in the middle) */
+.rings {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.ring-card {
+    text-align: center;
+    padding: 22px 14px;
+    margin-bottom: 0;
+}
+
+.n-left .ring-card {
+    margin-bottom: 0;
+}
+
+.ring {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ring-inner {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 22px;
+}
+
+.ring-card .name {
+    font-weight: 800;
+}
+
+.ring-card .amt {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.ring-card .left {
+    margin-top: 8px;
+}
+
+/* calendar */
+.cal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.cal-top button {
+    border: 0;
+    background: var(--tint);
+    color: var(--navy);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.cal-top button:hover {
+    background: var(--peach);
+}
+
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+}
+
+.cal-names span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    padding-bottom: 6px;
+}
+
+.cal-day {
+    position: relative;
+    height: 40px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background: none;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--navy);
+}
+
+.cal-day:hover {
+    background: var(--tint);
+}
+
+.cal-day.today {
+    border-color: var(--orange);
+}
+
+.cal-day.sel {
+    background: var(--navy);
+    color: #fff;
+}
+
+.cal-day.has::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+.cal-day.sel.has::after {
+    background: #FFB48A;
+}
+
+.cal-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    background: var(--orange);
+}
+
+/* week chart */
+.week {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    height: 210px;
+    position: relative;
+    margin-top: 16px;
+}
+
+.week-goal {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 2px dashed var(--muted);
+    opacity: .45;
+}
+
+.week button {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    border: 0;
+    background: none;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.week i {
+    display: block;
+    width: 100%;
+    max-width: 46px;
+    border-radius: 12px;
+    background: var(--navy);
+    opacity: .28;
+    margin: 4px 0;
+}
+
+.week button:hover i {
+    opacity: .55;
+}
+
+.week button.sel i {
+    background: var(--orange);
+    opacity: 1;
+}
+
+.week button.sel {
+    color: var(--navy);
+}
+
+.week-text {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.n-empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 22px 0;
+    display: none;
+}
+
+/* bmi */
+.bmi-bar {
+    display: flex;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 18px 0 8px;
+}
+
+.bmi-bar span {
+    display: block;
+    height: 100%;
+}
+
+.bmi-under {
+    width: 14%;
+    background: var(--peach);
+}
+
+.bmi-ok {
+    width: 26%;
+    background: var(--green);
+}
+
+.bmi-over {
+    width: 20%;
+    background: var(--orange);
+}
+
+.bmi-obese {
+    width: 40%;
+    background: var(--orange-text);
+}
+
+.bmi-mark {
+    position: relative;
+    height: 0;
+}
+
+.bmi-mark b {
+    position: absolute;
+    top: -26px;
+    width: 4px;
+    height: 22px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--navy);
+}
+
+.bmi-scale {
+    position: relative;
+    height: 18px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.bmi-scale span {
+    position: absolute;
+    transform: translateX(-50%);
+}
+
+.bmi-scale span:first-child {
+    transform: none;
+}
+
+.bmi-scale span:last-child {
+    transform: translateX(-100%);
+}
+
+/* responsive */
+@media (max-width: 991.98px) {
+    .n-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .rings {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .n-buttons,
+    .n-buttons button {
+        width: 100%;
+    }
+
+    .cal-day {
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .week {
+        gap: 5px;
+    }
+}

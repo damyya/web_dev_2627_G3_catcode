@@ -1,0 +1,931 @@
+/* =========================================================
+   ELVA | COACH REVIEWS PAGE
+   Page-specific styling.
+   Fonts, background, navbar base and layout come from base.css.
+   ========================================================= */
+
+
+/* =========================
+   1. COLORS
+========================= */
+
+:root {
+    --navy: #121E3C;
+    --navy-light: #1B2B52;
+    --navy-soft: #273B63;
+
+    --orange: #E86C2B;
+    --orange-hover: #F27F42;
+    --orange-light: #FBE3D4;
+
+    --green: #1F7A5A;
+    --green-light: #DCEFE7;
+
+    --background: #EEF3F8;
+    --white: #FFFFFF;
+
+    --text: #202B40;
+    --muted: #788397;
+
+    --border: #E1E7EF;
+}
+
+
+
+
+
+/* =========================
+   2. GENERAL
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+
+/* =========================
+   3. NAVBAR ADDITIONS (same as coach profile page)
+========================= */
+
+/* Menu links: orange on hover */
+.site-nav .nav-link:hover {
+    color: #e8702a;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Avatar */
+.nav-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    color: #16224a;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-avatar:hover {
+    color: #e8702a;
+    border-color: #e8702a;
+    transform: scale(1.06);
+    box-shadow: 0 0 0 3px rgba(232, 112, 42, 0.35);
+}
+
+/* Notification bell */
+.nav-notif {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    transition: color 0.2s ease;
+}
+
+.nav-notif:hover {
+    color: #e8702a;
+}
+
+.notif-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    background: #e8702a;
+    border-radius: 50%;
+    border: 2px solid #16224a;
+}
+
+/* Logo */
+.brand {
+    font-family: 'Quicksand', 'Nunito', Arial, sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: -0.5px;
+    text-transform: none;
+    color: #fff;
+    transition: color .25s ease;
+}
+
+.brand-dot {
+    color: #e8702a;
+}
+
+.brand:hover {
+    color: var(--orange);
+    opacity: 1;
+}
+
+/* =========================
+   4. BACK LINK
+========================= */
+
+.backLink {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.backLink:hover {
+    color: var(--orange);
+}
+
+
+/* =========================
+   5. PROFILE HEADER
+========================= */
+
+.profileHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 18px;
+    background-color: rgba(255,255,255,0.82);
+    box-shadow: 0 5px 18px rgba(18,30,60,0.06);
+}
+
+.profileMain {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.coachAvatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+    border: 3px solid var(--white);
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--green-light), #A7CFBB);
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.profileInfo h1 {
+    margin: 0 0 6px;
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+}
+
+.coachRating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.73rem;
+}
+
+.star {
+    color: var(--orange);
+}
+
+.reviewCount {
+    color: var(--muted);
+}
+
+.coachDetails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.62rem;
+}
+
+.profileActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bookButton,
+.messageButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 37px;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.bookButton {
+    flex: 1;
+    background-color: var(--orange);
+    color: var(--navy);
+}
+
+.bookButton:hover {
+    background-color: var(--orange-hover);
+    transform: translateY(-1px);
+}
+
+.messageButton {
+    border: 1px solid var(--navy);
+    color: var(--navy);
+}
+
+.messageButton:hover {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+.favoriteButton {
+    width: 37px;
+    height: 37px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background-color: var(--white);
+    color: var(--orange);
+    font-size: 1.1rem;
+    transition: 0.2s ease;
+}
+
+.favoriteButton:hover,
+.favoriteButton.favorited {
+    background-color: var(--orange-light);
+    border-color: var(--orange);
+}
+
+
+/* ---------- 4. PROFILE TABS ---------- */
+
+.profile-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin-top: 25px;
+    padding: 7px;
+
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, .7);
+
+    box-shadow: 0 8px 22px -18px rgba(18, 30, 60, .4);
+
+    animation: rise .5s ease .1s both;
+}
+
+.profile-tabs a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 115px;
+    padding: 11px 20px;
+
+    border-radius: 999px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+
+    transition: background-color .25s ease,
+                color .25s ease;
+}
+
+.profile-tabs a:hover {
+    color: var(--orange-text);
+}
+
+.profile-tabs a.active {
+    background: var(--navy);
+    color: var(--off);
+
+    font-weight: 800;
+
+    box-shadow: 0 6px 14px -9px rgba(18, 30, 60, .7);
+}
+
+
+
+
+/* =========================
+   7. REVIEWS LAYOUT
+========================= */
+
+.reviewsLayout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.reviewsContent {
+    min-width: 0;
+}
+
+
+/* =========================
+   8. INTRODUCTION
+========================= */
+
+.popularLabel {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    background-color: var(--orange-light);
+    color: #B64E1D;
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.reviewsIntro h2 {
+    margin: 10px 0 8px;
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.85rem;
+    line-height: 1.15;
+}
+
+.reviewsIntro h2 span {
+    color: var(--orange);
+}
+
+.reviewsIntro p {
+    max-width: 450px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   9. FILTERS
+========================= */
+
+.reviewFilters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 15px 0;
+}
+
+.filter {
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background-color: var(--white);
+    color: var(--navy);
+    font-size: 0.65rem;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.filter:hover {
+    border-color: var(--orange);
+}
+
+.filter.active {
+    border-color: var(--navy);
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+.reviewCountText {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 0.6rem;
+}
+
+
+/* =========================
+   10. REVIEW CARDS
+========================= */
+
+.reviewsGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+}
+
+.reviewCard {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.95);
+    border-radius: 15px;
+    background-color: rgba(255,255,255,0.9);
+    box-shadow: 0 4px 13px rgba(18,30,60,0.045);
+    transition: 0.2s ease;
+}
+
+.reviewCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(18,30,60,0.08);
+}
+
+.reviewTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 7px;
+}
+
+.reviewPerson {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.reviewAvatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--green-light);
+    color: var(--green);
+    font-size: 0.62rem;
+    font-weight: 800;
+}
+
+.reviewPerson h3 {
+    margin: 0 0 3px;
+    color: var(--navy);
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.reviewPerson span {
+    color: var(--muted);
+    font-size: 0.58rem;
+}
+
+.stars {
+    flex-shrink: 0;
+    color: var(--orange);
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+}
+
+.reviewText {
+    margin: 11px 0;
+    color: var(--text);
+    font-size: 0.69rem;
+    line-height: 1.65;
+}
+
+.reviewTag {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 15px;
+    background-color: var(--green-light);
+    color: var(--green);
+    font-size: 0.58rem;
+    font-weight: 800;
+}
+
+
+/* =========================
+   11. MORE REVIEWS
+========================= */
+
+.moreReviews {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.moreReviews button {
+    padding: 9px 17px;
+    border: 1px solid var(--navy);
+    border-radius: 22px;
+    background-color: transparent;
+    color: var(--navy);
+    font-size: 0.68rem;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.moreReviews button:hover {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+
+/* =========================
+   12. SIDEBAR
+========================= */
+
+.reviewsSidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+
+/* RATING CARD */
+
+.ratingCard {
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.95);
+    border-radius: 16px;
+    background-color: rgba(255,255,255,0.9);
+    box-shadow: 0 4px 14px rgba(18,30,60,0.05);
+}
+
+.ratingOverview {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 11px;
+    align-items: center;
+}
+
+.bigRating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bigRating strong {
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 2.7rem;
+    line-height: 1;
+}
+
+.bigRating span {
+    margin-top: 6px;
+    color: var(--orange);
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.bigRating small {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 0.58rem;
+}
+
+
+/* RATING BREAKDOWN */
+
+.ratingBreakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ratingRow {
+    display: grid;
+    grid-template-columns: 22px 1fr 21px;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.58rem;
+}
+
+.ratingRow > span {
+    color: var(--navy);
+}
+
+.ratingRow small {
+    color: var(--muted);
+    text-align: right;
+}
+
+.ratingBar {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #E7ECF3;
+}
+
+.ratingBar span {
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+    background-color: var(--orange);
+}
+
+
+/* RATING STATISTICS */
+
+.ratingStats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.ratingStats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    border-radius: 11px;
+    background-color: var(--green-light);
+}
+
+.ratingStats div:last-child {
+    background-color: var(--orange-light);
+}
+
+.ratingStats small {
+    color: var(--muted);
+    font-size: 0.55rem;
+}
+
+.ratingStats strong {
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+}
+
+
+/* =========================
+   13. BOOKING CARD
+========================= */
+
+.bookingCard {
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 17px;
+    background: linear-gradient(145deg, var(--navy), var(--navy-light));
+    color: var(--white);
+    box-shadow: 0 8px 20px rgba(18,30,60,0.14);
+}
+
+.bookingLabel {
+    color: #A9DCC5;
+    font-size: 0.59rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+}
+
+.bookingCard h2 {
+    margin: 9px 0;
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    line-height: 1.25;
+}
+
+.bookingCard p {
+    margin: 0 0 15px;
+    color: #D1D9E8;
+    font-size: 0.7rem;
+    line-height: 1.65;
+}
+
+.availabilityButton,
+.sidebarMessage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 38px;
+    margin-top: 8px;
+    border-radius: 9px;
+    font-size: 0.69rem;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.availabilityButton {
+    background-color: var(--orange);
+    color: var(--navy);
+}
+
+.availabilityButton:hover {
+    background-color: var(--orange-hover);
+    transform: translateY(-1px);
+}
+
+.sidebarMessage {
+    border: 1px solid rgba(255,255,255,0.45);
+    color: var(--white);
+}
+
+.sidebarMessage:hover {
+    background-color: var(--navy-soft);
+}
+
+
+/* =========================
+   14. FOOTER
+========================= */
+
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+
+    max-width: 1248px;
+    width: calc(100% - 112px);
+    margin: 30px auto 0;
+    padding: 17px 0 8px;
+
+    border-top: 1px solid rgba(18,30,60,0.13);
+    color: var(--muted);
+    font-size: 0.65rem;
+}
+
+.footer p {
+    margin: 0;
+}
+
+.footer nav {
+    display: flex;
+    gap: 14px;
+}
+
+.footer nav a {
+    transition: 0.2s ease;
+}
+
+.footer nav a:hover {
+    color: var(--orange);
+}
+
+
+/* =========================
+   15. TABLET
+========================= */
+
+@media (min-width: 600px) {
+
+    .profileHeader {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .coachAvatar {
+        width: 82px;
+        height: 82px;
+    }
+
+    .profileInfo h1 {
+        font-size: 1.6rem;
+    }
+
+    .profileActions {
+        flex-direction: row;
+    }
+
+    .reviewsLayout {
+        grid-template-columns: minmax(0, 1.65fr) minmax(220px, 0.8fr);
+        align-items: start;
+        gap: 20px;
+    }
+
+    .reviewsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .reviewsIntro h2 {
+        font-size: 2.1rem;
+    }
+
+    .reviewsSidebar {
+        position: sticky;
+        top: 20px;
+    }
+
+    .reviewCard {
+        padding: 15px;
+    }
+
+    .footer {
+        font-size: 0.72rem;
+    }
+}
+
+
+/* =========================
+   16. DESKTOP
+========================= */
+
+@media (min-width: 950px) {
+
+    .reviewsLayout {
+        grid-template-columns: minmax(0, 1.8fr) minmax(270px, 0.8fr);
+        gap: 27px;
+    }
+
+    .reviewsIntro h2 {
+        max-width: 520px;
+        font-size: 2.5rem;
+    }
+
+    .reviewCard {
+        padding: 17px;
+    }
+
+    .reviewText {
+        font-size: 0.74rem;
+    }
+
+    .ratingCard {
+        padding: 19px;
+    }
+
+    .bookingCard {
+        padding: 21px;
+    }
+}
+
+
+/* =========================
+   17. SMALL MOBILE
+========================= */
+
+@media (max-width: 767.98px) {
+
+    .footer {
+        width: calc(100% - 40px);
+    }
+}
+
+@media (max-width: 380px) {
+
+    .tab {
+        font-size: 0.58rem;
+    }
+
+    .profileActions {
+        gap: 5px;
+    }
+
+    .bookButton,
+    .messageButton {
+        padding: 7px 9px;
+        font-size: 0.61rem;
+    }
+}
+
+
+/* =========================
+   18. ACCESSIBILITY
+========================= */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
