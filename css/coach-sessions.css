@@ -36,6 +36,7 @@
 
 /* ---------- Session rows (Upcoming) ---------- */
 .day-group { margin-top: 18px; }
+.day-group:first-child { margin-top: 0; }
 .day-label { margin: 0 0 4px; padding: 0 12px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .row-list { margin: 0; padding: 0; list-style: none; }
 .session-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px; border-radius: 18px; transition: background-color .25s ease; }

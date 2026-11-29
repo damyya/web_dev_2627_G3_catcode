@@ -18,7 +18,15 @@
 .client-id { flex: 1; min-width: 0; }
 .client-name { margin: 0; font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }
 .client-kind { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-.avatar { flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; font-weight: 800; }
+.avatar { flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; font-weight: 800; width: 52px; height: 52px; font-size: 18px; }
+.avatar-big { width: 76px; height: 76px; font-size: 26px; }
+/* colour chosen by JS with a class (avatar-1 ... avatar-6) */
+.avatar-1 { background: #E86C2B; }
+.avatar-2 { background: #121E3C; }
+.avatar-3 { background: #1F7A5A; }
+.avatar-4 { background: #B8561D; }
+.avatar-5 { background: #2D4A8A; }
+.avatar-6 { background: #6B7AA1; }
 
 .client-stats { display: flex; gap: 10px; margin-top: 18px; }
 .client-stats > div { flex: 1 1 0; min-width: 0; padding: 12px 14px; border-radius: 16px; background: var(--off); }

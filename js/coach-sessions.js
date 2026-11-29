@@ -1,68 +1,97 @@
-// ELVA | coach-sessions.js  (only for coach/coach-sessions.html)
-// Needs js/coach-common.js loaded before (data, helpers and pop-up windows live there).
-//
+"use strict";
+// ELVA | js/coach-sessions.js  (only for coach/coach-sessions.html)
+// Load order: data.js, coach-common.js, coach-sessions.js (all with defer).
 //   1. STATE     : which tab is open, which month is chosen in "Past"
-//   2. render*() : one function per tab, they write the page from the data
-//   3. EVENTS    : what happens when the coach clicks something
-// Every time the data changes, we call render() again and the whole page updates.
+//   2. create*() : build one element from one object; render*() : build a whole tab
+//   3. EVENTS    : tabs, month filter, Publish/Delete, View details
+// Pattern of the lab: an event changes the data, then calls render() again.
 
 // ---------------------------------------------------------------- 1. STATE
 const TABS = ["upcoming", "past", "mine"];
 let currentTab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "upcoming";
 let pastMonth = "all";                      // "all" or "2026-11"
 
-const ICON_CAM = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="3"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg>';
-const ICON_CLOCK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-const ICON_PLUS = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const tabs = $("tabs");
+const tabContent = $("tabContent");
 
 // ---------------------------------------------------------------- 2. RENDER
 function renderTabs() {
     const labels = {
-        upcoming: ["Upcoming", sessions.length],
-        past: ["Past", pastSessions.length],
-        mine: ["My sessions", mySessions.length]
+        upcoming: ["Upcoming", siteData.coachSessions.length],
+        past: ["Past", siteData.coachPastSessions.length],
+        mine: ["My sessions", siteData.coachOffers.length]
     };
-    $("tabs").innerHTML = TABS.map(function (key) {
-        return '<button type="button" role="tab" class="tab-btn' + (key === currentTab ? " active" : "") + '" aria-selected="' + (key === currentTab) + '" data-tab="' + key + '">' +
-            labels[key][0] + '<span class="tab-count">' + labels[key][1] + "</span></button>";
-    }).join("");
+    tabs.replaceChildren(...TABS.map((key) => {
+        const button = makeButton("tab-btn" + (key === currentTab ? " active" : ""), labels[key][0], { tab: key });
+        button.setAttribute("role", "tab");
+        button.setAttribute("aria-selected", key === currentTab);
+        button.append(make("span", "tab-count", labels[key][1]));
+        return button;
+    }));
 
-    const sub = {
+    const subtitles = {
         upcoming: "Everything is already paid. Just show up on time.",
         past: "Your finished sessions and when ELVA pays you.",
         mine: "The sessions clients can book from your profile."
     };
-    $("subtitle").textContent = sub[currentTab];
+    $("subtitle").textContent = subtitles[currentTab];
 }
 
+function panel() { return make("section", "panel"); }
+function emptyPanel(text) { const p = panel(); p.append(make("p", "empty-note", text)); return p; }
+
 // ----- Upcoming: grouped by day
+function createUpcomingRow(s) {
+    const t = timeParts(s.time);
+    const diff = daysFromToday(s.date);
+    const li = make("li", "session-row");
+
+    const time = make("div", "session-time", t.t);
+    time.append(make("small", "", t.ap));
+
+    const info = make("div", "session-info");
+    info.append(make("p", "row-name", clientName(s.clientId)), make("p", "row-sub", s.title + " · " + s.minutes + " min"));
+
+    const gain = make("span", "row-money", "You receive");
+    gain.append(make("strong", "", money(mine(s.price))));
+    const meta = make("div", "row-meta");
+    meta.append(gain, make("span", "tag tag-ok", "Client paid"));
+
+    const actions = make("div", "row-actions");
+    const room = joinState(s);              // the room is open from 10 minutes before the start until the end
+    if (room === "open") {
+        const join = make("a", "btn-join");
+        join.href = "session-room.html?id=" + s.id;
+        join.append(icon("cam", 16), "Join session");
+        actions.append(join);
+    } else if (diff === 0) {
+        actions.append(make("span", "row-hint", room === "later" ? "Opens at " + timeText(hhmmOf(minutesOf(s.time) - JOIN_BEFORE)) : "Session time is over"));
+    } else {
+        actions.append(make("span", "row-hint", s.isNew ? "New booking" : "In " + plural(diff, "day")));
+    }
+    actions.append(sessionMenu(s));
+
+    li.append(time, info, meta, actions);
+    return li;
+}
+
 function renderUpcoming() {
-    const list = sessions.slice().sort(byDate);
-    if (list.length === 0) return '<section class="panel"><p class="empty-note">No upcoming session yet.</p></section>';
+    const list = siteData.coachSessions.slice().sort(byDate);
+    if (list.length === 0) return emptyPanel("No upcoming session yet.");
 
     const days = [];
-    list.forEach(function (s) { if (!days.includes(s.date)) days.push(s.date); });
+    list.forEach((s) => { if (!days.includes(s.date)) days.push(s.date); });
 
-    let html = '<section class="panel">';
-    days.forEach(function (day, i) {
-        html += '<div class="day-group"' + (i === 0 ? ' style="margin-top:0"' : "") + '><p class="day-label">' + dayLabel(day) + " · " + dayLong(day) + '</p><ul class="row-list">';
-        list.filter((s) => s.date === day).forEach(function (s) {
-            const t = timeParts(s.time);
-            const diff = daysFromToday(s.date);
-            const hint = s.isNew ? "New booking" : "In " + plural(diff, "day");
-            const action = diff === 0
-                ? '<a href="session-room.html" class="btn-join">' + ICON_CAM + "Join session</a>"
-                : '<span class="row-hint">' + hint + "</span>";
-            html += '<li class="session-row">' +
-                '<div class="session-time">' + t.t + "<small>" + t.ap + "</small></div>" +
-                '<div class="session-info"><p class="row-name">' + esc(s.client) + '</p><p class="row-sub">' + esc(s.title) + " · " + s.minutes + " min</p></div>" +
-                '<div class="row-meta"><span class="row-money">You receive<strong>' + money(mine(s.price)) + "</strong></span>" +
-                '<span class="tag tag-ok">Paid</span></div>' +
-                '<div class="row-actions">' + action + sessionMenu(s) + "</div></li>";
-        });
-        html += "</ul></div>";
+    const box = panel();
+    days.forEach((day) => {
+        const group = make("div", "day-group");
+        group.append(make("p", "day-label", dayLabel(day) + " · " + dayLong(day)));
+        const ul = make("ul", "row-list");
+        ul.append(...list.filter((s) => s.date === day).map(createUpcomingRow));
+        group.append(ul);
+        box.append(group);
     });
-    return html + "</section>";
+    return box;
 }
 
 // ----- Past: summary cards + month filter + table
@@ -71,87 +100,154 @@ function monthName(ym) {
     return new Date(Number(p[0]), Number(p[1]) - 1, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
 }
 
-function pastStatus(s) {
-    if (s.status === "completed") return '<span class="tag tag-wait">Completed · payout soon</span>';
-    if (s.status === "paid") return '<span class="tag tag-ok">Paid out · ' + esc(s.note.replace("sent ", "")) + "</span>";
-    return '<span class="tag tag-bad">Cancelled · Refunded</span>';
+function pastStatusTag(s) {
+    if (s.status === "completed") return make("span", "tag tag-wait", "Completed · payout soon");
+    if (s.status === "paid") return make("span", "tag tag-ok", "Paid out · " + s.note.replace("sent ", ""));
+    return make("span", "tag tag-bad", "Cancelled · Refunded");
 }
 
-function pastMenu(s) {
-    return '<div class="dropdown"><button type="button" class="more-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for ' + esc(s.client) + '">' + ICON_DOTS + "</button>" +
-        '<div class="dropdown-menu dropdown-menu-end"><button type="button" class="dropdown-item" data-action="details" data-id="' + s.id + '">View details</button></div></div>';
+function createSummaryCard(label, value, sub) {
+    const card = make("div", "summary-card");
+    const box = make("span", "icon-box");
+    box.append(icon("clock", 20));
+    const text = make("div");
+    text.append(make("p", "summary-label", label), make("p", "summary-value", value), make("p", "summary-sub", sub));
+    card.append(box, text);
+    return card;
+}
+
+function createPastRow(s) {
+    const cancelled = s.status === "cancelled";
+    const row = make("div", "past-row");
+
+    const date = make("span", "col-date", monthDay(s.date));
+    const who = make("div", "col-who");
+    who.append(make("p", "row-name", clientName(s.clientId)), make("p", "row-sub", s.title + " · " + s.minutes + " min"));
+    const status = make("span", "col-status");
+    status.append(pastStatusTag(s));
+    const gain = make("span", "col-money");
+    gain.append(make("strong", "", cancelled ? "0 DA" : money(mine(s.price))),
+                make("small", "", cancelled ? "Refunded to client" : "of " + money(s.price)));
+    const menu = make("span", "col-menu");
+    menu.append(dropdown("Actions for " + clientName(s.clientId), [{ label: "View details", data: { action: "details", id: s.id } }]));
+
+    row.append(date, who, status, gain, menu);
+    return row;
 }
 
 function renderPast() {
-    const waiting = pastSessions.filter((s) => s.status === "completed").reduce((n, s) => n + mine(s.price), 0);
+    const past = siteData.coachPastSessions;
     const thisMonth = toISO(TODAY).slice(0, 7);
-    const paidMonth = pastSessions.filter((s) => s.status === "paid" && s.date.slice(0, 7) === thisMonth).reduce((n, s) => n + mine(s.price), 0);
-    const hours = pastSessions.filter((s) => s.status !== "cancelled" && s.date.slice(0, 7) === thisMonth).reduce((n, s) => n + s.minutes, 0) / 60;
+    const waiting = past.filter((s) => s.status === "completed").reduce((n, s) => n + mine(s.price), 0);
+    const paidMonth = past.filter((s) => s.status === "paid" && s.date.slice(0, 7) === thisMonth).reduce((n, s) => n + mine(s.price), 0);
+    const hours = past.filter((s) => s.status !== "cancelled" && s.date.slice(0, 7) === thisMonth).reduce((n, s) => n + s.minutes, 0) / 60;
 
     const months = [];
-    pastSessions.forEach(function (s) { const m = s.date.slice(0, 7); if (!months.includes(m)) months.push(m); });
+    past.forEach((s) => { const m = s.date.slice(0, 7); if (!months.includes(m)) months.push(m); });
     months.sort().reverse();
 
-    const rows = pastSessions.filter((s) => pastMonth === "all" || s.date.slice(0, 7) === pastMonth).sort(byDate).reverse();
+    const rows = past.filter((s) => pastMonth === "all" || s.date.slice(0, 7) === pastMonth).sort(byDate).reverse();
 
-    function card(label, value, sub) {
-        return '<div class="summary-card"><span class="icon-box">' + ICON_CLOCK.replace('width="14" height="14"', 'width="20" height="20"') + '</span><div><p class="summary-label">' + label + '</p><p class="summary-value">' + value + '</p><p class="summary-sub">' + sub + "</p></div></div>";
+    const cards = make("div", "summary-grid");
+    cards.append(
+        createSummaryCard("Waiting for payout", money(waiting), "ELVA pays you after each session"),
+        createSummaryCard("Paid out this month", money(paidMonth), "Already sent to you"),
+        createSummaryCard("Hours coached this month", (Math.round(hours * 10) / 10) + " h", "Cancelled sessions not counted")
+    );
+
+    const select = make("select", "form-select month-select");
+    select.id = "monthSelect";
+    select.setAttribute("aria-label", "Choose a month");
+    const all = make("option", "", "All months");
+    all.value = "all";
+    select.append(all);
+    months.forEach((m) => {
+        const option = make("option", "", monthName(m));
+        option.value = m;
+        option.selected = m === pastMonth;
+        select.append(option);
+    });
+
+    const box = panel();
+    const head = make("div", "panel-head");
+    head.append(make("h2", "panel-title", "Past sessions"), select);
+    box.append(head);
+
+    if (rows.length === 0) {
+        box.append(make("p", "empty-note", "No past session in this month."));
+    } else {
+        const titles = make("div", "past-head");
+        titles.append(make("span", "col-date", "Date"), make("span", "col-who", "Client"), make("span", "col-status", "Status"),
+                      make("span", "col-money", "You receive"), make("span", "col-menu"));
+        box.append(titles, ...rows.map(createPastRow));
     }
 
-    let html = '<div class="summary-grid">' +
-        card("Waiting for payout", money(waiting), "ELVA pays you after each session") +
-        card("Paid out this month", money(paidMonth), "Already sent to you") +
-        card("Hours coached this month", (Math.round(hours * 10) / 10) + " h", "Cancelled sessions not counted") +
-        '</div><section class="panel"><div class="panel-head"><h2 class="panel-title">Past sessions</h2>' +
-        '<select class="form-select month-select" id="monthSelect" aria-label="Choose a month"><option value="all">All months</option>' +
-        months.map((m) => '<option value="' + m + '"' + (m === pastMonth ? " selected" : "") + ">" + monthName(m) + "</option>").join("") +
-        "</select></div>";
-
-    if (rows.length === 0) return html + '<p class="empty-note">No past session in this month.</p></section>';
-
-    html += '<div class="past-head"><span class="col-date">Date</span><span class="col-who">Client</span><span class="col-status">Status</span><span class="col-money">You receive</span><span class="col-menu"></span></div>';
-    rows.forEach(function (s) {
-        const cancelled = s.status === "cancelled";
-        html += '<div class="past-row">' +
-            '<span class="col-date">' + monthDay(s.date) + "</span>" +
-            '<div class="col-who"><p class="row-name">' + esc(s.client) + '</p><p class="row-sub">' + esc(s.title) + " · " + s.minutes + " min</p></div>" +
-            '<span class="col-status">' + pastStatus(s) + "</span>" +
-            '<span class="col-money"><strong>' + (cancelled ? "0 DA" : money(mine(s.price))) + "</strong>" + (cancelled ? "<small>Refunded to client</small>" : "<small>of " + money(s.price) + "</small>") + "</span>" +
-            '<span class="col-menu">' + pastMenu(s) + "</span></div>";
-    });
-    return html + "</section>";
+    const both = document.createDocumentFragment();   // two blocks, no extra <div> around them
+    both.append(cards, box);
+    return both;
 }
 
 // ----- My sessions: the sessions the coach offers
-function offerMenu(o) {
-    return '<div class="dropdown"><button type="button" class="more-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for ' + esc(o.title) + '">' + ICON_DOTS + "</button>" +
-        '<div class="dropdown-menu dropdown-menu-end">' +
-        '<button type="button" class="dropdown-item" data-offer="toggle" data-id="' + o.id + '">' + (o.published ? "Unpublish" : "Publish") + "</button>" +
-        '<button type="button" class="dropdown-item danger" data-offer="delete" data-id="' + o.id + '">Delete</button></div></div>';
+function createOfferCard(o) {
+    const card = make("article", "offer-card");
+
+    const top = make("div", "offer-top");
+    top.append(make("span", "tag", o.kind), make("span", "tag " + (o.published ? "tag-ok" : "tag-wait"), o.published ? "Published" : "Draft"));
+    const meta = make("div", "offer-meta");
+    const minutes = make("span");
+    minutes.append(icon("clock", 14), o.minutes + " min");
+    const price = make("span");
+    price.append(make("strong", "", money(o.price)));
+    meta.append(minutes, price);
+    const body = make("div", "offer-body");
+    body.append(top, make("h2", "offer-title", o.title), meta);
+
+    const edit = make("a", "btn-line btn-small", "Edit");
+    edit.href = "coach-create-session.html?id=" + o.id;
+    const actions = make("span", "d-flex align-items-center gap-2");
+    actions.append(edit, dropdown("Actions for " + o.title, [
+        { label: o.published ? "Unpublish" : "Publish", data: { offer: "toggle", id: o.id } },
+        { label: "Delete", danger: true, data: { offer: "delete", id: o.id } }
+    ]));
+    const foot = make("div", "offer-foot");
+    foot.append(make("span", "", o.published ? o.booked + " booked this month" : "Not published yet"), actions);
+
+    card.append(body, foot);
+    return card;
 }
 
 function renderMine() {
-    let html = '<div class="offer-grid">';
-    mySessions.forEach(function (o) {
-        html += '<article class="offer-card"><div class="offer-body">' +
-            '<div class="offer-top"><span class="tag">' + esc(o.kind) + '</span><span class="tag ' + (o.published ? "tag-ok" : "tag-wait") + '">' + (o.published ? "Published" : "Draft") + "</span></div>" +
-            '<h2 class="offer-title">' + esc(o.title) + "</h2>" +
-            '<div class="offer-meta"><span>' + ICON_CLOCK + o.minutes + " min</span><span><strong>" + money(o.price) + "</strong></span></div></div>" +
-            '<div class="offer-foot"><span>' + (o.published ? o.booked + " booked this month" : "Not published yet") + "</span>" +
-            '<span class="d-flex align-items-center gap-2"><a href="coach-create-session.html" class="btn-line btn-small">Edit</a>' + offerMenu(o) + "</span></div></article>";
-    });
-    html += '<a href="coach-create-session.html" class="offer-add"><span>' + ICON_PLUS + "</span>Create a session</a></div>";
-    return html;
+    const add = make("a", "offer-add");
+    add.href = "coach-create-session.html";
+    const plus = make("span");
+    plus.append(icon("plus", 22, 2.4));
+    add.append(plus, "Create a session");
+
+    const grid = make("div", "offer-grid");
+    grid.append(...siteData.coachOffers.map(createOfferCard), add);
+    return grid;
 }
 
 function render() {
     renderTabs();
     const views = { upcoming: renderUpcoming, past: renderPast, mine: renderMine };
-    $("tabContent").innerHTML = views[currentTab]();
+    tabContent.replaceChildren(views[currentTab]());
 }
 
 // ---------------------------------------------------------------- 3. EVENTS
-document.addEventListener("click", function (e) {
+function askDelete(o) {
+    const text = make("p", "mb-0", "Delete ");
+    text.append(make("strong", "", o.title), "? Sessions already booked stay in your Upcoming list.");
+    openModal("Delete this session?", [text], [
+        { label: "Delete", cls: "btn-navy", onClick: () => {
+            siteData.coachOffers = siteData.coachOffers.filter((x) => x.id !== o.id);   // 1. change the data
+            render();                                                                    // 2. show it again
+        } },
+        { label: "Keep it", cls: "btn-line" }
+    ]);
+}
+
+document.addEventListener("click", (e) => {
     const tabBtn = e.target.closest("[data-tab]");
     if (tabBtn) {
         currentTab = tabBtn.dataset.tab;
@@ -162,15 +258,10 @@ document.addEventListener("click", function (e) {
 
     const offerBtn = e.target.closest("[data-offer]");
     if (offerBtn) {
-        const o = mySessions.find((x) => x.id === Number(offerBtn.dataset.id));
+        const o = siteData.coachOffers.find((x) => x.id === Number(offerBtn.dataset.id));
         if (!o) return;
         if (offerBtn.dataset.offer === "toggle") { o.published = !o.published; render(); }
-        if (offerBtn.dataset.offer === "delete") {
-            openModal("Delete this session?",
-                "<p class='mb-0'>Delete <strong>" + esc(o.title) + "</strong>? Sessions already booked stay in your Upcoming list.</p>",
-                [{ label: "Delete", cls: "btn-navy", onClick: function () { mySessions = mySessions.filter((x) => x.id !== o.id); render(); } },
-                 { label: "Keep it", cls: "btn-line" }]);
-        }
+        if (offerBtn.dataset.offer === "delete") askDelete(o);
         return;
     }
 
@@ -178,8 +269,9 @@ document.addEventListener("click", function (e) {
     if (actionBtn) handleSessionAction(actionBtn.dataset.action, actionBtn.dataset.id);
 });
 
-document.addEventListener("change", function (e) {
+// the select is created by render(), so we listen on the document (event delegation)
+document.addEventListener("change", (e) => {
     if (e.target.id === "monthSelect") { pastMonth = e.target.value; render(); }
 });
 
-render();
+render();                                   // first display
