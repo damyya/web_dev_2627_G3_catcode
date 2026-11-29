@@ -1,2 +1,0 @@
-/* REPORT PAGE — page-specific adjustments */
-.auth:has(#report-form) .form--narrow { max-width: 680px; }
