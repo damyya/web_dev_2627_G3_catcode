@@ -350,7 +350,7 @@ const siteData = {
 
 };
 
-    //========================SECTION 4 - NUTRITION PAGE DATA ====================================
+    //======================== NUTRITION PAGE DATA ====================================
 var defaultGoals = { calories: 2200, protein: 140, carbs: 250, fats: 70 };
 
 var nutritionData = [
@@ -365,3 +365,89 @@ var nutritionData = [
 ];
 
 var bmiInfo = { height: 175, weight: 72 };
+
+//========================ADMIN SECTION DATA ====================================
+// settings page
+var platformSettings = {
+    adminEmail: "admin@elva.com",
+    supportEmail: "support@elva.com",
+    acceptNewCoaches: true,
+    notifyUrgentReports: true
+};
+
+// new registrations of the last 7 days (value = height of the bar in %)
+var registrations = [
+    { day: "Mon", value: 40 },
+    { day: "Tue", value: 55 },
+    { day: "Wed", value: 48 },
+    { day: "Thu", value: 72 },
+    { day: "Fri", value: 64 },
+    { day: "Sat", value: 95 },
+    { day: "Sun", value: 80 }
+];
+
+var recentActivity = [
+    { initials: "SM", text: "Sara M. registered", tag: "", tagColor: "", link: "" },
+    { initials: "YH", text: "Coach application from Yacine H.", tag: "Pending", tagColor: "tag-wait", link: "Admin_Applications.html" },
+    { initials: "!", text: "Report filed: harassment", tag: "Urgent", tagColor: "tag-bad", link: "Admin_Reports.html" },
+    { initials: "NF", text: "Coach Nadia F. was verified", tag: "", tagColor: "", link: "" }
+];
+
+// users
+var users = [
+    { id: 1, name: "Sofiane Meziane", email: "sofiane@mail.com", role: "Client", joined: "Sep 14", isNew: false, status: "active" },
+    { id: 2, name: "Lina Cherif", email: "lina@mail.com", role: "Client", joined: "Oct 2", isNew: false, status: "active" },
+    { id: 3, name: "Rayan Omari", email: "rayan@mail.com", role: "Client", joined: "Nov 3", isNew: false, status: "suspended" },
+    { id: 4, name: "Sara Mansour", email: "sara@mail.com", role: "Client", joined: "Nov 2", isNew: false, status: "active" },
+    { id: 5, name: "Amine Hadj", email: "amine@mail.com", role: "Client", joined: "Sep 3", isNew: false, status: "active" },
+    { id: 6, name: "Meriem Bouzid", email: "meriem@mail.com", role: "Client", joined: "Oct 18", isNew: false, status: "active" },
+    { id: 7, name: "Anis Kaddour", email: "anis@mail.com", role: "Client", joined: "Oct 25", isNew: false, status: "active" },
+    { id: 8, name: "Yasmine Rahal", email: "yasmine@mail.com", role: "Client", joined: "Nov 5", isNew: false, status: "active" },
+    { id: 9, name: "Walid Gharbi", email: "walid@mail.com", role: "Client", joined: "Aug 21", isNew: false, status: "suspended" },
+    { id: 10, name: "Ines Lakhdar", email: "ines@mail.com", role: "Client", joined: "Nov 8", isNew: true, status: "active" },
+    { id: 11, name: "Karima Ziani", email: "karima@mail.com", role: "Client", joined: "Nov 9", isNew: true, status: "active" },
+    { id: 12, name: "Bilal Aouadi", email: "bilal@mail.com", role: "Client", joined: "Nov 10", isNew: true, status: "active" },
+    { id: 13, name: "Hadjer Slimani", email: "hadjer@mail.com", role: "Client", joined: "Nov 11", isNew: true, status: "active" },
+    { id: 14, name: "Mourad Belhadj", email: "mourad@mail.com", role: "Client", joined: "Jul 30", isNew: false, status: "suspended" },
+    { id: 15, name: "Rania Khelil", email: "rania@mail.com", role: "Client", joined: "Oct 11", isNew: false, status: "active" },
+    { id: 16, name: "Zakaria Mebarki", email: "zakaria@mail.com", role: "Client", joined: "Sep 27", isNew: false, status: "active" },
+    { id: 17, name: "Nesrine Dahmani", email: "nesrine@mail.com", role: "Client", joined: "Oct 29", isNew: false, status: "active" },
+    { id: 18, name: "Adel Chaoui", email: "adel@mail.com", role: "Client", joined: "Sep 9", isNew: false, status: "active" }
+];
+
+// coaches
+var coaches = [
+    { id: 1, name: "Amina Belkacem", specialty: "Strength", email: "amina@mail.com", years: 6, status: "active" },
+    { id: 2, name: "Karim Boudiaf", specialty: "Mobility", email: "karim@mail.com", years: 4, status: "active" },
+    { id: 3, name: "Nadia Ferhat", specialty: "Weight loss", email: "nadia@mail.com", years: 5, status: "active" },
+    { id: 4, name: "Samir Bensalem", specialty: "Cardio", email: "samir@mail.com", years: 3, status: "revoked" },
+    { id: 5, name: "Hocine Rezig", specialty: "Yoga", email: "hocine@mail.com", years: 8, status: "active" },
+    { id: 6, name: "Dalila Mekki", specialty: "Nutrition", email: "dalila@mail.com", years: 7, status: "active" },
+    { id: 7, name: "Tarek Saidi", specialty: "Strength", email: "tarek@mail.com", years: 2, status: "active" },
+    { id: 8, name: "Souad Hamidi", specialty: "Pilates", email: "souad@mail.com", years: 5, status: "active" },
+    { id: 9, name: "Hanane Toumi", specialty: "Yoga", email: "hanane@mail.com", years: 6, status: "active" },
+    { id: 10, name: "Farid Hamdi", specialty: "Boxing", email: "farid@mail.com", years: 9, status: "revoked" }
+];
+
+// applications
+var applications = [
+    { id: 1, name: "Yacine Haddad", specialty: "Mobility", years: 4, certification: "NASM-CPT", email: "yacine@example.com", document: "NASM-CPT.pdf", status: "pending", reason: "" },
+    { id: 2, name: "Lydia Saadi", specialty: "Weight loss", years: 3, certification: "ACE-CPT", email: "lydia@example.com", document: "ACE-CPT.pdf", status: "pending", reason: "" },
+    { id: 3, name: "Mehdi Rahmani", specialty: "Nutrition", years: 5, certification: "ISSN-SNS", email: "mehdi@example.com", document: "ISSN-SNS.pdf", status: "pending", reason: "" },
+    { id: 4, name: "Nadia Ferhat", specialty: "Weight loss", years: 5, certification: "NASM-CPT", email: "nadia@mail.com", document: "NASM-CPT.pdf", status: "approved", reason: "" },
+    { id: 5, name: "Hanane Toumi", specialty: "Yoga", years: 6, certification: "RYT-200", email: "hanane@mail.com", document: "RYT-200.pdf", status: "approved", reason: "" },
+    { id: 6, name: "Omar Kaci", specialty: "Strength", years: 1, certification: "None", email: "omar@example.com", document: "none", status: "rejected", reason: "Certificate missing" },
+    { id: 7, name: "Ikram Larbi", specialty: "Pilates", years: 2, certification: "PMA-CPT", email: "ikram@example.com", document: "PMA-CPT.pdf", status: "rejected", reason: "Document is not readable" }
+];
+
+// reports
+var reports = [
+    { id: 1, reporter: "Sara M.", target: "User @fit_dz", category: "Harassment", date: "02 Nov", priority: "urgent", status: "pending", text: "User sends repeated unwanted messages after being blocked." },
+    { id: 2, reporter: "Yacine B.", target: "Coach Karim", category: "Misleading info", date: "01 Nov", priority: "high", status: "review", text: "Coach profile claims a certification that is not listed." },
+    { id: 3, reporter: "Lina K.", target: "Coach Tarek", category: "Late arrival", date: "29 Oct", priority: "low", status: "resolved", text: "Coach arrived 20 minutes late to the session." },
+    { id: 4, reporter: "Amine H.", target: "Comment 882", category: "Spam", date: "27 Oct", priority: "low", status: "dismissed", text: "Promotional link in a comment." },
+    { id: 5, reporter: "Meriem B.", target: "Coach Souad", category: "No-show", date: "26 Oct", priority: "high", status: "resolved", text: "Coach did not come to the booked session." },
+    { id: 6, reporter: "Anis K.", target: "User @gym_king", category: "Fake profile", date: "24 Oct", priority: "low", status: "dismissed", text: "Profile uses someone else's photos." },
+    { id: 7, reporter: "Rania K.", target: "User @mass_man", category: "Harassment", date: "03 Nov", priority: "urgent", status: "pending", text: "Sends insulting private messages to other members." },
+    { id: 8, reporter: "Zakaria M.", target: "Coach Hocine", category: "Billing", date: "30 Oct", priority: "high", status: "pending", text: "Was charged twice for the same session." }
+];
