@@ -1,0 +1,2 @@
+/* LOGIN PAGE — page-specific adjustments */
+.auth:has(#login-form) .form--narrow { margin-top: 28px; }

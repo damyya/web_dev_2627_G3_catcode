@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rate your coach | Elva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@800" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/rate-coach.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/rate-coach.js" defer></script>
+</head>
+<body>
+<div class="auth">
+<header class="topbar topbar--auth"><a class="logo" href="index.html">ELVA</a><div class="topbar__actions"><a href="index.html">Back to home</a><a class="btn" href="login.html">Log in</a></div></header>
+<main class="narrow">
+<!-- Frontend only: action="#" will be replaced later with the real address -->
+<form class="form" id="rating-form" action="#" method="post">
+  <h1>How was your session?</h1>
+  <p class="form__intro">Your rating helps other athletes choose a coach. It takes one minute.</p>
+  <div class="coach-card"><span class="avatar-lg">CN</span><div><strong>Coach name</strong><small>Strength training · Session on 10 Nov 2026</small></div></div>
+  <input type="hidden" name="session_id" value="">
+
+  <fieldset>
+    <legend>Overall rating</legend>
+    <div class="rating" role="radiogroup" aria-label="Overall rating">
+      <input type="radio" id="s5" name="overall" value="5" required><label for="s5" title="Excellent" aria-label="5 stars">★</label>
+      <input type="radio" id="s4" name="overall" value="4"><label for="s4" title="Good" aria-label="4 stars">★</label>
+      <input type="radio" id="s3" name="overall" value="3"><label for="s3" title="Okay" aria-label="3 stars">★</label>
+      <input type="radio" id="s2" name="overall" value="2"><label for="s2" title="Poor" aria-label="2 stars">★</label>
+      <input type="radio" id="s1" name="overall" value="1"><label for="s1" title="Bad" aria-label="1 star">★</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Rate the details</legend>
+    <div class="rate-row"><span>On time</span><div class="rating"><input type="radio" id="p5" name="punctuality" value="5"><label for="p5" aria-label="5 stars">★</label><input type="radio" id="p4" name="punctuality" value="4"><label for="p4" aria-label="4 stars">★</label><input type="radio" id="p3" name="punctuality" value="3"><label for="p3" aria-label="3 stars">★</label><input type="radio" id="p2" name="punctuality" value="2"><label for="p2" aria-label="2 stars">★</label><input type="radio" id="p1" name="punctuality" value="1"><label for="p1" aria-label="1 star">★</label></div></div>
+    <div class="rate-row"><span>Clear explanations</span><div class="rating"><input type="radio" id="c5" name="clarity" value="5"><label for="c5" aria-label="5 stars">★</label><input type="radio" id="c4" name="clarity" value="4"><label for="c4" aria-label="4 stars">★</label><input type="radio" id="c3" name="clarity" value="3"><label for="c3" aria-label="3 stars">★</label><input type="radio" id="c2" name="clarity" value="2"><label for="c2" aria-label="2 stars">★</label><input type="radio" id="c1" name="clarity" value="1"><label for="c1" aria-label="1 star">★</label></div></div>
+    <div class="rate-row"><span>Motivation and support</span><div class="rating"><input type="radio" id="m5" name="motivation" value="5"><label for="m5" aria-label="5 stars">★</label><input type="radio" id="m4" name="motivation" value="4"><label for="m4" aria-label="4 stars">★</label><input type="radio" id="m3" name="motivation" value="3"><label for="m3" aria-label="3 stars">★</label><input type="radio" id="m2" name="motivation" value="2"><label for="m2" aria-label="2 stars">★</label><input type="radio" id="m1" name="motivation" value="1"><label for="m1" aria-label="1 star">★</label></div></div>
+  </fieldset>
+
+  <div class="field"><span class="label" id="t-l">What went well? (optional)</span>
+    <div class="choices" aria-labelledby="t-l">
+      <label class="choice"><input type="checkbox" name="tags" value="professional"><span>Professional</span></label>
+      <label class="choice"><input type="checkbox" name="tags" value="motivating"><span>Motivating</span></label>
+      <label class="choice"><input type="checkbox" name="tags" value="patient"><span>Patient</span></label>
+      <label class="choice"><input type="checkbox" name="tags" value="personal_plan"><span>Personal plan</span></label>
+      <label class="choice"><input type="checkbox" name="tags" value="good_results"><span>Good results</span></label>
+    </div></div>
+
+  <div class="field"><label for="comment">Your review</label>
+    <textarea id="comment" name="comment" maxlength="600" placeholder="Share what you liked and what could be better"></textarea>
+    <small>Maximum 600 characters. Your review is shown with your first name.</small></div>
+
+  <div class="field"><span class="label" id="rec-l">Would you book this coach again?</span>
+    <div class="choices" role="radiogroup" aria-labelledby="rec-l">
+      <label class="choice"><input type="radio" name="recommend" value="yes" required><span>Yes</span></label>
+      <label class="choice"><input type="radio" name="recommend" value="no"><span>No</span></label>
+    </div></div>
+
+  <p id="rating-message" class="form__intro" role="status" aria-live="polite"></p>
+  <button class="btn btn--full" type="submit">Send my rating</button>
+  <p class="form__links"><a href="index.html">Skip for now</a> · <a href="report.html">Report a problem with this session</a></p>
+</form>
+</main>
+</div>
+</body>
+</html>

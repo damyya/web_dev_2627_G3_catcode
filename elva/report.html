@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report a problem | Elva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@800" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/report.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/report.js" defer></script>
+</head>
+<body>
+<div class="auth">
+<header class="topbar topbar--auth"><a class="logo" href="index.html">ELVA</a><div class="topbar__actions"><a href="index.html">Back to home</a><a class="btn" href="login.html">Log in</a></div></header>
+<main class="narrow">
+<!-- Frontend only: action="#" will be replaced later with the real address -->
+<form class="form" id="report-form" action="#" method="post" enctype="multipart/form-data">
+  <h1>Report a problem</h1>
+  <p class="form__intro">Found a bug, a wrong page, or something that feels unsafe? Tell us and our team will look into it.</p>
+  <div class="field"><span class="label" id="r-type-l">What do you want to report?</span>
+    <div class="choices" role="radiogroup" aria-labelledby="r-type-l">
+      <label class="choice"><input type="radio" name="type" value="bug" checked><span>Website problem</span></label>
+      <label class="choice"><input type="radio" name="type" value="coach"><span>A coach</span></label>
+      <label class="choice"><input type="radio" name="type" value="content"><span>Inappropriate content</span></label>
+      <label class="choice"><input type="radio" name="type" value="payment"><span>Payment or booking</span></label>
+      <label class="choice"><input type="radio" name="type" value="other"><span>Other</span></label>
+    </div></div>
+  <div class="grid-2">
+    <div class="field"><label for="r-page">Page or link (optional)</label><input type="text" id="r-page" name="page" placeholder="Example: Sign up page"></div>
+    <div class="field"><label for="r-email">Your email</label><input type="email" id="r-email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
+  </div>
+  <div class="field"><label for="r-msg">What happened?</label>
+    <textarea id="r-msg" name="message" maxlength="1000" placeholder="Describe what you did, what you expected and what you saw" required></textarea>
+    <small>Maximum 1000 characters.</small></div>
+  <div class="upload"><label for="r-shot">Screenshot (optional)</label><small>PNG or JPG</small><input type="file" id="r-shot" name="screenshot" accept="image/png,image/jpeg"></div>
+  <p id="report-message" class="form__intro" role="status" aria-live="polite"></p>
+  <button class="btn btn--full" type="submit">Send report</button>
+</form>
+</main>
+</div>
+</body>
+</html>

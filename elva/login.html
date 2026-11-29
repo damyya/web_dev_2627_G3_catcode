@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Elva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body>
+<div class="auth">
+  <header class="topbar topbar--auth"><a class="logo" href="index.html">ELVA</a><div class="topbar__actions"><a href="index.html">Back to home</a><a href="report.html">Report a problem</a></div></header>
+
+  <main class="auth__main">
+    <!-- Frontend only: action="#" will be replaced later with the real address -->
+    <form class="form form--narrow" id="login-form" action="#" method="post">
+      <h1>Log in</h1>
+      <p class="form__intro">Choose your account type, then enter your details.</p>
+
+      <div class="choices" role="radiogroup" aria-label="Account type" style="margin:18px 0">
+        <label class="choice"><input type="radio" name="role" value="athlete" checked><span>Athlete</span></label>
+        <label class="choice"><input type="radio" name="role" value="coach"><span>Coach</span></label>
+      </div>
+
+      <div class="field"><label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
+      <div class="field"><label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Your password" autocomplete="current-password" required></div>
+
+      <div class="row-between">
+        <label><input type="checkbox" name="remember"> Remember me</label>
+        <a href="forgot-password.html"><strong>Forgot password?</strong></a>
+      </div>
+
+      <p id="login-error" class="form__intro" role="alert" aria-live="polite"></p>
+      <button class="btn btn--full" type="submit">Log in</button>
+      <p class="form__links">New here? <a href="signup.html#athlete">Sign up as an athlete</a> or <a href="signup.html#coach">as a coach</a></p>
+    </form>
+  </main>
+</div>
+<a class="fab" href="report.html">Report a problem</a>
+</body>
+</html>
