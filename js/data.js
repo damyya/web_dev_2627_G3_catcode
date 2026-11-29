@@ -250,7 +250,103 @@ const siteData = {
         { id: 19, coachId: 9, name: "Kenza O.", date: "30 September 2026", rating: 5, tag: "Mobility", text: "Gentle and effective." }
     ],
 
+     clientDashboards: [
+        {
+            id: 1,
+            accountId: 2,                 // id of the client in the accounts list
+            goal: "Lose weight",
+            level: "Beginner",
+            workoutsGoal: 4,              // workouts wanted per week
+            calories: 1640,               // eaten today
+            protein: 96,     
+            height: 163,
+            weight: 55,
+            targetWeight: null,             // grams eaten today
 
+            upcomingSession: { coachName: "Yacine Benali", date: "Tomorrow", time: "18:30", duration: 60 },
+
+            weeklyActivity: [
+                { day: "Tu", workouts: 0 },
+                { day: "We", workouts: 1 },
+                { day: "Th", workouts: 1 },
+                { day: "Fr", workouts: 1 },
+                { day: "Sa", workouts: 0 },
+                { day: "Su", workouts: 0 },
+                { day: "Mo", workouts: 0 }
+            ],
+
+            weeklyProgram: [
+                { day: "Sun", exercises: [] },
+                { day: "Mon", exercises: ["Jumping jacks", "High knees", "Bodyweight squats"] },
+                { day: "Tue", exercises: [] },
+                { day: "Wed", exercises: ["Bodyweight squats", "Reverse lunges", "Forearm plank"] },
+                { day: "Thu", exercises: [] },
+                { day: "Fri", exercises: ["Forearm plank", "Jumping jacks", "High knees"] },
+                { day: "Sat", exercises: [] }
+            ]
+        }
+    ],
+     clientCoachPages: [
+        {
+            id: 1,
+            accountId: 2,                       // Sofiane (same id as in accounts)
+            coach: {
+                name: "Amina Khelifi",
+                specialty: "Strength & Mobility Coach",
+                rating: 4.9,
+                reviews: 128,
+                verified: true,
+                experienceYears: 6,
+                clients: 120,
+                since: 2020,
+                bio: "I help beginners build strength safely, with clear plans and steady progress.",
+                certs: ["NASM-CPT", "Mobility Specialist"],
+                languages: "Arabic Γö¼Γòû French Γö¼Γòû English"
+            },
+            trainingPlan: {
+                week: 3,
+                totalWeeks: 8,
+                text: "Foundation phase: learn the movements and build a routine.",
+                days: [
+                    { day: "Mon", title: "Full-Body Strength", details: "Squats, presses, rows" },
+                    { day: "Wed", title: "Mobility & Flow",    details: "Hips, back and shoulders" },
+                    { day: "Fri", title: "HIIT Fat Burn",      details: "4 rounds, 45 seconds on" }
+                ]
+            },
+            note: {
+                opening: "Great work this week",
+                text: "Keep your form clean and add a little weight on squats next session.",
+                date: "Nov 24"
+            },
+            goals: [
+                { title: "Train 4 times a week",  detail: "3 of 4 done this week", done: false },
+                { title: "Learn the basic squat", detail: "Completed in week 2",   done: true  }
+            ]
+        }
+    ],
+
+    // Nutrition goals and today's intake of each client
+    clientNutrition: [
+        { id: 1, accountId: 2, calorieGoal: 2000, proteinGoal: 120, today: { calories: 1640, protein: 96 } }
+    ],
+
+    // Sessions of each client (status: upcoming | completed | cancelled)
+    clientSessions: [
+        { id: 1, accountId: 2, title: "Full-Body Strength", date: "2026-11-28", time: "17:30", duration: 60, status: "upcoming",  confirmed: true  },
+        { id: 2, accountId: 2, title: "Mobility & Flow",    date: "2026-12-01", time: "08:00", duration: 60, status: "upcoming",  confirmed: false },
+        { id: 3, accountId: 2, title: "HIIT Fat Burn",      date: "2026-11-20", time: "18:00", duration: 45, status: "completed", confirmed: true  }
+    ],
+        // Notifications of each client
+    // type: "coaching" | "workouts" | "nutrition"
+    // date: "YYYY-MM-DD" (the page groups them into Today / Yesterday)
+    clientNotifications: [
+    { id: 1, accountId: 2, type: "coaching",  title: "New note from your coach",    text: "Amina left you a note about your squat form.",   daysAgo: 0, time: "09:15", unread: true  },
+    { id: 2, accountId: 2, type: "workouts",  title: "Workout completed",           text: "You finished Full-Body Strength. Great job!",     daysAgo: 0, time: "08:00", unread: true  },
+    { id: 3, accountId: 2, type: "nutrition", title: "Protein goal almost reached", text: "You ate 96 g of your 120 g protein goal today.", daysAgo: 0, time: "07:30", unread: false },
+    { id: 4, accountId: 2, type: "coaching",  title: "Session confirmed",           text: "Your session on Nov 28 at 17:30 is confirmed.",   daysAgo: 1, time: "18:40", unread: false },
+    { id: 5, accountId: 2, type: "workouts",  title: "Weekly goal: 3 of 4",         text: "One more workout to reach your weekly goal.",     daysAgo: 1, time: "12:10", unread: false },
+    { id: 6, accountId: 2, type: "nutrition", title: "Meal logged",                 text: "Lunch added: 640 kcal.",                          daysAgo: 1, time: "13:05", unread: false }
+],
 
 };
 
