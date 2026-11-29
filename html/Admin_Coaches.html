@@ -13,18 +13,19 @@
 
 <body id="coachesPage">
     <div class="admin-shell">
+        
 
         <!-- sidebar (slides in on phones) -->
         <div class="admin-side" id="adminMenu">
             <button type="button" class="side-close" onclick="toggleMenu('adminMenu')">×</button>
             <a class="brand" href="Admin_Dashboard.html">ELVA</a>
             <div class="snav">
-                <a href="Admin_Dashboard.html"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Dashboard</a>
-                <a href="Admin_Users.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Users</a>
-                <a href="Admin_Coaches.html" class="on"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Coaches</a>
-                <a href="Admin_Applications.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Applications</a>
-                <a href="Admin_Reports.html"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Reports</a>
-                <a href="Admin_Settings.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</a>
+                <a href="Admin_Dashboard.html"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></svg>Dashboard</a>
+                <a href="Admin_Users.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg>Users</a>
+                <a href="Admin_Coaches.html" class="on"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg>Coaches</a>
+                <a href="Admin_Applications.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" /></svg>Applications</a>
+                <a href="Admin_Reports.html"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" /></svg>Reports</a>
+                <a href="Admin_Settings.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" /></svg>Settings</a>
             </div>
             <div class="help">Need a hand?<a href="Admin_Settings.html">Help Center</a></div>
         </div>
@@ -47,16 +48,16 @@
 
                 <!-- stat cards -->
                 <div class="stats">
-                    <div class="card-white"><span class="lbl">Total coaches</span><b>47</b></div>
-                    <div class="card-white"><span class="lbl">Verified</span><b>42</b></div>
-                    <div class="card-white"><span class="lbl">Pending</span><b>2</b></div>
-                    <div class="card-white"><span class="lbl">Rejected</span><b>3</b></div>
+                    <div class="card-white"><span class="lbl">Total coaches</span><b id="statTotal">47</b></div>
+                    <div class="card-white"><span class="lbl">Verified</span><b id="statVerified">42</b></div>
+                    <div class="card-white"><span class="lbl">Pending</span><b id="statPending">2</b></div>
+                    <div class="card-white"><span class="lbl">Rejected</span><b id="statRejected">3</b></div>
                 </div>
 
                 <!-- search + filter -->
                 <div class="card-white filters">
-                    <input class="form-control" type="text" id="search" placeholder="Search coach">
-                    <select class="form-select" id="statusFilter">
+                    <input class="form-control" type="text" id="search" oninput="showCoaches()" placeholder="Search coach">
+                    <select class="form-select" id="statusFilter" onchange="showCoaches()">
                         <option value="">All statuses</option>
                         <option value="active">Verified</option>
                         <option value="revoked">Revoked</option>
@@ -126,10 +127,10 @@
         <div class="modal-box">
             <div class="modal-head"><h2 class="modal-title">Revoke verification?</h2><button type="button" class="modal-close" onclick="closeModal('mCoachRevoke')">×</button></div>
             <div>
-                <p class="text-soft">The coach will no longer appear as verified.</p>
+                <p class="text-soft" id="revokeCoachText">The coach will no longer appear as verified.</p>
                 <div class="modal-foot">
                     <button type="button" class="btn-line btn-small" onclick="closeModal('mCoachRevoke')">Cancel</button>
-                    <button type="button" class="btn-orange btn-small" onclick="closeModal('mCoachRevoke')">Revoke</button>
+                    <button type="button" class="btn-orange btn-small" onclick="confirmRevokeCoach()">Revoke</button>
                 </div>
             </div>
         </div>
@@ -137,6 +138,7 @@
 
     <div id="toast"></div>
     <script src="../js/common.js"></script>
+    <script src="../js/data.js"></script>
     <script src="../js/Admin.js"></script>
 </body>
 </html>

@@ -19,12 +19,12 @@
             <button type="button" class="side-close" onclick="toggleMenu('adminMenu')">×</button>
             <a class="brand" href="Admin_Dashboard.html">ELVA</a>
             <div class="snav">
-                <a href="Admin_Dashboard.html" class="on"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Dashboard</a>
-                <a href="Admin_Users.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Users</a>
-                <a href="Admin_Coaches.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Coaches</a>
-                <a href="Admin_Applications.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Applications</a>
-                <a href="Admin_Reports.html"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Reports</a>
-                <a href="Admin_Settings.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Settings</a>
+                <a href="Admin_Dashboard.html" class="on"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></svg>Dashboard</a>
+                <a href="Admin_Users.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg>Users</a>
+                <a href="Admin_Coaches.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg>Coaches</a>
+                <a href="Admin_Applications.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" /></svg>Applications</a>
+                <a href="Admin_Reports.html"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" /></svg>Reports</a>
+                <a href="Admin_Settings.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" /></svg>Settings</a>
             </div>
             <div class="help">Need a hand?<a href="Admin_Settings.html">Help Center</a></div>
         </div>
@@ -51,7 +51,7 @@
                     <div class="card-white"><span class="lbl">Active users</span><b id="statActive">903</b><span class="tag tag-ok">+1.8%</span></div>
                     <div class="card-white"><span class="lbl">Verified coaches</span><b id="statCoaches">42</b></div>
                     <div class="card-white"><span class="lbl">Pending applications</span><b id="statPending">2</b><a href="Admin_Applications.html" class="tag tag-wait">Review</a></div>
-                    <div class="card-white"><span class="lbl">Unresolved reports</span><b id="statReports">2</b><a href="Admin_Reports.html" class="tag tag-bad">1 urgent</a></div>
+                    <div class="card-white"><span class="lbl">Unresolved reports</span><b id="statReports">2</b><a href="Admin_Reports.html" id="urgentTag" class="tag tag-bad">1 urgent</a></div>
                 </div>
                 <div class="two-cols">
 
@@ -94,6 +94,7 @@
 
     <div id="toast"></div>
     <script src="../js/common.js"></script>
+    <script src="../js/data.js"></script>
     <script src="../js/Admin.js"></script>
 </body>
 </html>
