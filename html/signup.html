@@ -1,170 +1,235 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign up | Elva</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/signup.css">
   <script src="../js/data.js" defer></script>
   <script src="../js/auth.js" defer></script>
   <script src="../js/signup.js" defer></script>
 </head>
-<body>
-<div class="auth">
-  <header class="topbar topbar--auth"><a class="logo" href="index.html">ELVA</a><div class="topbar__actions"><a href="index.html">Back to home</a><a href="report.html">Report a problem</a></div></header>
 
-  <main class="auth__main">
-    <!-- One sign up page, two choices.
+<body>
+  <div class="auth">
+    <header class="topbar topbar--auth"><a class="logo" href="index.html">ELVA</a>
+      <div class="topbar__actions"><a href="index.html">Back to home</a><a href="report.html">Report a problem</a></div>
+    </header>
+
+    <main class="auth__main">
+      <!-- One sign up page, two choices.
          signup.html or signup.html#athlete shows the athlete form.
          signup.html#coach shows the coach form (switched with CSS :target). -->
-    <div class="signup">
-      <span id="athlete"></span><span id="coach"></span>
+      <div class="signup">
+        <span id="athlete"></span><span id="coach"></span>
 
-      <nav class="role-tabs" aria-label="Account type">
-        <a class="role-tab role-tab--athlete" href="#athlete">Athlete</a>
-        <a class="role-tab role-tab--coach" href="#coach">Coach</a>
-      </nav>
+        <nav class="role-tabs" aria-label="Account type">
+          <a class="role-tab role-tab--athlete" href="#athlete">Athlete</a>
+          <a class="role-tab role-tab--coach" href="#coach">Coach</a>
+        </nav>
 
-      <!-- ================= ATHLETE FORM ================= -->
-      <form class="form" id="athlete-form" action="#" method="post">
-        <h1>Create your athlete account</h1>
-        <p class="form__intro">Takes about two minutes.</p>
+        <!-- ================= ATHLETE FORM ================= -->
+        <form class="form" id="athlete-form" action="#" method="post">
+          <h1>Create your athlete account</h1>
+          <p class="form__intro">Takes about two minutes.</p>
 
-        <fieldset>
-          <legend>Account</legend>
-          <div class="grid-2">
-            <div class="field"><label for="a-first">First name</label><input type="text" id="a-first" name="first_name" autocomplete="given-name" required></div>
-            <div class="field"><label for="a-last">Last name</label><input type="text" id="a-last" name="last_name" autocomplete="family-name" required></div>
-            <div class="field"><label for="a-email">Email</label><input type="email" id="a-email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
-            <div class="field"><label for="a-phone">Phone (optional)</label><input type="tel" id="a-phone" name="phone" placeholder="0551234567 or +213551234567" autocomplete="tel" pattern="(\+213|0)(5|6|7)[0-9]{8}" title="Use an Algerian mobile number, for example 0551234567 or +213551234567"></div>
-            <div class="field"><label for="a-pw">Password</label><input type="password" id="a-pw" name="password" minlength="8" placeholder="Min. 8 characters" autocomplete="new-password" required></div>
-            <div class="field"><label for="a-pw2">Confirm password</label><input type="password" id="a-pw2" name="password_confirm" minlength="8" placeholder="Repeat password" autocomplete="new-password" required></div>
-          </div>
-        </fieldset>
+          <fieldset>
+            <legend>Account</legend>
+            <div class="grid-2">
+              <div class="field"><label for="a-first">First name</label><input type="text" id="a-first"
+                  name="first_name" autocomplete="given-name" required></div>
+              <div class="field"><label for="a-last">Last name</label><input type="text" id="a-last" name="last_name"
+                  autocomplete="family-name" required></div>
+              <div class="field"><label for="a-email">Email</label><input type="email" id="a-email" name="email"
+                  placeholder="you@email.com" autocomplete="email" required></div>
+              <div class="field"><label for="a-phone">Phone (optional)</label><input type="tel" id="a-phone"
+                  name="phone" placeholder="0551234567 or +213551234567" autocomplete="tel"
+                  pattern="(\+213|0)(5|6|7)[0-9]{8}"
+                  title="Use an Algerian mobile number, for example 0551234567 or +213551234567"></div>
+              <div class="field"><label for="a-pw">Password</label><input type="password" id="a-pw" name="password"
+                  minlength="8" placeholder="Min. 8 characters" autocomplete="new-password" required></div>
+              <div class="field"><label for="a-pw2">Confirm password</label><input type="password" id="a-pw2"
+                  name="password_confirm" minlength="8" placeholder="Repeat password" autocomplete="new-password"
+                  required></div>
+            </div>
+          </fieldset>
 
-        <fieldset>
-          <legend>About you</legend>
-          <div class="grid-2">
-            <div class="field"><label for="a-dob">Date of birth</label><input type="date" id="a-dob" name="birth_date" required></div>
-            <div class="field"><span class="label" id="a-gender-l">Gender</span>
-              <div class="choices" role="radiogroup" aria-labelledby="a-gender-l">
-                <label class="choice"><input type="radio" name="gender" value="female" required><span>Female</span></label>
-                <label class="choice"><input type="radio" name="gender" value="male"><span>Male</span></label>
-              </div></div>
-            <div class="field"><label for="a-height">Height (cm)</label><input type="number" id="a-height" name="height_cm" min="100" max="250" placeholder="165" required></div>
-            <div class="field"><label for="a-weight">Weight (kg)</label><input type="number" id="a-weight" name="weight_kg" min="30" max="250" step="0.1" placeholder="60" required></div>
-          </div>
-        </fieldset>
+          <fieldset>
+            <legend>About you</legend>
+            <div class="grid-2">
+              <div class="field"><label for="a-dob">Date of birth</label><input type="date" id="a-dob" name="birth_date"
+                  required></div>
+              <div class="field"><span class="label" id="a-gender-l">Gender</span>
+                <div class="choices" role="radiogroup" aria-labelledby="a-gender-l">
+                  <label class="choice"><input type="radio" name="gender" value="female"
+                      required><span>Female</span></label>
+                  <label class="choice"><input type="radio" name="gender" value="male"><span>Male</span></label>
+                </div>
+              </div>
+              <div class="field"><label for="a-height">Height (cm)</label><input type="number" id="a-height"
+                  name="height_cm" min="100" max="250" placeholder="165" required></div>
+              <div class="field"><label for="a-weight">Weight (kg)</label><input type="number" id="a-weight"
+                  name="weight_kg" min="30" max="250" step="0.1" placeholder="60" required></div>
+            </div>
+          </fieldset>
 
-        <fieldset>
-          <legend>Your goal</legend>
-          <div class="field"><span class="label" id="a-goal-l">Main goal</span>
-            <div class="choices" role="radiogroup" aria-labelledby="a-goal-l">
-              <label class="choice"><input type="radio" name="goal" value="lose_weight" required><span>Lose weight</span></label>
-              <label class="choice"><input type="radio" name="goal" value="build_muscle"><span>Build muscle</span></label>
-              <label class="choice"><input type="radio" name="goal" value="stay_fit"><span>Stay fit</span></label>
-              <label class="choice"><input type="radio" name="goal" value="endurance"><span>Endurance</span></label>
-            </div></div>
-          <div class="grid-2">
-            <div class="field"><span class="label" id="a-level-l">Fitness level</span>
-              <div class="choices" role="radiogroup" aria-labelledby="a-level-l">
-                <label class="choice"><input type="radio" name="level" value="beginner" required><span>Beginner</span></label>
-                <label class="choice"><input type="radio" name="level" value="medium"><span>Medium</span></label>
-                <label class="choice"><input type="radio" name="level" value="advanced"><span>Advanced</span></label>
-              </div></div>
-            <div class="field"><label for="a-days">Training days per week</label>
-              <select id="a-days" name="days_per_week" required>
-                <option value="" disabled selected>Choose</option>
-                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option>
-              </select></div>
-            <div class="field"><span class="label" id="a-eq-l">Equipment</span>
-              <div class="choices" role="radiogroup" aria-labelledby="a-eq-l">
-                <label class="choice"><input type="radio" name="equipment" value="home" required><span>Home</span></label>
-                <label class="choice"><input type="radio" name="equipment" value="gym"><span>Gym</span></label>
-                <label class="choice"><input type="radio" name="equipment" value="none"><span>None</span></label>
-              </div></div>
-            <div class="field"><label for="a-injuries">Injuries or limits (optional)</label><input type="text" id="a-injuries" name="injuries" placeholder="Tell us if any"></div>
-          </div>
-        </fieldset>
+          <fieldset>
+            <legend>Your goal</legend>
+            <div class="field"><span class="label" id="a-goal-l">Main goal</span>
+              <div class="choices" role="radiogroup" aria-labelledby="a-goal-l">
+                <label class="choice"><input type="radio" name="goal" value="lose_weight" required><span>Lose
+                    weight</span></label>
+                <label class="choice"><input type="radio" name="goal" value="build_muscle"><span>Build
+                    muscle</span></label>
+                <label class="choice"><input type="radio" name="goal" value="stay_fit"><span>Stay fit</span></label>
+                <label class="choice"><input type="radio" name="goal" value="endurance"><span>Endurance</span></label>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><span class="label" id="a-level-l">Fitness level</span>
+                <div class="choices" role="radiogroup" aria-labelledby="a-level-l">
+                  <label class="choice"><input type="radio" name="level" value="beginner"
+                      required><span>Beginner</span></label>
+                  <label class="choice"><input type="radio" name="level" value="medium"><span>Medium</span></label>
+                  <label class="choice"><input type="radio" name="level" value="advanced"><span>Advanced</span></label>
+                </div>
+              </div>
+              <div class="field"><label for="a-days">Training days per week</label>
+                <select id="a-days" name="days_per_week" required>
+                  <option value="" disabled selected>Choose</option>
+                  <option>1</option>
+                  <option>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                  <option>6</option>
+                  <option>7</option>
+                </select>
+              </div>
+              <div class="field"><span class="label" id="a-eq-l">Equipment</span>
+                <div class="choices" role="radiogroup" aria-labelledby="a-eq-l">
+                  <label class="choice"><input type="radio" name="equipment" value="home"
+                      required><span>Home</span></label>
+                  <label class="choice"><input type="radio" name="equipment" value="gym"><span>Gym</span></label>
+                  <label class="choice"><input type="radio" name="equipment" value="none"><span>None</span></label>
+                </div>
+              </div>
+              <div class="field"><label for="a-injuries">Injuries or limits (optional)</label><input type="text"
+                  id="a-injuries" name="injuries" placeholder="Tell us if any"></div>
+            </div>
+          </fieldset>
 
-        <label class="terms"><input type="checkbox" name="terms" required> I agree to the terms and privacy policy</label>
-        <p id="athlete-error" role="alert"></p>
-        <button class="btn btn--full" type="submit">Create account</button>
-        <p class="form__links">Already have an account? <a href="login.html">Log in</a></p>
-      </form>
+          <label class="terms"><input type="checkbox" name="terms" required> I agree to the terms and privacy
+            policy</label>
+          <p id="athlete-error" role="alert"></p>
+          <button class="btn btn--full" type="submit">Create account</button>
+          <p class="form__links">Already have an account? <a href="login.html">Log in</a></p>
+        </form>
 
-      <!-- ================= COACH FORM ================= -->
-      <form class="form" id="coach-form" action="#" method="post" enctype="multipart/form-data">
-        <h1>Apply as a coach</h1>
-        <p class="form__intro">Our team reads every application before your profile goes live.</p>
+        <!-- ================= COACH FORM ================= -->
+        <form class="form" id="coach-form" action="#" method="post" enctype="multipart/form-data">
+          <h1>Apply as a coach</h1>
+          <p class="form__intro">Our team reads every application before your profile goes live.</p>
 
-        <fieldset>
-          <legend>Account</legend>
-          <div class="grid-2">
-            <div class="field"><label for="c-first">First name</label><input type="text" id="c-first" name="first_name" autocomplete="given-name" required></div>
-            <div class="field"><label for="c-last">Last name</label><input type="text" id="c-last" name="last_name" autocomplete="family-name" required></div>
-            <div class="field"><label for="c-email">Email</label><input type="email" id="c-email" name="email" placeholder="you@email.com" autocomplete="email" required></div>
-            <div class="field"><label for="c-phone">Phone / WhatsApp</label><input type="tel" id="c-phone" name="phone" placeholder="0551234567 or +213551234567" autocomplete="tel" pattern="(\+213|0)(5|6|7)[0-9]{8}" title="Use an Algerian mobile number, for example 0551234567 or +213551234567" required></div>
-            <div class="field"><label for="c-pw">Password</label><input type="password" id="c-pw" name="password" minlength="8" placeholder="Min. 8 characters" autocomplete="new-password" required></div>
-            <div class="field"><label for="c-pw2">Confirm password</label><input type="password" id="c-pw2" name="password_confirm" minlength="8" placeholder="Repeat password" autocomplete="new-password" required></div>
-          </div>
-        </fieldset>
+          <fieldset>
+            <legend>Account</legend>
+            <div class="grid-2">
+              <div class="field"><label for="c-first">First name</label><input type="text" id="c-first"
+                  name="first_name" autocomplete="given-name" required></div>
+              <div class="field"><label for="c-last">Last name</label><input type="text" id="c-last" name="last_name"
+                  autocomplete="family-name" required></div>
+              <div class="field"><label for="c-email">Email</label><input type="email" id="c-email" name="email"
+                  placeholder="you@email.com" autocomplete="email" required></div>
+              <div class="field"><label for="c-phone">Phone / WhatsApp</label><input type="tel" id="c-phone"
+                  name="phone" placeholder="0551234567 or +213551234567" autocomplete="tel"
+                  pattern="(\+213|0)(5|6|7)[0-9]{8}"
+                  title="Use an Algerian mobile number, for example 0551234567 or +213551234567" required></div>
+              <div class="field"><label for="c-pw">Password</label><input type="password" id="c-pw" name="password"
+                  minlength="8" placeholder="Min. 8 characters" autocomplete="new-password" required></div>
+              <div class="field"><label for="c-pw2">Confirm password</label><input type="password" id="c-pw2"
+                  name="password_confirm" minlength="8" placeholder="Repeat password" autocomplete="new-password"
+                  required></div>
+            </div>
+          </fieldset>
 
-        <fieldset>
-          <legend>Professional profile</legend>
-          <div class="grid-2">
-            <div class="field"><label for="c-spec">Specialty</label>
-              <select id="c-spec" name="specialty" required>
-                <option value="" disabled selected>Choose</option>
-                <option>Fitness and conditioning</option><option>Strength training</option><option>Yoga</option><option>Pilates</option>
-                <option>Running and cardio</option><option>Boxing and martial arts</option><option>Nutrition</option><option>Other</option>
-              </select></div>
-            <div class="field"><label for="c-exp">Years of experience</label><input type="number" id="c-exp" name="experience_years" min="0" max="60" placeholder="5" required></div>
-            <div class="field"><label for="c-lang">Languages</label><input type="text" id="c-lang" name="languages" placeholder="Arabic, French, English" required></div>
-            <div class="field"><label for="c-price">Price per session (DZD)</label><input type="number" id="c-price" name="price_per_session" min="0" step="100" placeholder="2000" required></div>
-          </div>
-          <div class="field"><label for="c-bio">Short bio</label>
-            <textarea id="c-bio" name="bio" maxlength="500" placeholder="Tell athletes about your approach and results" required></textarea>
-            <small>Maximum 500 characters.</small></div>
-        </fieldset>
+          <fieldset>
+            <legend>Professional profile</legend>
+            <div class="grid-2">
+              <div class="field"><label for="c-spec">Specialty</label>
+                <select id="c-spec" name="specialty" required>
+                  <option value="" disabled selected>Choose</option>
+                  <option>Fitness and conditioning</option>
+                  <option>Strength training</option>
+                  <option>Yoga</option>
+                  <option>Pilates</option>
+                  <option>Running and cardio</option>
+                  <option>Boxing and martial arts</option>
+                  <option>Nutrition</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field"><label for="c-exp">Years of experience</label><input type="number" id="c-exp"
+                  name="experience_years" min="0" max="60" placeholder="5" required></div>
+              <div class="field"><label for="c-lang">Languages</label><input type="text" id="c-lang" name="languages"
+                  placeholder="Arabic, French, English" required></div>
+              <div class="field"><label for="c-price">Price per session (DZD)</label><input type="number" id="c-price"
+                  name="price_per_session" min="0" step="100" placeholder="2000" required></div>
+            </div>
+            <div class="field"><label for="c-bio">Short bio</label>
+              <textarea id="c-bio" name="bio" maxlength="500"
+                placeholder="Tell athletes about your approach and results" required></textarea>
+              <small>Maximum 500 characters.</small>
+            </div>
+          </fieldset>
 
-        <fieldset>
-          <legend>Documents needed to verify you</legend>
-          <div class="docs">
-            <strong>Please send us:</strong>
-            <ol>
-              <li>Your <b>coaching certificate</b> (PDF or photo)</li>
-              <li>Your <b>national ID</b> (used only to match your name)</li>
-              <li>A <b>short intro video</b> of 30 to 60 seconds</li>
-              <li>A <b>link to your work</b> (Instagram, LinkedIn or a gym page)</li>
-            </ol>
-          </div>
-          <div class="uploads">
-            <div class="upload"><label for="c-cert">Coaching certificate</label><small>PDF or image · required</small>
-              <input type="file" id="c-cert" name="certificate" accept=".pdf,.jpg,.jpeg,.png" required></div>
-            <div class="upload"><label for="c-id">National ID</label><small>PDF or image · required</small>
-              <input type="file" id="c-id" name="national_id" accept=".pdf,.jpg,.jpeg,.png" required></div>
-            <div class="upload"><label for="c-video">Intro video</label><small>30 to 60 seconds · required</small>
-              <input type="file" id="c-video" name="intro_video" accept="video/mp4,video/quicktime,video/webm" required></div>
-          </div>
-          <div class="grid-2">
-            <div class="field"><label for="c-link">Link to your work</label><input type="url" id="c-link" name="work_link" placeholder="https://" required></div>
-            <div class="field"><label for="c-ref">Reference (optional)</label><input type="text" id="c-ref" name="reference" placeholder="Name and phone"></div>
-          </div>
-        </fieldset>
+          <fieldset>
+            <legend>Documents needed to verify you</legend>
+            <div class="docs">
+              <strong>Please send us:</strong>
+              <ol>
+                <li>Your <b>coaching certificate</b> (PDF or photo)</li>
+                <li>Your <b>national ID</b> (used only to match your name)</li>
+                <li>A <b>short intro video</b> of 30 to 60 seconds</li>
+                <li>A <b>link to your work</b> (Instagram, LinkedIn or a gym page)</li>
+              </ol>
+            </div>
+            <div class="uploads">
+              <div class="upload"><label for="c-cert">Coaching certificate</label><small>PDF or image · required</small>
+                <input type="file" id="c-cert" name="certificate" accept=".pdf,.jpg,.jpeg,.png" required>
+              </div>
+              <div class="upload"><label for="c-id">National ID</label><small>PDF or image · required</small>
+                <input type="file" id="c-id" name="national_id" accept=".pdf,.jpg,.jpeg,.png" required>
+              </div>
+              <div class="upload"><label for="c-video">Intro video</label><small>30 to 60 seconds · required</small>
+                <input type="file" id="c-video" name="intro_video" accept="video/mp4,video/quicktime,video/webm"
+                  required>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label for="c-link">Link to your work</label><input type="url" id="c-link"
+                  name="work_link" placeholder="https://" required></div>
+              <div class="field"><label for="c-ref">Reference (optional)</label><input type="text" id="c-ref"
+                  name="reference" placeholder="Name and phone"></div>
+            </div>
+          </fieldset>
 
-        <label class="terms"><input type="checkbox" name="confirm" required> I confirm my documents are genuine and accept the terms</label>
-        <p id="coach-error" role="alert"></p>
-        <button class="btn btn--full" type="submit">Submit for review</button>
-        <p class="form__links">Already approved? <a href="login.html">Log in</a></p>
-      </form>
-    </div>
-  </main>
-</div>
-<a class="fab" href="report.html">Report a problem</a>
+          <label class="terms"><input type="checkbox" name="confirm" required> I confirm my documents are genuine and
+            accept the terms</label>
+          <p id="coach-error" role="alert"></p>
+          <button class="btn btn--full" type="submit">Submit for review</button>
+          <p class="form__links">Already approved? <a href="login.html">Log in</a></p>
+        </form>
+      </div>
+    </main>
+  </div>
+  <a class="fab" href="report.html">Report a problem</a>
 </body>
+
 </html>
