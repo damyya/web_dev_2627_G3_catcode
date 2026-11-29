@@ -3,6 +3,19 @@
    ===================================================================== */
 
 /* ---------- 1. VARIABLES ---------- */
+/* ---------- GLOBAL RESET ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+}
 :root {
     --navy: #121E3C;
     --navy-2: #1B2B52;

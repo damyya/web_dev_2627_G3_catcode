@@ -1,0 +1,24 @@
+warning: in the working copy of 'elva/css/style.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'elva/index.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'elva/login.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'elva/profile-settings.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'elva/rate-coach.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'elva/report.html', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'elva/signup.html', LF will be replaced by CRLF the next time Git touches it
+ elva/css/style.css                | 2330 [32m+++++++++++++++++++++++++++++++++[m[31m----[m
+ elva/images/about-couple.jpg      |  Bin [31m137074[m -> [32m0[m bytes
+ elva/images/auth-side.jpg         |  Bin [31m81943[m -> [32m0[m bytes
+ elva/images/coach-phone.jpg       |  Bin [31m81943[m -> [32m0[m bytes
+ elva/images/contact-elva.jpg      |  Bin [31m137074[m -> [32m0[m bytes
+ elva/images/hero-couple.png       |  Bin [31m1005244[m -> [32m0[m bytes
+ elva/images/nutrition-home.jpg    |  Bin [31m50145[m -> [32m0[m bytes
+ elva/images/video-class.jpg       |  Bin [31m76507[m -> [32m0[m bytes
+ elva/images/workout-hipthrust.jpg |  Bin [31m81943[m -> [32m0[m bytes
+ elva/images/workout-plank.jpg     |  Bin [31m137074[m -> [32m0[m bytes
+ elva/index.html                   |  440 [32m++++[m[31m---[m
+ elva/login.html                   |    9 [32m+[m[31m-[m
+ elva/profile-settings.html        |    7 [32m+[m[31m-[m
+ elva/rate-coach.html              |    7 [32m+[m[31m-[m
+ elva/report.html                  |    6 [32m+[m[31m-[m
+ elva/signup.html                  |   10 [32m+[m[31m-[m
+ 16 files changed, 2428 insertions(+), 381 deletions(-)
