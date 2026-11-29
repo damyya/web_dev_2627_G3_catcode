@@ -1,68 +1,69 @@
- "use strict";
+"use strict";
+// ELVA | reviews.js  (only for the page that shows the reviews)
+// Load order in the HTML (all with defer): data.js, this file.
+//   1. create*() : builds ONE review element from ONE object
+//   2. render*() : writes the list (data.js reviews + ratings saved in the browser)
+// The reviews of data.js are now called siteData.testimonials (siteData.reviews is another list, in the coach section).
 
-/* Find an account by username OR email and password.
-   Returns the matching account object, or undefined when no match exists. */
-function getPasswordForAccount(account) {
-  const updates = JSON.parse(localStorage.getItem("elvaPasswordUpdates") || "[]");
-  const update = updates.find(function (item) {
-    return item.email.toLowerCase() === account.email.toLowerCase();
-  });
-  return update ? update.password : account.password;
+const reviewContainer = document.querySelector("#reviews-list");
+const reviewsCount = document.querySelector("#reviews-count");
+
+// ---------------------------------------------------------------- 1. CREATE ELEMENTS
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
 }
 
-function findAccount(username, password) {
-  const allAccounts = getAllAccounts();
+function createReview(review) {
+  const article = make("article", "review");
+  article.dataset.id = review.id;
+  article.setAttribute("aria-label", "Review by " + review.author);
+  if (review.style) article.classList.add(review.style);
 
-  return allAccounts.find(function (account) {
-    const sameLogin = account.username.toLowerCase() === username.toLowerCase()
-      || account.email.toLowerCase() === username.toLowerCase();
-    return sameLogin && getPasswordForAccount(account) === password;
-  });
+  const stars = make("div", "stars", "★★★★★");
+  stars.setAttribute("aria-label", "5 stars");
+  const content = make("div");
+  content.append(stars, make("p", "", "“" + review.quote + "”"));
+
+  const author = make("div", "", review.author);
+  author.append(make("small", "", review.role));
+  const who = make("div", "who");
+  who.append(make("span", "avatar", review.initials), author);
+
+  article.append(content, who);
+  return article;
 }
 
-/* Demo-only password update stored in this browser. */
-function updateAccountPassword(email, newPassword) {
-  const updates = JSON.parse(localStorage.getItem("elvaPasswordUpdates") || "[]");
-  const existingUpdate = updates.find(function (item) {
-    return item.email.toLowerCase() === email.toLowerCase();
-  });
-
-  if (existingUpdate) {
-    existingUpdate.password = newPassword;
-  } else {
-    updates.push({ email: email, password: newPassword });
-  }
-
-  localStorage.setItem("elvaPasswordUpdates", JSON.stringify(updates));
-}
-
-/* Shared helpers used by the separate page scripts. */
-function getAllAccounts() {
-  const savedAccounts = JSON.parse(localStorage.getItem("elvaAccounts") || "[]");
-  return siteData.accounts.concat(savedAccounts);
-}
-
-function saveCurrentUser(account) {
-  const publicAccount = {
-    id: account.id,
-    name: account.name,
-    email: account.email,
-    username: account.username,
-    role: account.role,
-    phone: account.phone || "",
-    goal: account.goal || "",
-    status: account.status
+// A rating saved by the rating form becomes a review like the others
+function ratingToReview(rating) {
+  const name = rating.firstName || "ELVA member";
+  return {
+    id: rating.id,
+    quote: rating.comment || "Rated a coaching session.",
+    author: name,
+    role: "Member",
+    initials: name.charAt(0).toUpperCase(),
+    style: ""
   };
-  localStorage.setItem("elvaCurrentUser", JSON.stringify(publicAccount));
 }
 
-function getCurrentUser() {
-  return JSON.parse(localStorage.getItem("elvaCurrentUser") || "null");
-}
-
-function showMessage(element, message, isError) {
-  if (element) {
-    element.textContent = message;
-    element.classList.toggle("error", Boolean(isError));
+// ---------------------------------------------------------------- 2. RENDER
+function readSavedRatings() {
+  try {
+    return JSON.parse(localStorage.getItem("elvaRatings") || "[]");
+  } catch (error) {
+    return [];                                   // storage blocked or broken: show only the data.js reviews
   }
 }
+
+function renderReviews() {
+  if (!reviewContainer) return;
+  const all = siteData.testimonials.concat(readSavedRatings().map(ratingToReview));
+
+  if (reviewsCount) reviewsCount.textContent = "(" + siteData.testimonials.length + " sample reviews)";
+  reviewContainer.replaceChildren(...all.map(createReview));
+}
+
+renderReviews();

@@ -1,67 +1,69 @@
- "use strict";
+"use strict";
+// ELVA | reviews.js  (only for the page that shows the reviews)
+// Load order in the HTML (all with defer): data.js, this file.
+//   1. create*() : builds ONE review element from ONE object
+//   2. render*() : writes the list (data.js reviews + ratings saved in the browser)
+// The reviews of data.js are now called siteData.testimonials (siteData.reviews is another list, in the coach section).
 
 const reviewContainer = document.querySelector("#reviews-list");
+const reviewsCount = document.querySelector("#reviews-count");
+
+// ---------------------------------------------------------------- 1. CREATE ELEMENTS
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
 
 function createReview(review) {
-  const article = document.createElement("article");
-  article.classList.add("review");
+  const article = make("article", "review");
   article.dataset.id = review.id;
   article.setAttribute("aria-label", "Review by " + review.author);
-  if (review.style) {
-    article.classList.add(review.style);
-  }
+  if (review.style) article.classList.add(review.style);
 
-  const content = document.createElement("div");
-  const stars = document.createElement("div");
-  stars.classList.add("stars");
+  const stars = make("div", "stars", "★★★★★");
   stars.setAttribute("aria-label", "5 stars");
-  stars.textContent = "★★★★★";
+  const content = make("div");
+  content.append(stars, make("p", "", "“" + review.quote + "”"));
 
-  const quote = document.createElement("p");
-  quote.textContent = "“" + review.quote + "”";
-  content.append(stars, quote);
+  const author = make("div", "", review.author);
+  author.append(make("small", "", review.role));
+  const who = make("div", "who");
+  who.append(make("span", "avatar", review.initials), author);
 
-  const who = document.createElement("div");
-  who.classList.add("who");
-  const avatar = document.createElement("span");
-  avatar.classList.add("avatar");
-  avatar.textContent = review.initials;
-
-  const author = document.createElement("div");
-  author.textContent = review.author;
-  const role = document.createElement("small");
-  role.textContent = review.role;
-  author.append(role);
-  who.append(avatar, author);
   article.append(content, who);
-
   return article;
+}
+
+// A rating saved by the rating form becomes a review like the others
+function ratingToReview(rating) {
+  const name = rating.firstName || "ELVA member";
+  return {
+    id: rating.id,
+    quote: rating.comment || "Rated a coaching session.",
+    author: name,
+    role: "Member",
+    initials: name.charAt(0).toUpperCase(),
+    style: ""
+  };
+}
+
+// ---------------------------------------------------------------- 2. RENDER
+function readSavedRatings() {
+  try {
+    return JSON.parse(localStorage.getItem("elvaRatings") || "[]");
+  } catch (error) {
+    return [];                                   // storage blocked or broken: show only the data.js reviews
+  }
 }
 
 function renderReviews() {
   if (!reviewContainer) return;
-  reviewContainer.textContent = "";
-  const countElement = document.querySelector("#reviews-count");
-  if (countElement) {
-    countElement.textContent = "(" + siteData.reviews.length + " sample reviews)";
-  }
+  const all = siteData.testimonials.concat(readSavedRatings().map(ratingToReview));
 
-  siteData.reviews.forEach(function (review) {
-    reviewContainer.append(createReview(review));
-  });
-
-  const savedRatings = JSON.parse(localStorage.getItem("elvaRatings") || "[]");
-  savedRatings.forEach(function (rating) {
-    const extraReview = {
-      id: rating.id,
-      quote: rating.comment || "Rated a coaching session.",
-      author: rating.firstName || "ELVA member",
-      role: "Member",
-      initials: (rating.firstName || "E").charAt(0).toUpperCase(),
-      style: ""
-    };
-    reviewContainer.append(createReview(extraReview));
-  });
+  if (reviewsCount) reviewsCount.textContent = "(" + siteData.testimonials.length + " sample reviews)";
+  reviewContainer.replaceChildren(...all.map(createReview));
 }
 
 renderReviews();
