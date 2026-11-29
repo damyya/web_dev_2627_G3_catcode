@@ -1,0 +1,383 @@
+
+/* ELVA | Nutrition Tracker */
+
+/* Today's Stats */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 24px 0;
+}
+
+.stat-card {
+    padding: 24px 28px;
+    border-radius: 28px;
+}
+
+.stat-label {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.stat-value {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.stat-value strong {
+    color: var(--navy);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+
+.progress-track {
+    height: 14px;
+    border-radius: 999px;
+    background: rgba(18, 30, 60, .08);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--orange);
+    transition: width .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+
+/* Add Entry + History */
+.nutrition-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.nutrition-grid .card-white {
+    border-radius: 28px;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 18px;
+    letter-spacing: -.01em;
+}
+
+.form-note {
+    min-height: 20px;
+    margin: 12px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #A32A20;
+}
+
+.form-note.ok {
+    color: var(--green);
+}
+
+
+/* History Rows */
+.history-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.history-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.history-row:last-child {
+    border-bottom: 0;
+}
+
+.history-date {
+    font-weight: 800;
+    min-width: 54px;
+}
+
+.history-values {
+    flex: 1;
+    color: var(--muted);
+}
+
+
+/* =====================================
+   NUTRITION PROGRESS CARD
+   Navy background + orange accents
+===================================== */
+
+.progress-card {
+    margin-top: 24px;
+    padding: 30px;
+    border-radius: 28px;
+    background: #18264F;
+    color: #fff;
+    box-shadow: 0 16px 40px rgba(24, 38, 79, .18);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+/* Card hover */
+.app-main .progress-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 45px rgba(24, 38, 79, .25);
+}
+
+
+/* Header */
+.progress-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.progress-head .card-title {
+    margin: 0 0 7px;
+    color: #fff;
+    font-size: 21px;
+}
+
+.progress-summary {
+    margin: 0;
+    color: rgba(255, 255, 255, .68);
+    font-size: 14px;
+}
+
+.progress-summary strong {
+    color: #fff;
+}
+
+
+/* Calories / Protein buttons */
+.metric-chips {
+    display: flex;
+    gap: 10px;
+}
+
+.metric-chips .chip {
+    padding: 9px 18px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .07);
+    color: rgba(255, 255, 255, .8);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+/* Active metric */
+.metric-chips .chip.active {
+    background: var(--orange);
+    color: #fff;
+    border-color: var(--orange);
+}
+
+/* Hover */
+.metric-chips .chip:hover {
+    border-color: var(--orange);
+    color: #fff;
+}
+
+
+/* Chart */
+.nutri-chart {
+    margin-top: 42px;
+    padding-top: 10px;
+}
+
+/* Chart columns */
+.nc-plot {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    height: 200px;
+    border-bottom: 1px solid rgba(255, 255, 255, .25);
+}
+
+/* Daily goal line */
+.nc-goal {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--goal);
+    border-top: 2px dashed var(--orange);
+    pointer-events: none;
+}
+
+.nc-goal span {
+    position: absolute;
+    right: 0;
+    top: -24px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #FF9A5C;
+}
+
+
+/* Chart columns */
+.nc-col {
+    position: relative;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* Normal bar */
+.nc-bar {
+    width: min(38px, 70%);
+    height: var(--h);
+    border-radius: 10px 10px 0 0;
+    background: #7895CB;
+    transition: height .5s cubic-bezier(.2, .8, .2, 1),
+                background .25s ease;
+}
+
+/* On target */
+.nc-bar.hit {
+    background: var(--orange);
+}
+
+/* Values above bars */
+.nc-val {
+    position: absolute;
+    bottom: calc(var(--h) + 6px);
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+}
+
+
+/* Days */
+.nc-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .65);
+}
+
+.nc-days .is-today {
+    color: #FF9A5C;
+    font-weight: 800;
+}
+
+
+/* Chart Legend */
+.chart-legend {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 22px 0 0;
+    padding: 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .75);
+}
+
+.chart-legend .dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    margin-right: 6px;
+    vertical-align: -1px;
+}
+
+.chart-legend .dot.hit {
+    background: var(--orange);
+}
+
+.chart-legend .dot.low {
+    background: #7895CB;
+}
+
+.chart-legend .dot.goal {
+    height: 0;
+    border-radius: 0;
+    border-top: 2px dashed #FF9A5C;
+    width: 16px;
+    vertical-align: 3px;
+}
+
+
+/* Responsive */
+@media (max-width: 991.98px) {
+    .nutrition-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .stat-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .history-row {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+
+    .history-values {
+        flex: 1 1 100%;
+        order: 3;
+    }
+
+    .progress-card {
+        padding: 20px;
+    }
+
+    .progress-head {
+        flex-direction: column;
+    }
+
+    .nc-plot {
+        height: 170px;
+    }
+
+    .nc-val {
+        font-size: 10px;
+    }
+
+    .metric-chips .chip {
+        padding: 8px 14px;
+    }
+}
+
+/* Layout without sidebar */
+.app-shell {
+    display: block;
+    min-height: 100vh;
+}
+
+.app-main {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 1240px;
+    padding: 32px 16px 56px;
+}
+
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .progress-card,
+    .nc-bar,
+    .metric-chips .chip {
+        transition: none;
+    }
+}

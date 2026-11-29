@@ -1,0 +1,88 @@
+/* ELVA | workout-library.css (page only: client/workout-library.html) */
+
+.filter-chips { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 22px; }
+.filter-chips .chip { padding: 13px 22px; font-size: 16px; }
+
+/* search + 3 selects in one white card */
+.search-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding: 28px;
+    margin-bottom: 24px;
+}
+.search-card .search-input { flex: 1 1 280px; width: auto; }
+.search-card .form-select { flex: 0 1 auto; width: auto; min-width: 140px; color: var(--muted); }
+
+/* exercise cards */
+.exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 24px;
+}
+.exercise-card { padding: 16px 16px 18px; border-radius: 28px; }
+.exercise-card[hidden] { display: none; }
+
+.exercise-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 12px;
+    border-radius: 22px;
+    background: linear-gradient(160deg, var(--navy) 0%, #2D4278 100%);
+    color: rgba(255, 255, 255, .75);
+    font-size: 15px;
+}
+.exercise-name { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+.exercise-muscles { margin: 2px 0 8px; color: var(--muted); font-size: 16px; }
+
+@media (max-width: 575.98px) {
+    .search-card { padding: 18px; }
+    .search-card .form-select { flex: 1 1 140px; }
+}
+
+/* layout without sidebar (the navbar itself is in nav-bar.css) */
+.app-shell { display: block; min-height: 100vh; }
+.app-main { margin: 0 auto; width: 100%; max-width: 1240px; padding: 32px 16px 56px; }
+/* exercise thumbnails: two images that fade in turn (start / end position) */
+.exercise-thumb.has-img { position: relative; background: #fff; border: 1px solid var(--line); overflow: hidden; }
+.exercise-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.thumb-anim img:nth-child(2) { animation: ex-flip 1.8s infinite; }
+@keyframes ex-flip {
+    0%, 45%   { opacity: 0; }
+    55%, 95%  { opacity: 1; }
+    100%      { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .thumb-anim img:nth-child(2) { animation: none; opacity: 0; }
+}
+
+.exercise-card { cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
+.exercise-card:hover, .exercise-card:focus-visible { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(24, 38, 79, .14); outline: none; }
+.exercise-card:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+.result-count { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.load-more-wrap { display: flex; justify-content: center; margin-top: 28px; }
+button.btn-line, button.btn-orange { font-family: inherit; cursor: pointer; }
+
+/* exercise details window */
+.ex-modal { border: 0; border-radius: 28px; font-family: 'Manrope', sans-serif; }
+.ex-title { font-size: 26px; font-weight: 800; color: var(--navy); letter-spacing: -.01em; }
+.ex-sub { font-size: 17px; font-weight: 800; margin: 0 0 10px; }
+.ex-steps { padding-left: 20px; color: var(--muted); }
+.ex-steps li { margin-bottom: 8px; }
+.ex-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.ex-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-top: 1px solid var(--line); }
+.ex-day { width: auto; min-width: 150px; }
+.ex-footer .form-note { flex: 1 1 100%; margin: 0; min-height: 20px; }
+
+body, button, input, select { font-family: 'Manrope', sans-serif; }
+.thumb-anim img:nth-child(2) { animation: ex-flip 1.6s ease-in-out infinite alternate; }
+@keyframes ex-flip {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+.exercise-thumb.has-img { border: 0; background: #F3F6FB; }
+.exercise-thumb img { object-fit: cover; }

@@ -1,0 +1,357 @@
+/* ELVA | profile.css */
+
+/* ---------- General ---------- */
+
+[hidden] {
+    display: none !important;
+}
+
+button.btn-orange,
+button.btn-line {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn-orange:focus-visible,
+.btn-line:focus-visible,
+.btn-navy:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+}
+
+
+/* ---------- Profile layout ---------- */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 24px;
+    margin-top: 24px;
+    align-items: start;
+}
+
+.profile-side,
+.profile-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.profile-grid .card-white {
+    border-radius: 28px;
+    padding: 28px;
+}
+
+.profile-form {
+    min-width: 0;
+}
+
+
+/* ---------- Card headings ---------- */
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -.01em;
+}
+
+.view-all {
+    color: var(--orange-text);
+    font-weight: 800;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.view-all:hover {
+    text-decoration: underline;
+}
+
+
+/* ---------- Profile summary ---------- */
+
+.profile-card {
+    text-align: center;
+}
+
+.profile-avatar {
+    width: 96px;
+    height: 96px;
+    font-size: 32px;
+    margin-bottom: 14px;
+}
+
+/* the big profile circle must not take the small navbar avatar style (navbar.css loads after this file) */
+.profile-card .avatar.profile-avatar {
+    width: 96px;
+    height: 96px;
+    font-size: 32px;
+    background: var(--orange);
+    color: #fff;
+}
+.profile-card .avatar.profile-avatar:hover,
+.profile-card .avatar.profile-avatar:focus-visible {
+    background: var(--orange);
+    transform: none;
+    box-shadow: none;
+}
+
+.profile-name {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin: 0;
+}
+
+.profile-meta {
+    color: var(--muted);
+    margin: 4px 0 14px;
+}
+
+.profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+
+/* ---------- Body information ---------- */
+
+.body-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+    text-align: left;
+}
+
+.body-tile {
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--tint);
+}
+
+.body-tile small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.body-tile strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+}
+
+.body-tile span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ---------- Daily targets ---------- */
+
+.target-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.target-box {
+    padding: 16px;
+    border-radius: 20px;
+    background: var(--tint);
+}
+
+.target-box .icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.target-box strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+}
+
+.target-box small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.side-note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ---------- Account ---------- */
+
+.account-list {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+}
+
+.account-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.account-list li:last-child {
+    border-bottom: 0;
+}
+
+.account-list span {
+    color: var(--muted);
+}
+
+.account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* ---------- Edit profile toolbar ---------- */
+
+.profile-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    min-height: 44px;
+}
+
+.toolbar-note {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.toolbar-note.error {
+    color: #A32A20;
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+
+/* ---------- Form fields ---------- */
+
+.profile-fields {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.profile-fields:disabled .form-control,
+.profile-fields:disabled .form-select {
+    background-color: #F7F9FC;
+    border-color: transparent;
+    color: var(--navy);
+    font-weight: 600;
+    opacity: 1;
+}
+
+.profile-fields:disabled .form-select {
+    background-image: none;
+}
+
+.profile-fields .form-control:invalid {
+    border-color: #A32A20;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1199.98px) {
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .profile-grid .card-white {
+        padding: 20px;
+    }
+
+    .target-pair {
+        grid-template-columns: 1fr;
+    }
+
+    .body-tiles {
+        gap: 10px;
+    }
+
+    .profile-toolbar {
+        align-items: flex-start;
+    }
+
+    .toolbar-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .account-actions {
+        flex-direction: column;
+    }
+
+}
+
+
+/* ---------- Layout without sidebar (the navbar itself comes from the shared navbar.css) ---------- */
+
+.app-shell { display: block; min-height: 100vh; }
+.app-main { margin: 0 auto; width: 100%; max-width: 1240px; padding: 32px 16px 56px; }
+.profile-grid {
+    align-items: start;
+}
+
+.profile-side {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-self: start;
+}
+
+.profile-side > .card-white {
+    height: auto;
+    flex: 0 0 auto;
+}
+
+.account-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
