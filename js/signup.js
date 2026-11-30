@@ -178,7 +178,9 @@ if (coachForm) {
       applications.push(buildApplication(account, coachForm));
       writeStorage("elvaCoachApplications", applications);
 
-      goToLogin(coachError, "Your coach application has been submitted for review.");
+      saveCurrentUser(account);
+      showMessage(coachError, "Your coach application has been submitted for review.", false);
+      setTimeout(function () { window.location.href = "../coach/application-pending.html"; }, REDIRECT_DELAY);
     });
   });
 }
