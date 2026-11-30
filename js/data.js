@@ -228,6 +228,12 @@ const siteData = {
     ],
 
     // Written reviews of the coaches (coachId = id in "coaches"). rating = 1 to 5
+        // Home page: the 3 sample reviews of the site (NOT the reviews of a coach: those are in "reviews")
+    testimonials: [
+        { id: 1, quote: "Sample review. Replace with something an athlete really said.", author: "Athlete name", role: "Member", initials: "A", style: "" },
+        { id: 2, quote: "Sample review from a coach about clients and calendar.", author: "Coach name", role: "Coach", initials: "C", style: "review--tint" },
+        { id: 3, quote: "Sample review. Short, honest and a little specific.", author: "Athlete name", role: "Member", initials: "A", style: "" }
+    ],
     reviews: [
         { id: 1, coachId: 1, name: "Maya R.", date: "12 October 2026", rating: 5, tag: "Strength Training", text: "Amina makes every session clear and well paced. I feel stronger after only a few weeks." },
         { id: 2, coachId: 1, name: "Nadia K.", date: "11 October 2026", rating: 5, tag: "Mobility", text: "Clear cues, gentle corrections and a lovely atmosphere. My back and shoulders feel so much looser." },
