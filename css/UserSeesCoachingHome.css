@@ -973,3 +973,318 @@ main.page-wrap {
         scroll-behavior: auto !important;
     }
 }
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+} 
+/* ELVA | Shared Navbar */
+
+/* Colors */
+:root {
+    --navy: #18264F;
+    --orange: #E36B1F;
+    --orange-light: #FF8B4A;
+}
+
+/* Main Navbar */
+.topnav {
+    position: sticky;
+    top: 16px;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+    width: min(1240px, calc(100% - 32px));
+    margin: 16px auto 0;
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: var(--navy);
+    box-shadow: 0 16px 40px rgba(24, 38, 79, .28);
+    font-family: 'Manrope', sans-serif;
+}
+
+/* Logo */
+.brand {
+    justify-self: start;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.02em;
+    color: #fff;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.brand span {
+    color: var(--orange);
+}
+
+.brand:hover,
+.brand:focus-visible {
+    color: var(--orange);
+}
+
+/* Navigation Links */
+.top-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.top-link {
+    position: relative;
+    padding: 10px 12px;
+    border-radius: 25px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, .9);
+    text-decoration: none;
+    white-space: nowrap;
+    background: transparent;
+    transition: color .25s ease, background-color .25s ease;
+}
+
+/* Orange Underline */
+.top-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 0;
+    height: 2px;
+    border-radius: 3px;
+    background: var(--orange);
+    transform: translateX(-50%);
+    transition: width .25s ease;
+}
+
+/* Current Page: white text */
+.page-home      .link-home,
+.page-workout  .link-workout,
+.page-coaching  .link-coaching,
+.page-mycoach   .link-mycoach,
+.page-nutrition .link-nutrition,
+.page-session  .link-session {
+    color: #fff;
+    background: transparent;
+}
+
+/* Current Page: orange underline stays visible */
+.page-home      .link-home::after,
+.page-workout  .link-workout::after,
+.page-coaching  .link-coaching::after,
+.page-mycoach   .link-mycoach::after,
+.page-nutrition .link-nutrition::after,
+.page-session  .link-session::after {
+    width: 18px;
+}
+
+/* Hover: orange text + subtle background */
+.top-link:hover,
+.top-link:focus-visible {
+    color: var(--orange);
+    background: rgba(255, 255, 255, .10);
+}
+
+/* Underline appears on hover too */
+.top-link:hover::after,
+.top-link:focus-visible::after {
+    width: 18px;
+}
+
+/* Right Side */
+.topnav-right {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Notification Bell */
+.icon-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 20px;
+    text-decoration: none;
+    background: transparent;
+    transition: color .25s ease, background-color .25s ease;
+}
+
+/* Bell turns orange only on hover */
+.icon-btn:hover,
+.icon-btn:focus-visible {
+    color: var(--orange);
+    background: rgba(255, 255, 255, .10);
+}
+
+/* Notification dot */
+.icon-btn .dot {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+    border: 1px solid var(--navy);
+}
+
+/* Avatar */
+.avatar {
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: color .25s ease, border-color .25s ease,
+                box-shadow .25s ease;
+}
+
+/* Avatar Hover */
+.avatar:hover,
+.avatar:focus-visible {
+    color: var(--orange);
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(227, 107, 31, .18);
+}
+
+/* Keyboard Focus */
+.brand:focus-visible,
+.top-link:focus-visible,
+.icon-btn:focus-visible,
+.avatar:focus-visible {
+    outline: 3px solid
+    var(--orange);
+    outline-offset: 3px;
+}
+
+/* Tablet and Mobile */
+@media (max-width: 899.98px) {
+    .topnav {
+        grid-template-columns: 1fr auto;
+        border-radius: 32px;
+        padding: 14px 20px;
+    }
+
+    .top-links {
+        order: 3;
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .top-link::after {
+        bottom: 2px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .top-link,
+    .icon-btn,
+    .avatar,
+    .brand,
+    .top-link::after {
+        transition: none;
+    }
+}
+/* ELVA | Shared Footer */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    width: min(1240px, calc(100% - 32px));
+    margin: 24px auto 0;
+    padding: 24px 0 32px;
+    border-top: 1px solid rgba(24, 38, 79, .12);
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    color: var(--muted, #5B6785);
+}
+
+.footer-copy {
+    margin: 0;
+}
+
+.footer-links {
+    display: flex;
+    gap: 32px;
+}
+
+.footer-links a {
+    color: inherit;
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+    color: var(--orange);
+}
+
+.footer-links a:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+@media (max-width: 575.98px) {
+    .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.app-shell > .app-main {
+    flex: 1;
+}
+body { margin: 0; font-family: 'Manrope', sans-serif; }
+body {
+    margin: 0;
+    padding: 0;
+}
+
+.app-shell {
+    margin: 0;
+    padding: 0;
+}
+
+.app-shell > .topnav,
+.topnav {
+    margin: 16px auto 0;
+}
+html {
+    overflow-y: scroll;
+}
