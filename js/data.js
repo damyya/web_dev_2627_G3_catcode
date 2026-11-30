@@ -228,6 +228,12 @@ const siteData = {
     ],
 
     // Written reviews of the coaches (coachId = id in "coaches"). rating = 1 to 5
+        // Home page: the 3 sample reviews of the site (NOT the reviews of a coach: those are in "reviews")
+    testimonials: [
+        { id: 1, quote: "Sample review. Replace with something an athlete really said.", author: "Athlete name", role: "Member", initials: "A", style: "" },
+        { id: 2, quote: "Sample review from a coach about clients and calendar.", author: "Coach name", role: "Coach", initials: "C", style: "review--tint" },
+        { id: 3, quote: "Sample review. Short, honest and a little specific.", author: "Athlete name", role: "Member", initials: "A", style: "" }
+    ],
     reviews: [
         { id: 1, coachId: 1, name: "Maya R.", date: "12 October 2026", rating: 5, tag: "Strength Training", text: "Amina makes every session clear and well paced. I feel stronger after only a few weeks." },
         { id: 2, coachId: 1, name: "Nadia K.", date: "11 October 2026", rating: 5, tag: "Mobility", text: "Clear cues, gentle corrections and a lovely atmosphere. My back and shoulders feel so much looser." },
@@ -250,20 +256,204 @@ const siteData = {
         { id: 19, coachId: 9, name: "Kenza O.", date: "30 September 2026", rating: 5, tag: "Mobility", text: "Gentle and effective." }
     ],
 
+     clientDashboards: [
+        {
+            id: 1,
+            accountId: 2,                 // id of the client in the accounts list
+            goal: "Lose weight",
+            level: "Beginner",
+            workoutsGoal: 4,              // workouts wanted per week
+            calories: 1640,               // eaten today
+            protein: 96,     
+            height: 163,
+            weight: 55,
+            targetWeight: null,             // grams eaten today
 
-    //========================SECTION 4 - NUTRITION PAGE DATA ====================================
-// var defaultGoals = { calories: 2200, protein: 140, carbs: 250, fats: 70 };
+            upcomingSession: { coachName: "Yacine Benali", date: "Tomorrow", time: "18:30", duration: 60 },
 
-// var nutritionData = [
-//     { date: "2026-10-28", intake: { calories: 1250, protein: 73,  carbs: 137, fats: 40 }, goals: { calories: 2000, protein: 130, carbs: 230, fats: 65 } },
-//     { date: "2026-10-30", intake: { calories: 1100, protein: 60,  carbs: 120, fats: 36 }, goals: { calories: 2000, protein: 130, carbs: 230, fats: 65 } },
-//     { date: "2026-11-06", intake: { calories: 2220, protein: 135, carbs: 237, fats: 73 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
-//     { date: "2026-11-07", intake: { calories: 1250, protein: 70,  carbs: 140, fats: 40 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
-//     { date: "2026-11-09", intake: { calories: 1860, protein: 112, carbs: 193, fats: 57 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
-//     { date: "2026-11-10", intake: { calories: 1660, protein: 100, carbs: 165, fats: 56 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
-//     { date: "2026-11-11", intake: { calories: 1840, protein: 113, carbs: 190, fats: 62 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
-//     { date: "2026-11-12", intake: { calories: 420,  protein: 24,  carbs: 48,  fats: 14 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } }
-// ];
+            weeklyActivity: [
+                { day: "Tu", workouts: 0 },
+                { day: "We", workouts: 1 },
+                { day: "Th", workouts: 1 },
+                { day: "Fr", workouts: 1 },
+                { day: "Sa", workouts: 0 },
+                { day: "Su", workouts: 0 },
+                { day: "Mo", workouts: 0 }
+            ],
 
-// var bmiInfo = { height: 175, weight: 72 };
+            weeklyProgram: [
+                { day: "Sun", exercises: [] },
+                { day: "Mon", exercises: ["Jumping jacks", "High knees", "Bodyweight squats"] },
+                { day: "Tue", exercises: [] },
+                { day: "Wed", exercises: ["Bodyweight squats", "Reverse lunges", "Forearm plank"] },
+                { day: "Thu", exercises: [] },
+                { day: "Fri", exercises: ["Forearm plank", "Jumping jacks", "High knees"] },
+                { day: "Sat", exercises: [] }
+            ]
+        }
+    ],
+     clientCoachPages: [
+        {
+            id: 1,
+            accountId: 2,                       // Sofiane (same id as in accounts)
+            coach: {
+                name: "Amina Khelifi",
+                specialty: "Strength & Mobility Coach",
+                rating: 4.9,
+                reviews: 128,
+                verified: true,
+                experienceYears: 6,
+                clients: 120,
+                since: 2020,
+                bio: "I help beginners build strength safely, with clear plans and steady progress.",
+                certs: ["NASM-CPT", "Mobility Specialist"],
+                languages: "Arabic Γö¼Γòû French Γö¼Γòû English"
+            },
+            trainingPlan: {
+                week: 3,
+                totalWeeks: 8,
+                text: "Foundation phase: learn the movements and build a routine.",
+                days: [
+                    { day: "Mon", title: "Full-Body Strength", details: "Squats, presses, rows" },
+                    { day: "Wed", title: "Mobility & Flow",    details: "Hips, back and shoulders" },
+                    { day: "Fri", title: "HIIT Fat Burn",      details: "4 rounds, 45 seconds on" }
+                ]
+            },
+            note: {
+                opening: "Great work this week",
+                text: "Keep your form clean and add a little weight on squats next session.",
+                date: "Nov 24"
+            },
+            goals: [
+                { title: "Train 4 times a week",  detail: "3 of 4 done this week", done: false },
+                { title: "Learn the basic squat", detail: "Completed in week 2",   done: true  }
+            ]
+        }
+    ],
+
+    // Nutrition goals and today's intake of each client
+    clientNutrition: [
+        { id: 1, accountId: 2, calorieGoal: 2000, proteinGoal: 120, today: { calories: 1640, protein: 96 } }
+    ],
+
+    // Sessions of each client (status: upcoming | completed | cancelled)
+    clientSessions: [
+        { id: 1, accountId: 2, title: "Full-Body Strength", date: "2026-11-28", time: "17:30", duration: 60, status: "upcoming",  confirmed: true  },
+        { id: 2, accountId: 2, title: "Mobility & Flow",    date: "2026-12-01", time: "08:00", duration: 60, status: "upcoming",  confirmed: false },
+        { id: 3, accountId: 2, title: "HIIT Fat Burn",      date: "2026-11-20", time: "18:00", duration: 45, status: "completed", confirmed: true  }
+    ],
+        // Notifications of each client
+    // type: "coaching" | "workouts" | "nutrition"
+    // date: "YYYY-MM-DD" (the page groups them into Today / Yesterday)
+    clientNotifications: [
+    { id: 1, accountId: 2, type: "coaching",  title: "New note from your coach",    text: "Amina left you a note about your squat form.",   daysAgo: 0, time: "09:15", unread: true  },
+    { id: 2, accountId: 2, type: "workouts",  title: "Workout completed",           text: "You finished Full-Body Strength. Great job!",     daysAgo: 0, time: "08:00", unread: true  },
+    { id: 3, accountId: 2, type: "nutrition", title: "Protein goal almost reached", text: "You ate 96 g of your 120 g protein goal today.", daysAgo: 0, time: "07:30", unread: false },
+    { id: 4, accountId: 2, type: "coaching",  title: "Session confirmed",           text: "Your session on Nov 28 at 17:30 is confirmed.",   daysAgo: 1, time: "18:40", unread: false },
+    { id: 5, accountId: 2, type: "workouts",  title: "Weekly goal: 3 of 4",         text: "One more workout to reach your weekly goal.",     daysAgo: 1, time: "12:10", unread: false },
+    { id: 6, accountId: 2, type: "nutrition", title: "Meal logged",                 text: "Lunch added: 640 kcal.",                          daysAgo: 1, time: "13:05", unread: false }
+],
+
 };
+
+    //======================== NUTRITION PAGE DATA ====================================
+var defaultGoals = { calories: 2200, protein: 140, carbs: 250, fats: 70 };
+
+var nutritionData = [
+    { date: "2026-10-28", intake: { calories: 1250, protein: 73,  carbs: 137, fats: 40 }, goals: { calories: 2000, protein: 130, carbs: 230, fats: 65 } },
+    { date: "2026-10-30", intake: { calories: 1100, protein: 60,  carbs: 120, fats: 36 }, goals: { calories: 2000, protein: 130, carbs: 230, fats: 65 } },
+    { date: "2026-11-06", intake: { calories: 2220, protein: 135, carbs: 237, fats: 73 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
+    { date: "2026-11-07", intake: { calories: 1250, protein: 70,  carbs: 140, fats: 40 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
+    { date: "2026-11-09", intake: { calories: 1860, protein: 112, carbs: 193, fats: 57 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
+    { date: "2026-11-10", intake: { calories: 1660, protein: 100, carbs: 165, fats: 56 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
+    { date: "2026-11-11", intake: { calories: 1840, protein: 113, carbs: 190, fats: 62 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } },
+    { date: "2026-11-12", intake: { calories: 420,  protein: 24,  carbs: 48,  fats: 14 }, goals: { calories: 2200, protein: 140, carbs: 250, fats: 70 } }
+];
+
+var bmiInfo = { height: 175, weight: 72 };
+
+//========================ADMIN SECTION DATA ====================================
+// settings page
+var platformSettings = {
+    adminEmail: "admin@elva.com",
+    supportEmail: "support@elva.com",
+    acceptNewCoaches: true,
+    notifyUrgentReports: true
+};
+
+// new registrations of the last 7 days (value = height of the bar in %)
+var registrations = [
+    { day: "Mon", value: 40 },
+    { day: "Tue", value: 55 },
+    { day: "Wed", value: 48 },
+    { day: "Thu", value: 72 },
+    { day: "Fri", value: 64 },
+    { day: "Sat", value: 95 },
+    { day: "Sun", value: 80 }
+];
+
+var recentActivity = [
+    { initials: "SM", text: "Sara M. registered", tag: "", tagColor: "", link: "" },
+    { initials: "YH", text: "Coach application from Yacine H.", tag: "Pending", tagColor: "tag-wait", link: "Admin_Applications.html" },
+    { initials: "!", text: "Report filed: harassment", tag: "Urgent", tagColor: "tag-bad", link: "Admin_Reports.html" },
+    { initials: "NF", text: "Coach Nadia F. was verified", tag: "", tagColor: "", link: "" }
+];
+
+// users
+var users = [
+    { id: 1, name: "Sofiane Meziane", email: "sofiane@mail.com", role: "Client", joined: "Sep 14", isNew: false, status: "active" },
+    { id: 2, name: "Lina Cherif", email: "lina@mail.com", role: "Client", joined: "Oct 2", isNew: false, status: "active" },
+    { id: 3, name: "Rayan Omari", email: "rayan@mail.com", role: "Client", joined: "Nov 3", isNew: false, status: "suspended" },
+    { id: 4, name: "Sara Mansour", email: "sara@mail.com", role: "Client", joined: "Nov 2", isNew: false, status: "active" },
+    { id: 5, name: "Amine Hadj", email: "amine@mail.com", role: "Client", joined: "Sep 3", isNew: false, status: "active" },
+    { id: 6, name: "Meriem Bouzid", email: "meriem@mail.com", role: "Client", joined: "Oct 18", isNew: false, status: "active" },
+    { id: 7, name: "Anis Kaddour", email: "anis@mail.com", role: "Client", joined: "Oct 25", isNew: false, status: "active" },
+    { id: 8, name: "Yasmine Rahal", email: "yasmine@mail.com", role: "Client", joined: "Nov 5", isNew: false, status: "active" },
+    { id: 9, name: "Walid Gharbi", email: "walid@mail.com", role: "Client", joined: "Aug 21", isNew: false, status: "suspended" },
+    { id: 10, name: "Ines Lakhdar", email: "ines@mail.com", role: "Client", joined: "Nov 8", isNew: true, status: "active" },
+    { id: 11, name: "Karima Ziani", email: "karima@mail.com", role: "Client", joined: "Nov 9", isNew: true, status: "active" },
+    { id: 12, name: "Bilal Aouadi", email: "bilal@mail.com", role: "Client", joined: "Nov 10", isNew: true, status: "active" },
+    { id: 13, name: "Hadjer Slimani", email: "hadjer@mail.com", role: "Client", joined: "Nov 11", isNew: true, status: "active" },
+    { id: 14, name: "Mourad Belhadj", email: "mourad@mail.com", role: "Client", joined: "Jul 30", isNew: false, status: "suspended" },
+    { id: 15, name: "Rania Khelil", email: "rania@mail.com", role: "Client", joined: "Oct 11", isNew: false, status: "active" },
+    { id: 16, name: "Zakaria Mebarki", email: "zakaria@mail.com", role: "Client", joined: "Sep 27", isNew: false, status: "active" },
+    { id: 17, name: "Nesrine Dahmani", email: "nesrine@mail.com", role: "Client", joined: "Oct 29", isNew: false, status: "active" },
+    { id: 18, name: "Adel Chaoui", email: "adel@mail.com", role: "Client", joined: "Sep 9", isNew: false, status: "active" }
+];
+
+// coaches
+var coaches = [
+    { id: 1, name: "Amina Belkacem", specialty: "Strength", email: "amina@mail.com", years: 6, status: "active" },
+    { id: 2, name: "Karim Boudiaf", specialty: "Mobility", email: "karim@mail.com", years: 4, status: "active" },
+    { id: 3, name: "Nadia Ferhat", specialty: "Weight loss", email: "nadia@mail.com", years: 5, status: "active" },
+    { id: 4, name: "Samir Bensalem", specialty: "Cardio", email: "samir@mail.com", years: 3, status: "revoked" },
+    { id: 5, name: "Hocine Rezig", specialty: "Yoga", email: "hocine@mail.com", years: 8, status: "active" },
+    { id: 6, name: "Dalila Mekki", specialty: "Nutrition", email: "dalila@mail.com", years: 7, status: "active" },
+    { id: 7, name: "Tarek Saidi", specialty: "Strength", email: "tarek@mail.com", years: 2, status: "active" },
+    { id: 8, name: "Souad Hamidi", specialty: "Pilates", email: "souad@mail.com", years: 5, status: "active" },
+    { id: 9, name: "Hanane Toumi", specialty: "Yoga", email: "hanane@mail.com", years: 6, status: "active" },
+    { id: 10, name: "Farid Hamdi", specialty: "Boxing", email: "farid@mail.com", years: 9, status: "revoked" }
+];
+
+// applications
+var applications = [
+    { id: 1, name: "Yacine Haddad", specialty: "Mobility", years: 4, certification: "NASM-CPT", email: "yacine@example.com", document: "NASM-CPT.pdf", status: "pending", reason: "" },
+    { id: 2, name: "Lydia Saadi", specialty: "Weight loss", years: 3, certification: "ACE-CPT", email: "lydia@example.com", document: "ACE-CPT.pdf", status: "pending", reason: "" },
+    { id: 3, name: "Mehdi Rahmani", specialty: "Nutrition", years: 5, certification: "ISSN-SNS", email: "mehdi@example.com", document: "ISSN-SNS.pdf", status: "pending", reason: "" },
+    { id: 4, name: "Nadia Ferhat", specialty: "Weight loss", years: 5, certification: "NASM-CPT", email: "nadia@mail.com", document: "NASM-CPT.pdf", status: "approved", reason: "" },
+    { id: 5, name: "Hanane Toumi", specialty: "Yoga", years: 6, certification: "RYT-200", email: "hanane@mail.com", document: "RYT-200.pdf", status: "approved", reason: "" },
+    { id: 6, name: "Omar Kaci", specialty: "Strength", years: 1, certification: "None", email: "omar@example.com", document: "none", status: "rejected", reason: "Certificate missing" },
+    { id: 7, name: "Ikram Larbi", specialty: "Pilates", years: 2, certification: "PMA-CPT", email: "ikram@example.com", document: "PMA-CPT.pdf", status: "rejected", reason: "Document is not readable" }
+];
+
+// reports
+var reports = [
+    { id: 1, reporter: "Sara M.", target: "User @fit_dz", category: "Harassment", date: "02 Nov", priority: "urgent", status: "pending", text: "User sends repeated unwanted messages after being blocked." },
+    { id: 2, reporter: "Yacine B.", target: "Coach Karim", category: "Misleading info", date: "01 Nov", priority: "high", status: "review", text: "Coach profile claims a certification that is not listed." },
+    { id: 3, reporter: "Lina K.", target: "Coach Tarek", category: "Late arrival", date: "29 Oct", priority: "low", status: "resolved", text: "Coach arrived 20 minutes late to the session." },
+    { id: 4, reporter: "Amine H.", target: "Comment 882", category: "Spam", date: "27 Oct", priority: "low", status: "dismissed", text: "Promotional link in a comment." },
+    { id: 5, reporter: "Meriem B.", target: "Coach Souad", category: "No-show", date: "26 Oct", priority: "high", status: "resolved", text: "Coach did not come to the booked session." },
+    { id: 6, reporter: "Anis K.", target: "User @gym_king", category: "Fake profile", date: "24 Oct", priority: "low", status: "dismissed", text: "Profile uses someone else's photos." },
+    { id: 7, reporter: "Rania K.", target: "User @mass_man", category: "Harassment", date: "03 Nov", priority: "urgent", status: "pending", text: "Sends insulting private messages to other members." },
+    { id: 8, reporter: "Zakaria M.", target: "Coach Hocine", category: "Billing", date: "30 Oct", priority: "high", status: "pending", text: "Was charged twice for the same session." }
+];

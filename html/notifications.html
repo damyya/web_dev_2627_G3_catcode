@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELVA | Notifications</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/client.css">
+    <link rel="stylesheet" href="../user-damya-farah/navbar.css">
+    <link rel="stylesheet" href="../css/notifications.css">
+</head>
+
+<body class="page-notifications">
+    <div class="app-shell">
+
+        <header class="topnav">
+            <a class="brand" href="../index.html" aria-label="ELVA home">elva<span>.</span></a>
+
+            <nav class="top-links" aria-label="Main menu">
+                <a class="top-link link-home"      href="dashboard.html">Home</a>
+                <a class="top-link link-workout"   href="library.html">Workouts</a>
+                <a class="top-link link-coaching"  href="coaching.html">Coaching</a>
+                <a class="top-link link-mycoach"   href="mycoach.html">My Coach</a>
+                <a class="top-link link-nutrition" href="nutrition.html">Nutrition</a>
+                <a class="top-link link-session"   href="session.html">My Sessions</a>
+            </nav>
+
+            <div class="topnav-right">
+                <a class="icon-btn" href="notifications.html" aria-label="Notifications" aria-current="page">
+                    <i class="bi bi-bell"></i><span class="dot"></span>
+                </a>
+                <a class="avatar" href="profile.html" aria-label="Open my profile" id="user-avatar"></a>
+            </div>
+        </header>
+
+        <main class="app-main notifications-page">
+
+            <section class="notification-heading">
+                <div>
+                    <h1 class="title-xl">Notifications<span class="accent">.</span></h1>
+                    <p class="page-sub">Stay updated with your workouts, coaching and progress.</p>
+                </div>
+
+                <div class="notification-counter">
+                    <div class="counter-icon"><i class="bi bi-bell"></i></div>
+                    <div>
+                        <strong id="newCount"></strong>
+                        <span id="newLabel"></span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="notification-filters">
+                <a href="#" class="filter-btn active" data-filter="all">All <span id="allCount"></span></a>
+                <a href="#" class="filter-btn" data-filter="coaching">Coaching</a>
+                <a href="#" class="filter-btn" data-filter="workouts">Workouts</a>
+                <a href="#" class="filter-btn" data-filter="nutrition">Nutrition</a>
+            </section>
+
+            <section class="notification-section" id="todaySection">
+                <div class="section-heading">
+                    <h2>Today</h2>
+                    <span>Recent activity</span>
+                </div>
+            </section>
+
+            <section class="notification-section yesterday-section" id="yesterdaySection">
+                <div class="section-heading">
+                    <h2>Yesterday</h2>
+                    <span>Previous activity</span>
+                </div>
+            </section>
+
+            <p class="empty-note" id="emptyNotes" hidden>No notification in this category.</p>
+
+            <footer class="site-footer">
+                <p class="footer-copy">© 2026 ELVA. A little care, every day.</p>
+                <nav class="footer-links" aria-label="Footer">
+                    <a href="../privacy.html">Privacy</a>
+                    <a href="../terms.html">Terms</a>
+                    <a href="../contact.html">Contact</a>
+                </nav>
+            </footer>
+        </main>
+    </div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/clientHelpers.js"></script>
+    <script src="../js/notification.js"></script>
+</body>
+</html>
