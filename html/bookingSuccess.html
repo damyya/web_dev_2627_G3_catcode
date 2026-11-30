@@ -29,59 +29,25 @@
 
 
     <!-- NAVBAR: SHARED ELVA TEMPLATE (logged-in version) -->
-    <header class="site-header">
-        <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
+<header class="topnav">
+            <a class="brand" href="index.html" aria-label="ELVA home">elva<span>.</span></a>
 
-            <a class="navbar-brand brand" href="index.html">elva<span class="brand-dot">.</span></a>
-            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <nav class="top-links" aria-label="Main menu">
+                <a class="top-link link-home"      href="dashboard.html">Home</a>
+                <a class="top-link link-workout"   href="library.html">Workouts</a>
+                <a class="top-link link-coaching" href="UserSeesCoachingHome.html">Coaching</a>
+                <a class="top-link link-mycoach"   href="mycoach.html">My Coach</a>
+                <a class="top-link link-nutrition" href="User_Nutrition.html">Nutrition</a>
+                <a class="top-link link-session"   href="session.html" aria-current="page">My Sessions</a>
+            </nav>
 
-            <div class="collapse navbar-collapse" id="mainMenu">
-
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="dashboard.html.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="workouts.html">library.html</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="UserSeesCoachingHome.html">Coaching</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="my-coach.html">mycoach.html</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="progress.html">nutrition.html</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="progress.html">mycoach.html</a>
-                    </li>
-                </ul>
-
-                <div class="nav-actions">
-
-                    <!-- Notifications : supprime le <span class="notif-dot"> s'il n'y a pas de notifications -->
-                    <a class="nav-notif" href="notifications.html" aria-label="Notifications">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                            <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
-                        </svg>
-                        <span class="notif-dot"></span>
-                    </a>
-
-                    <!-- Avatar : initiales prénom + nom -->
-                    <a class="nav-avatar" href="profile.html" aria-label="Go to my profile">DB</a>
-
-                </div>
-
+            <div class="topnav-right">
+                <a class="icon-btn" href="notifications.html" aria-label="Notifications">
+                    <i class="bi bi-bell"></i><span class="dot"></span>
+                </a>
+                <a class="avatar" href="profile.html" aria-label="Open my profile" id="user-avatar"></a>
             </div>
-        </nav>
-    </header>
+        </header>
 
 
 <main class="container booking-confirmation-page">
