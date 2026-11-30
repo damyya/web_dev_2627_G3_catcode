@@ -10,3 +10,15 @@ function dataForUser(list) {
     const user = getCurrentUser();
     return list.filter(function (item) { return item.accountId === user.id; });
 }
+// Create an element: el("div", "my-class", "text")
+function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+}
+
+// "Sofiane Meziane" -> "SM"
+function getInitials(name) {
+    return name.split(" ").map(function (w) { return w[0]; }).join("");
+}

@@ -11,39 +11,37 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/client.css">
-    <link rel="stylesheet" href="css/mycoach.css">
-    <link rel="stylesheet" href="user-damya-farah/navbar.css">
-     <style>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/client.css">
+    <link rel="stylesheet" href="../css/mycoach.css">
+    <link rel="stylesheet" href="../user-damya-farah/navbar.css">
+    <style>
         body { margin: 0; min-height: 100vh; background: linear-gradient(160deg, #EEF4FA, #DEE9F5); font-family: 'Manrope', sans-serif; }
     </style>
 </head>
 
 <body>
-    <div class="page-mycoarch">
+    <div class="page-mycoach">
 
-    <!-- ===== NAVBAR: copy from here ===== -->
-    <header class="topnav">
-        <a class="brand" href="index.html" aria-label="ELVA home">elva<span>.</span></a>
+        <header class="topnav">
+            <a class="brand" href="../index.html" aria-label="ELVA home">elva<span>.</span></a>
 
-        <nav class="top-links" aria-label="Main menu">
-            <a class="top-link link-home"      href="dashboard.html" aria-current="page">Home</a>
-            <a class="top-link link-workout"  href="library.html">Workouts</a>
-            <a class="top-link link-coaching"  href="coaching.html">Coaching</a>
-            <a class="top-link link-mycoach"   href="mycoach.html">My Coach</a>
-            <a class="top-link link-nutrition" href="nutrition.html">Nutrition</a>
-            <a class="top-link link-session"  href="session.html">My Sessions</a>
-        </nav>
+            <nav class="top-links" aria-label="Main menu">
+                <a class="top-link link-home"      href="dashboard.html">Home</a>
+                <a class="top-link link-workout"   href="library.html">Workouts</a>
+                <a class="top-link link-coaching"  href="coaching.html">Coaching</a>
+                <a class="top-link link-mycoach"   href="mycoach.html" aria-current="page">My Coach</a>
+                <a class="top-link link-nutrition" href="nutrition.html">Nutrition</a>
+                <a class="top-link link-session"   href="session.html">My Sessions</a>
+            </nav>
 
-        <div class="topnav-right">
-            <a class="icon-btn" href="notifications.html" aria-label="Notifications">
-                <i class="bi bi-bell"></i><span class="dot"></span>
-            </a>
-            <a class="avatar" href="profile.html" aria-label="Open my profile" id="user-avatar"></a>
-        </div>
-    </header>
-    <!-- ===== NAVBAR: end ===== -->
+            <div class="topnav-right">
+                <a class="icon-btn" href="notifications.html" aria-label="Notifications">
+                    <i class="bi bi-bell"></i><span class="dot"></span>
+                </a>
+                <a class="avatar" href="profile.html" aria-label="Open my profile" id="user-avatar"></a>
+            </div>
+        </header>
 
         <main class="app-main">
             <div class="topbar">
@@ -55,7 +53,6 @@
 
             <div class="coach-grid">
 
-                <!-- 1. COACH PROFILE -->
                 <section class="card-white coach-profile" aria-labelledby="coachName">
                     <div class="coach-head">
                         <span class="avatar orange coach-avatar" id="coachAvatar"></span>
@@ -82,11 +79,10 @@
 
                     <div class="coach-actions">
                         <a href="session.html" class="btn-orange btn-small"><i class="bi bi-camera-video"></i> Join Session</a>
-                        <a href="contact.html" class="btn-line btn-small"><i class="bi bi-chat-dots"></i> Message coach</a>
+                        <a href="../contact.html" class="btn-line btn-small"><i class="bi bi-chat-dots"></i> Message coach</a>
                     </div>
                 </section>
 
-                <!-- 2. NEXT SESSIONS -->
                 <section class="card-white" aria-labelledby="nextTitle">
                     <div class="card-head">
                         <h2 class="card-title" id="nextTitle">Next sessions</h2>
@@ -96,7 +92,6 @@
                     <p class="plan-text" id="noSessions" hidden>No session planned yet.</p>
                 </section>
 
-                <!-- 3. TRAINING PLAN -->
                 <section class="card-white" aria-labelledby="trainTitle">
                     <div class="card-head">
                         <h2 class="card-title" id="trainTitle">Training plan</h2>
@@ -111,7 +106,6 @@
                     <ul class="plain-list week-plan" id="planDays"></ul>
                 </section>
 
-                <!-- 4. NUTRITION PLAN -->
                 <section class="card-white" aria-labelledby="nutriTitle">
                     <div class="card-head">
                         <h2 class="card-title" id="nutriTitle">Nutrition plan</h2>
@@ -139,7 +133,6 @@
                     <a href="nutrition.html" class="btn-line btn-small mt-3">Open nutrition tracker</a>
                 </section>
 
-                <!-- 5. NOTE FROM COACH -->
                 <section class="card-white" aria-labelledby="noteTitle">
                     <div class="card-head">
                         <h2 class="card-title" id="noteTitle">Note from your coach</h2>
@@ -148,7 +141,6 @@
                     <p class="note-by" id="noteBy"></p>
                 </section>
 
-                <!-- 6. GOALS -->
                 <section class="card-white" aria-labelledby="goalTitle">
                     <div class="card-head">
                         <h2 class="card-title" id="goalTitle">Your goals</h2>
@@ -156,22 +148,23 @@
                     <ul class="plain-list goal-list" id="goalList"></ul>
                 </section>
             </div>
-             <footer class="site-footer">
-            <p class="footer-copy">© 2026 ELVA. A little care, every day.</p>
-            <nav class="footer-links" aria-label="Footer">
-                <a href="privacy.html">Privacy</a>
-                <a href="terms.html">Terms</a>
-                <a href="contact.html">Contact</a>
-            </nav>
-        </footer> 
+
+            <footer class="site-footer">
+                <p class="footer-copy">© 2026 ELVA. A little care, every day.</p>
+                <nav class="footer-links" aria-label="Footer">
+                    <a href="../privacy.html">Privacy</a>
+                    <a href="../terms.html">Terms</a>
+                    <a href="../contact.html">Contact</a>
+                </nav>
+            </footer>
         </main>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/data.js"></script>
-    <script src="js/auth.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/auth.js"></script>
     <script src="../js/clientHelpers.js"></script>
-    <script src="js/mycoach.js"></script>
+    <script src="../js/mycoach.js"></script>
 </body>
 
 </html>
