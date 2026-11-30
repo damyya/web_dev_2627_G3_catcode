@@ -1,0 +1,217 @@
+/* basics: reset, forms, popups. needed because we don't use bootstrap and base.css expects it */
+
+/* reset */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    line-height: 1.5;
+    font-size: 16px;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* forms */
+input,
+select,
+textarea {
+    font-family: inherit;
+    color: var(--navy);
+    background: #fff;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+}
+
+.form-select {
+    display: block;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+.form-row {
+    margin-bottom: 16px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--orange);
+    width: 18px;
+    height: 18px;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    font-weight: 600;
+}
+
+/* top menu (user pages) */
+.site-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.navbar-nav {
+    display: flex;
+}
+
+.nav-toggle {
+    display: none;
+    margin-left: auto;
+    border: 0;
+    background: rgba(255, 255, 255, .14);
+    color: #fff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+@media (max-width: 991.98px) {
+    .nav-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+    }
+}
+
+/* popups: hidden until js adds the class open */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    padding: 16px;
+    overflow: auto;
+    background: rgba(18, 30, 60, .55);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-box {
+    background: #fff;
+    border-radius: 30px;
+    padding: 28px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 100%;
+    overflow: auto;
+    box-shadow: 0 30px 60px -20px rgba(18, 30, 60, .6);
+}
+
+.modal-wide {
+    max-width: 800px;
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.modal-close {
+    border: 0;
+    background: var(--tint);
+    color: var(--navy);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+/* toast message */
+#toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: var(--navy);
+    color: var(--off);
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity .3s;
+    z-index: 2000;
+    pointer-events: none;
+}
+
+#toast.show {
+    opacity: 1;
+}
