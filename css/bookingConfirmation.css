@@ -10,6 +10,48 @@
 
 /* ---------- 1. GENERAL ---------- */
 
+/* Avatar */
+.nav-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    color: #16224a; /* ton bleu marine */
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+/* Cloche de notifications */
+.nav-notif {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    transition: color 0.2s ease;
+}
+
+.nav-notif:hover {
+    color: #e8702a;
+}
+
+.notif-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    background: #e8702a;
+    border-radius: 50%;
+    border: 2px solid #16224a; /* même couleur que le fond de la navbar */
+}
+
 * {
     box-sizing: border-box;
 }
