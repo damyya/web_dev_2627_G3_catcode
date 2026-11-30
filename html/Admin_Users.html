@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ELVA | Admin Users</title>
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/basics.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/Admin.css">
+
+</head>
+
+<body id="usersPage">
+    <div class="admin-shell">
+
+        <!-- sidebar (slides in on phones) -->
+        <div class="admin-side" id="adminMenu">
+            <button type="button" class="side-close" onclick="toggleMenu('adminMenu')">×</button>
+            <a class="brand" href="Admin_Dashboard.html">ELVA</a>
+            <div class="snav">
+                <a href="Admin_Dashboard.html"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></svg>Dashboard</a>
+                <a href="Admin_Users.html" class="on"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg>Users</a>
+                <a href="Admin_Coaches.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></svg>Coaches</a>
+                <a href="Admin_Applications.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" /></svg>Applications</a>
+                <a href="Admin_Reports.html"><svg class="icon" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" /></svg>Reports</a>
+                <a href="Admin_Settings.html"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" /></svg>Settings</a>
+            </div>
+            <div class="help">Need a hand?<a href="Admin_Settings.html">Help Center</a></div>
+        </div>
+        <div class="content">
+
+            <!-- top bar, phones only -->
+            <div class="mobile-bar">
+                <a class="brand" href="Admin_Dashboard.html">ELVA</a>
+                <button type="button" onclick="toggleMenu('adminMenu')">☰</button>
+            </div>
+            <main>
+
+                <!-- admin label + profile -->
+                <div class="atop">
+                    <span class="tag tag-ok apill">✓ Admin access</span>
+                    <div class="pchip"><span class="avatar">EA</span><div><b>ELVA Admin</b><small>Admin</small></div></div>
+                </div>
+                <h1 class="title-lg"><span class="accent">users.</span></h1>
+                <p class="text-soft page-sub">Search, filter and manage accounts.</p>
+
+                <!-- stat cards -->
+                <div class="stats">
+                    <div class="card-white"><span class="lbl">Total users</span><b id="statTotal">1,284</b></div>
+                    <div class="card-white"><span class="lbl">Active</span><b id="statActive">903</b></div>
+                    <div class="card-white"><span class="lbl">Suspended</span><b id="statSuspended">42</b></div>
+                    <div class="card-white"><span class="lbl">New this week</span><b id="statNew">318</b></div>
+                </div>
+
+                <!-- search + filter -->
+                <div class="card-white filters">
+                    <input class="form-control" type="text" id="search" oninput="showUsers()" placeholder="Search name or email">
+                    <select class="form-select" id="statusFilter" onchange="showUsers()">
+                        <option value="">All statuses</option>
+                        <option value="active">Active</option>
+                        <option value="suspended">Suspended</option>
+                    </select>
+                </div>
+
+                <!-- list users -->
+                <div class="card-white">
+                    <div id="rows">
+                        <div class="arow">
+                            <span class="avatar">SM</span>
+                            <div class="grow"><b>Sofiane Meziane</b><div class="sub">Client · joined Sep 14 · sofiane@mail.com</div></div>
+                            <span class="tag tag-ok">Active</span>
+                            <div class="acts">
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserView')">View</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserEdit')">Edit</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserSuspend')">Suspend</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserDelete')">Delete</button>
+                            </div>
+                        </div>
+                        <div class="arow">
+                            <span class="avatar">LC</span>
+                            <div class="grow"><b>Lina Cherif</b><div class="sub">Client · joined Oct 2 · lina@mail.com</div></div>
+                            <span class="tag tag-ok">Active</span>
+                            <div class="acts">
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserView')">View</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserEdit')">Edit</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserSuspend')">Suspend</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserDelete')">Delete</button>
+                            </div>
+                        </div>
+                        <div class="arow">
+                            <span class="avatar">RO</span>
+                            <div class="grow"><b>Rayan Omari</b><div class="sub">Client · joined Nov 3 · rayan@mail.com</div></div>
+                            <span class="tag tag-bad">Suspended</span>
+                            <div class="acts">
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserView')">View</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserEdit')">Edit</button>
+                                <button type="button" class="btn-line btn-small">Reactivate</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserDelete')">Delete</button>
+                            </div>
+                        </div>
+                        <div class="arow">
+                            <span class="avatar">SM</span>
+                            <div class="grow"><b>Sara Mansour</b><div class="sub">Client · joined Nov 2 · sara@mail.com</div></div>
+                            <span class="tag tag-ok">Active</span>
+                            <div class="acts">
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserView')">View</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserEdit')">Edit</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserSuspend')">Suspend</button>
+                                <button type="button" class="btn-line btn-small" onclick="openModal('mUserDelete')">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="empty" id="emptyState">No results match your search.</div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- popups hidden till we click buttons -->
+    <div class="modal" id="mUserView">
+        <div class="modal-box">
+            <div class="modal-head"><h2 class="modal-title">User profile</h2><button type="button" class="modal-close" onclick="closeModal('mUserView')">×</button></div>
+            <div>
+                <p><b id="viewUserName">Sofiane Meziane</b></p>
+                <p class="text-soft"><span id="viewUserEmail">sofiane@mail.com</span> · joined <span id="viewUserJoined">Sep 14</span><br>Status: <span id="viewUserStatus">Active</span></p>
+                <div class="modal-foot">
+                    <button type="button" class="btn-navy btn-small" onclick="closeModal('mUserView')">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- edit form: the browser checks required + email before our code runs -->
+    <div class="modal" id="mUserEdit">
+        <div class="modal-box">
+            <div class="modal-head"><h2 class="modal-title">Edit user</h2><button type="button" class="modal-close" onclick="closeModal('mUserEdit')">×</button></div>
+            <form onsubmit="saveUserEdit(); return false;">
+                <div class="form-row"><label class="form-label" for="editUserName">Name</label><input class="form-control" type="text" id="editUserName" value="Sofiane Meziane" required></div>
+                <div class="form-row"><label class="form-label" for="editUserEmail">Email</label><input class="form-control" type="email" id="editUserEmail" value="sofiane@mail.com" required></div>
+                <div class="modal-foot">
+                    <button type="button" class="btn-line btn-small" onclick="closeModal('mUserEdit')">Cancel</button>
+                    <button type="submit" class="btn-orange btn-small">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- confirmations for suspend / delete -->
+    <div class="modal" id="mUserSuspend">
+        <div class="modal-box">
+            <div class="modal-head"><h2 class="modal-title">Suspend this user?</h2><button type="button" class="modal-close" onclick="closeModal('mUserSuspend')">×</button></div>
+            <div>
+                <p class="text-soft" id="suspendUserText">They will lose access until you reactivate the account.</p>
+                <div class="modal-foot">
+                    <button type="button" class="btn-line btn-small" onclick="closeModal('mUserSuspend')">Cancel</button>
+                    <button type="button" class="btn-orange btn-small" onclick="confirmSuspendUser()">Suspend</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal" id="mUserDelete">
+        <div class="modal-box">
+            <div class="modal-head"><h2 class="modal-title">Delete this user?</h2><button type="button" class="modal-close" onclick="closeModal('mUserDelete')">×</button></div>
+            <div>
+                <p class="text-soft" id="deleteUserText">This permanently removes the account. It cannot be undone.</p>
+                <div class="modal-foot">
+                    <button type="button" class="btn-line btn-small" onclick="closeModal('mUserDelete')">Cancel</button>
+                    <button type="button" class="btn-orange btn-small" onclick="confirmDeleteUser()">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="../js/admin-common.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/Admin.js"></script>
+</body>
+</html>
