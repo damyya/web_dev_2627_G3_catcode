@@ -31,14 +31,9 @@
     <header class="site-header">
         <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
 
-            <a class="navbar-brand brand" href="index.html">
-                elva<span class="brand-dot">.</span>
-            </a>
-
+            <a class="navbar-brand brand" href="index.html">elva<span class="brand-dot">.</span></a>
             <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false"
-                aria-label="Toggle navigation">
-
+                data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -46,42 +41,40 @@
 
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link" href="index.html">Home</a>
+                        <a class="nav-link" href="dashboard.html.html">Home</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link" href="workouts.html">Workouts</a>
+                        <a class="nav-link" href="workouts.html">library.html</a>
                     </li>
-
                     <li class="nav-item">
                         <a class="nav-link active" href="UserSeesCoachingHome.html">Coaching</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link" href="my-coach.html">My Coach</a>
+                        <a class="nav-link" href="my-coach.html">mycoach.html</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="progress.html">nutrition.html</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="progress.html">Nutrition</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="progress.html">My sessions</a>
+                        <a class="nav-link" href="progress.html">mycoach.html</a>
                     </li>
                 </ul>
 
                 <div class="nav-actions">
 
+                    <!-- Notifications : supprime le <span class="notif-dot"> s'il n'y a pas de notifications -->
                     <a class="nav-notif" href="notifications.html" aria-label="Notifications">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
                             <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
                         </svg>
                         <span class="notif-dot"></span>
                     </a>
 
-                    <a class="nav-avatar" href="profile.html">DB</a>
+                    <!-- Avatar : initiales prénom + nom -->
+                    <a class="nav-avatar" href="profile.html" aria-label="Go to my profile">DB</a>
 
                 </div>
 
