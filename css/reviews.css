@@ -1,0 +1,4 @@
+/* REVIEWS PAGE */
+#reviews .screen > .lead { max-width: 850px; line-height: 1.8; }
+#reviews .reviews { align-items: stretch; }
+#reviews .review { line-height: 1.75; }
