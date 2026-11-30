@@ -2,7 +2,8 @@
 
 /* ELVA | library.js: exercise library with details window and "Add to my program" */
 
-const user = getCurrentUser();
+// Logged-in client. TODO: replace 2 with the real logged-in account id from auth.js
+const user = siteData.accounts.find(function (a) { return a.id === 2; });
 
 // Data source (free-exercise-db on GitHub)
 const DATA_URL = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json";
