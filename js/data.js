@@ -4,7 +4,7 @@
 // every object of a list has the same keys and an id; numbers are numbers (6000, not "6000").
 // Formats: date = "YYYY-MM-DD", time = "HH:MM" (24h), price = in DA.
 //
-// TEAM RULE (to avoid Git conflicts): each member writes ONLY inside his own section below.
+// TEAM RULE (to avoid Git conflic=ts): each member writes ONLY inside his own section below.
 //   Section 1  accounts          -> login / sign-up owner
 //   Section 2  coach pages       -> coach-... keys (Amina's part)
 //   Section 3  client / booking  -> keys of the booking and public pages (to add by the teammate)
