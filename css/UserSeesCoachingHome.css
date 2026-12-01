@@ -48,6 +48,16 @@ main.page-wrap {
     opacity: 1;
 }
 
+.n-left,
+.n-right {
+    min-width: 0;
+}
+
+.n-right {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+}
 
 /* ---------- 2. HERO SECTION ---------- */
 
