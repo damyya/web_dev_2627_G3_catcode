@@ -91,8 +91,7 @@ byId("joinBtn").addEventListener("click", function () {
     const target = all.find(function (s) { return s.id === selectedId; })
                 || all.find(function (s) { return s.status === "upcoming"; });
     if (!target) {
-        note.classList.remove("ok");
-        note.textContent = "No upcoming session to join.";
+    window.location.href = "join-session.html?id=" + target.id;
         return;
     }
     note.classList.add("ok");

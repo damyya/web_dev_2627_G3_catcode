@@ -141,8 +141,11 @@ if (clientForm) {
       }
       return;
     }
-    saveNewAccount(buildAccount(clientForm, "client", "approved"));
-    goToLogin(clientError, "Account created successfully. You can now log in.");
+    const account = buildAccount(clientForm, "client", "approved");
+    saveNewAccount(account);
+    saveCurrentUser(account);                                   // the new client is now logged in
+    showMessage(clientError, "Account created successfully. Welcome to ELVA!", false);
+    setTimeout(function () { window.location.href = "dashboard.html"; }, REDIRECT_DELAY);
   });
 }
 

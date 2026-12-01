@@ -1,13 +1,37 @@
 
 /* =========================================================
    ELVA | COACH AVAILABILITY
-   Page-specific styling
-
-   Shared colors, fonts and navbar come from base.css.
+   Shared navbar: base.css
    ========================================================= */
 
 
-/* ---------- 1. GENERAL ---------- */
+/* ---------- 1. COLORS ---------- */
+
+:root {
+    --navy: #18264F;
+    --navy-2: #24375F;
+
+    --orange: #E36B1F;
+    --orange-hover: #F27B35;
+
+    --mint: #DCEFE7;
+    --green: #285B4B;
+
+    --off: #F8F7F2;
+    --background: #EEF3F8;
+    --white: #FFFFFF;
+
+    --text: #202B40;
+    --muted: #788397;
+
+    --line: #E1E7EF;
+    --peach: #FBE3D4;
+
+    --font: 'Manrope', sans-serif;
+}
+
+
+/* ---------- 2. GENERAL ---------- */
 
 * {
     box-sizing: border-box;
@@ -17,102 +41,24 @@ html {
     scroll-behavior: smooth;
 }
 
+body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--background);
+    color: var(--text);
+}
+
 a {
     text-decoration: none;
 }
 
-/* Liens de la navbar : orange au hover */
-.site-nav .nav-link:hover {
-    color: #e8702a; /* ou ta variable orange */
+button {
+    font: inherit;
+    cursor: pointer;
 }
-
-.nav-actions {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-/* Avatar */
-.nav-avatar {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #fff;
-    color: #16224a; /* ton bleu marine */
-    border: 2px solid transparent;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 0.95rem;
-    letter-spacing: 0.5px;
-    text-decoration: none;
-    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.nav-avatar:hover {
-    color: #e8702a;
-    border-color: #e8702a;
-    transform: scale(1.06);
-}
-
-/* Cloche de notifications */
-.nav-notif {
-    position: relative;
-    display: flex;
-    align-items: center;
-    color: #fff;
-    transition: color 0.2s ease;
-}
-
-.nav-notif:hover {
-    color: #e8702a;
-}
-
-.notif-dot {
-    position: absolute;
-    top: -2px;
-    right: -2px;
-    width: 10px;
-    height: 10px;
-    background: #e8702a;
-    border-radius: 50%;
-    border: 2px solid #16224a; /* même couleur que le fond de la navbar */
-}
-
-.nav-avatar:hover {
-    color: #e8702a;
-    border-color: #e8702a;
-    transform: scale(1.06);
-    box-shadow: 0 0 0 3px rgba(232, 112, 42, 0.35);
-}
-
-.brand {
-    font-family: 'Quicksand', 'Nunito', Arial, sans-serif;
-    font-style: normal;
-    font-weight: 700;
-    font-size: 2rem;
-    line-height: 1;
-    letter-spacing: -0.5px;
-    text-transform: none;
-    color: #fff;
-    transition: color .25s ease;
-
-}
-
-.brand-dot {
-    color: #e8702a;
-}
-
-.brand:hover {
-    color: var(--orange);
-    opacity: 1;
-}
-
 
 a:focus-visible,
-button:focus-visible,
-input:focus-visible {
+button:focus-visible {
     outline: 3px solid var(--orange);
     outline-offset: 4px;
 }
@@ -120,15 +66,226 @@ input:focus-visible {
 main.container {
     max-width: 1248px;
     width: calc(100% - 112px);
-
     margin: 0 auto;
-
-    padding-top: 35px;
-    padding-bottom: 55px;
+    padding: 35px 0 55px;
 }
 
 
-/* ---------- 2. BACK LINK ---------- */
+/* ---------- 3. NAVBAR ---------- */
+
+.topnav {
+    position: sticky;
+    top: 16px;
+    z-index: 50;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+
+    width: min(1240px, calc(100% - 32px));
+    margin: 16px auto 0;
+    padding: 14px 28px;
+
+    border-radius: 999px;
+
+    background: var(--navy);
+
+    box-shadow: 0 16px 40px rgba(24, 38, 79, .28);
+}
+
+
+/* Logo */
+
+.brand {
+    justify-self: start;
+
+    color: #fff;
+
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.02em;
+
+    transition: color .25s ease;
+}
+
+.brand span {
+    color: var(--orange);
+}
+
+.brand:hover {
+    color: var(--orange);
+}
+
+
+/* Navigation */
+
+.top-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.top-link {
+    position: relative;
+
+    padding: 10px 12px;
+
+    border-radius: 25px;
+
+    color: rgba(255,255,255,.9);
+
+    font-size: 14.5px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    transition: color .25s ease,
+                background-color .25s ease;
+}
+
+
+/* Underline */
+
+.top-link::after {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+
+    width: 0;
+    height: 2px;
+
+    border-radius: 3px;
+
+    background: var(--orange);
+
+    transform: translateX(-50%);
+    transition: width .25s ease;
+}
+
+
+/* Active page */
+
+.page-home .link-home,
+.page-workout .link-workout,
+.page-coaching .link-coaching,
+.page-mycoach .link-mycoach,
+.page-nutrition .link-nutrition,
+.page-session .link-session {
+    color: #fff;
+}
+
+.page-home .link-home::after,
+.page-workout .link-workout::after,
+.page-coaching .link-coaching::after,
+.page-mycoach .link-mycoach::after,
+.page-nutrition .link-nutrition::after,
+.page-session .link-session::after {
+    width: 18px;
+}
+
+
+/* Hover */
+
+.top-link:hover {
+    color: var(--orange);
+    background: rgba(255,255,255,.10);
+}
+
+.top-link:hover::after {
+    width: 18px;
+}
+
+
+/* Right side */
+
+.topnav-right {
+    justify-self: end;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+/* Notifications */
+
+.icon-btn {
+    position: relative;
+
+    width: 40px;
+    height: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: #fff;
+    font-size: 20px;
+
+    transition: color .25s ease,
+                background-color .25s ease;
+}
+
+.icon-btn:hover {
+    color: var(--orange);
+    background: rgba(255,255,255,.10);
+}
+
+.icon-btn .dot {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: var(--orange);
+
+    border: 1px solid var(--navy);
+}
+
+
+/* Navbar avatar */
+
+.topnav-right .avatar {
+    width: 46px;
+    height: 46px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #fff;
+    color: var(--navy);
+
+    font-size: 14px;
+    font-weight: 800;
+
+    border: 2px solid transparent;
+
+    transition: color .25s ease,
+                border-color .25s ease,
+                box-shadow .25s ease;
+}
+
+.topnav-right .avatar:hover {
+    color: var(--orange);
+    border-color: var(--orange);
+
+    box-shadow: 0 0 0 3px rgba(227,107,31,.18);
+}
+
+
+/* ---------- 4. BACK LINK ---------- */
 
 .back-link {
     display: inline-flex;
@@ -147,12 +304,12 @@ main.container {
 }
 
 .back-link:hover {
-    color: var(--orange-text);
+    color: var(--orange);
     transform: translateX(-4px);
 }
 
 
-/* ---------- 3. COACH SUMMARY ---------- */
+/* ---------- 5. COACH SUMMARY ---------- */
 
 .coach-summary {
     display: flex;
@@ -161,23 +318,23 @@ main.container {
 
     padding: 27px 30px;
 
-    border: 1px solid rgba(255, 255, 255, .95);
+    border: 1px solid rgba(255,255,255,.95);
     border-radius: 28px;
 
-    background: rgba(255, 255, 255, .75);
+    background: rgba(255,255,255,.78);
 
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
 
-    box-shadow: 0 18px 40px -25px rgba(18, 30, 60, .35);
+    box-shadow: 0 18px 40px -25px rgba(18,30,60,.35);
 
     animation: rise .5s ease both;
 }
 
 
-/* Coach avatar */
+/* Coach avatar: separate class from navbar */
 
-.avatar {
+.coach-avatar {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -187,7 +344,7 @@ main.container {
     width: 100px;
     height: 100px;
 
-    border: 5px solid rgba(255, 255, 255, .95);
+    border: 5px solid #fff;
     border-radius: 50%;
 
     background: linear-gradient(
@@ -199,11 +356,10 @@ main.container {
 
     color: var(--navy);
 
-    font-family: var(--font-logo);
     font-size: 30px;
     font-weight: 800;
 
-    box-shadow: 0 12px 25px -15px rgba(18, 30, 60, .45);
+    box-shadow: 0 12px 25px -15px rgba(18,30,60,.45);
 }
 
 
@@ -218,8 +374,7 @@ main.container {
 
     color: var(--navy);
 
-    font-family: var(--font);
-    font-size: clamp(25px, 3vw, 36px);
+    font-size: clamp(25px,3vw,36px);
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -.04em;
@@ -248,7 +403,6 @@ main.container {
 
 .rating small {
     color: var(--muted);
-
     font-size: 12px;
     font-weight: 500;
 }
@@ -269,8 +423,16 @@ main.container {
     font-weight: 600;
 }
 
+.online-dot {
+    width: 8px;
+    height: 8px;
 
-/* ---------- 4. PROFILE TABS ---------- */
+    border-radius: 50%;
+    background: #279B69;
+}
+
+
+/* ---------- 6. PROFILE TABS ---------- */
 
 .profile-tabs {
     display: flex;
@@ -283,12 +445,12 @@ main.container {
     margin-top: 25px;
     padding: 7px;
 
-    border: 1px solid rgba(255, 255, 255, .9);
+    border: 1px solid rgba(255,255,255,.9);
     border-radius: 999px;
 
-    background: rgba(255, 255, 255, .7);
+    background: rgba(255,255,255,.7);
 
-    box-shadow: 0 8px 22px -18px rgba(18, 30, 60, .4);
+    box-shadow: 0 8px 22px -18px rgba(18,30,60,.4);
 
     animation: rise .5s ease .1s both;
 }
@@ -314,7 +476,7 @@ main.container {
 }
 
 .profile-tabs a:hover {
-    color: var(--orange-text);
+    color: var(--orange);
 }
 
 .profile-tabs a.active {
@@ -323,11 +485,11 @@ main.container {
 
     font-weight: 800;
 
-    box-shadow: 0 6px 14px -9px rgba(18, 30, 60, .7);
+    box-shadow: 0 6px 14px -9px rgba(18,30,60,.7);
 }
 
 
-/* ---------- 5. PAGE INTRODUCTION ---------- */
+/* ---------- 7. PAGE INTRODUCTION ---------- */
 
 .page-intro {
     position: relative;
@@ -336,7 +498,7 @@ main.container {
     margin-top: 25px;
     padding: 38px 42px;
 
-    border: 1px solid rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255,255,255,.15);
     border-radius: 28px;
 
     background: linear-gradient(
@@ -348,7 +510,7 @@ main.container {
 
     color: var(--off);
 
-    box-shadow: 0 24px 45px -27px rgba(18, 30, 60, .5);
+    box-shadow: 0 24px 45px -27px rgba(18,30,60,.5);
 
     animation: rise .5s ease .15s both;
 }
@@ -360,7 +522,6 @@ main.container {
     content: "";
 
     position: absolute;
-
     top: -170px;
     right: -65px;
 
@@ -371,33 +532,29 @@ main.container {
 
     background: radial-gradient(
         circle,
-        rgba(232, 108, 43, .3),
+        rgba(232,108,43,.3),
         transparent 70%
     );
 
     pointer-events: none;
 }
 
-
-/* Decorative circles */
-
 .page-intro::after {
     content: "";
 
     position: absolute;
-
     right: -90px;
     bottom: -180px;
 
     width: 330px;
     height: 330px;
 
-    border: 1px solid rgba(255, 255, 255, .13);
+    border: 1px solid rgba(255,255,255,.13);
     border-radius: 50%;
 
     box-shadow:
-        0 0 0 30px rgba(255, 255, 255, .035),
-        0 0 0 60px rgba(255, 255, 255, .025);
+        0 0 0 30px rgba(255,255,255,.035),
+        0 0 0 60px rgba(255,255,255,.025);
 
     pointer-events: none;
 }
@@ -408,7 +565,7 @@ main.container {
 }
 
 
-/* Availability label */
+/* Label */
 
 .availability-label {
     display: inline-flex;
@@ -417,10 +574,10 @@ main.container {
 
     padding: 8px 15px;
 
-    border: 1px solid rgba(255, 180, 138, .25);
+    border: 1px solid rgba(255,180,138,.25);
     border-radius: 999px;
 
-    background: rgba(232, 108, 43, .16);
+    background: rgba(232,108,43,.16);
     color: #FFB48A;
 
     font-size: 11px;
@@ -428,8 +585,16 @@ main.container {
     letter-spacing: .07em;
 }
 
+.status-dot {
+    width: 7px;
+    height: 7px;
 
-/* Introduction heading */
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+
+/* Heading */
 
 .page-intro h2 {
     max-width: 700px;
@@ -439,7 +604,7 @@ main.container {
     color: var(--off);
 
     font-family: var(--font);
-    font-size: clamp(34px, 4vw, 49px);
+    font-size: clamp(34px,4vw,49px);
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -.04em;
@@ -450,7 +615,7 @@ main.container {
 }
 
 
-/* Introduction paragraph */
+/* Paragraph */
 
 .page-intro > p {
     max-width: 570px;
@@ -464,7 +629,7 @@ main.container {
 }
 
 
-/* Session information */
+/* Session info */
 
 .session-info {
     display: flex;
@@ -483,41 +648,39 @@ main.container {
 
     padding: 12px 17px;
 
-    border: 1px solid rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255,255,255,.15);
     border-radius: 15px;
 
-    background: rgba(255, 255, 255, .09);
+    background: rgba(255,255,255,.09);
 
     backdrop-filter: blur(10px);
 }
 
 .info-pill small {
     color: #D5DDEB;
-
     font-size: 11px;
     font-weight: 600;
 }
 
 .info-pill strong {
     color: var(--off);
-
     font-size: 13px;
     font-weight: 800;
 }
 
 
-/* ---------- 6. BOOKING LAYOUT ---------- */
+/* ---------- 8. BOOKING LAYOUT ---------- */
 
 .booking-area {
     display: grid;
 
     grid-template-columns: 1.1fr .9fr;
+
     grid-template-areas:
         "calendar session"
         "times session";
 
     align-items: start;
-
     gap: 18px;
 
     margin-top: 23px;
@@ -532,45 +695,42 @@ main.container {
 .time-card {
     min-width: 0;
 
-    border: 1px solid rgba(255, 255, 255, .95);
+    border: 1px solid rgba(255,255,255,.95);
     border-radius: 24px;
 
-    background: rgba(255, 255, 255, .78);
+    background: rgba(255,255,255,.82);
 
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
 
-    box-shadow: 0 15px 35px -25px rgba(18, 30, 60, .35);
+    box-shadow: 0 15px 35px -25px rgba(18,30,60,.35);
 
-    transition: transform .25s ease,
-                box-shadow .25s ease,
+    transition: box-shadow .25s ease,
                 border-color .25s ease;
 }
 
 .calendar-card:hover,
 .time-card:hover {
-    border-color: rgba(232, 108, 43, .25);
+    border-color: rgba(232,108,43,.25);
 
-    box-shadow: 0 18px 35px -24px rgba(18, 30, 60, .4);
+    box-shadow: 0 18px 35px -24px rgba(18,30,60,.4);
 }
 
 
-/* ---------- 7. CALENDAR ---------- */
+/* ---------- 9. CALENDAR ---------- */
 
 .calendar-card {
     grid-area: calendar;
-
     padding: 25px;
 }
 
 
-/* Calendar header */
+/* Header */
 
 .calendar-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     gap: 15px;
 
     margin-bottom: 22px;
@@ -581,14 +741,13 @@ main.container {
 
     color: var(--navy);
 
-    font-family: var(--font);
     font-size: 21px;
     font-weight: 800;
     letter-spacing: -.03em;
 }
 
 
-/* Month navigation */
+/* Month buttons */
 
 .month-buttons {
     display: flex;
@@ -606,10 +765,8 @@ main.container {
     border: 1px solid var(--line);
     border-radius: 50%;
 
-    background: rgba(255, 255, 255, .85);
+    background: #fff;
     color: var(--navy);
-
-    cursor: pointer;
 
     font-size: 21px;
 
@@ -630,14 +787,9 @@ main.container {
 
 .calendar-grid {
     display: grid;
-
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-
+    grid-template-columns: repeat(7,minmax(0,1fr));
     gap: 9px;
 }
-
-
-/* Weekday headings */
 
 .day-heading {
     padding: 8px 0;
@@ -646,7 +798,6 @@ main.container {
 
     font-size: 12px;
     font-weight: 800;
-
     text-align: center;
 }
 
@@ -665,7 +816,7 @@ main.container {
     border: 1px solid var(--line);
     border-radius: 13px;
 
-    background: rgba(255, 255, 255, .9);
+    background: #fff;
     color: var(--navy);
 
     font-size: 14px;
@@ -680,7 +831,7 @@ main.container {
 }
 
 
-/* Hide radio controls visually */
+/* Hidden radio */
 
 .day input,
 .time-slot input {
@@ -693,11 +844,10 @@ main.container {
 }
 
 
-/* Available day hover */
+/* Hover */
 
 .day:hover:not(.unavailable) {
     border-color: var(--orange);
-
     background: var(--peach);
 
     transform: translateY(-2px);
@@ -712,7 +862,7 @@ main.container {
     background: var(--navy);
     color: var(--off);
 
-    box-shadow: 0 7px 15px -10px rgba(18, 30, 60, .7);
+    box-shadow: 0 7px 15px -10px rgba(18,30,60,.7);
 }
 
 
@@ -743,7 +893,7 @@ main.container {
 }
 
 
-/* ---------- 8. TIME SLOTS ---------- */
+/* ---------- 10. TIME SLOTS ---------- */
 
 .time-card {
     grid-area: times;
@@ -756,7 +906,7 @@ main.container {
 }
 
 
-/* Time group */
+/* Groups */
 
 .time-group {
     display: flex;
@@ -773,9 +923,12 @@ main.container {
 
     color: var(--navy);
 
-    font-family: var(--font);
     font-size: 17px;
     font-weight: 800;
+}
+
+.time-group h3 i {
+    color: var(--orange);
 }
 
 
@@ -783,9 +936,7 @@ main.container {
 
 .time-slots {
     display: grid;
-
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
+    grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 10px;
 }
 
@@ -802,10 +953,10 @@ main.container {
     min-height: 43px;
     padding: 8px;
 
-    border: 1px solid rgba(18, 30, 60, .13);
+    border: 1px solid rgba(18,30,60,.13);
     border-radius: 12px;
 
-    background: rgba(255, 255, 255, .9);
+    background: #fff;
     color: var(--navy);
 
     font-size: 13px;
@@ -819,12 +970,8 @@ main.container {
                 color .2s ease;
 }
 
-
-/* Slot hover */
-
 .time-slot:hover:not(.taken) {
     border-color: var(--orange);
-
     background: var(--peach);
 
     transform: translateY(-2px);
@@ -839,7 +986,7 @@ main.container {
     background: var(--navy);
     color: var(--off);
 
-    box-shadow: 0 7px 15px -10px rgba(18, 30, 60, .7);
+    box-shadow: 0 7px 15px -10px rgba(18,30,60,.7);
 }
 
 
@@ -855,7 +1002,7 @@ main.container {
 }
 
 
-/* ---------- 9. SLOT LEGEND ---------- */
+/* ---------- 11. LEGEND ---------- */
 
 .legend {
     display: flex;
@@ -880,7 +1027,6 @@ main.container {
 
 .legend i {
     display: inline-block;
-
     flex-shrink: 0;
 
     width: 11px;
@@ -903,7 +1049,7 @@ main.container {
 }
 
 
-/* ---------- 10. SELECTED SESSION ---------- */
+/* ---------- 12. SELECTED SESSION ---------- */
 
 .session-card {
     grid-area: session;
@@ -917,7 +1063,7 @@ main.container {
 
     padding: 30px;
 
-    border: 1px solid rgba(255, 255, 255, .15);
+    border: 1px solid rgba(255,255,255,.15);
     border-radius: 26px;
 
     background: linear-gradient(
@@ -928,23 +1074,22 @@ main.container {
 
     color: var(--off);
 
-    box-shadow: 0 22px 40px -22px rgba(18, 30, 60, .55);
+    box-shadow: 0 22px 40px -22px rgba(18,30,60,.55);
 }
 
 
-/* Session label */
+/* Label */
 
 .session-label {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
 
     padding: 7px 13px;
 
-    border: 1px solid rgba(255, 180, 138, .25);
+    border: 1px solid rgba(255,180,138,.25);
     border-radius: 999px;
 
-    background: rgba(232, 108, 43, .16);
+    background: rgba(232,108,43,.16);
     color: #FFB48A;
 
     font-size: 10px;
@@ -953,14 +1098,13 @@ main.container {
 }
 
 
-/* Selected date */
+/* Date */
 
 .session-card h3 {
     margin: 24px 0 12px;
 
     color: var(--off);
 
-    font-family: var(--font);
     font-size: 25px;
     font-weight: 800;
     line-height: 1.3;
@@ -968,21 +1112,20 @@ main.container {
 }
 
 
-/* Selected time */
+/* Time */
 
 .session-time {
     margin: 0;
 
     color: #FF9A69;
 
-    font-family: var(--font);
     font-size: 28px;
     font-weight: 800;
     letter-spacing: -.03em;
 }
 
 
-/* Session details */
+/* Details */
 
 .session-type {
     margin: 13px 0 25px;
@@ -995,46 +1138,38 @@ main.container {
 }
 
 
-/* ---------- 11. SESSION BUTTONS ---------- */
+/* ---------- 13. CONFIRM BUTTON ---------- */
 
-.confirm-button,
-.message-button {
+.confirm-button {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
 
     width: 100%;
-
     min-height: 50px;
+
     padding: 12px 18px;
 
     border: 1px solid transparent;
     border-radius: 999px;
 
+    background: var(--orange);
+    color: var(--navy);
+
     font-size: 13px;
     font-weight: 800;
     text-align: center;
 
+    box-shadow: 0 12px 25px -14px rgba(232,108,43,.8);
+
     transition: transform .25s ease,
                 background-color .25s ease,
-                color .25s ease,
                 box-shadow .25s ease;
-}
-
-
-/* Confirm booking */
-
-.confirm-button {
-    background: var(--orange);
-    color: var(--navy);
-
-    box-shadow: 0 12px 25px -14px rgba(232, 108, 43, .8);
 }
 
 .confirm-button::after {
     content: "\2192";
-
     font-size: 17px;
 
     transition: transform .25s ease;
@@ -1046,7 +1181,7 @@ main.container {
 
     transform: translateY(-3px);
 
-    box-shadow: 0 15px 28px -13px rgba(232, 108, 43, .7);
+    box-shadow: 0 15px 28px -13px rgba(232,108,43,.7);
 }
 
 .confirm-button:hover::after {
@@ -1054,14 +1189,13 @@ main.container {
 }
 
 
-/* ---------- 12. FOOTER ---------- */
+/* ---------- 14. FOOTER ---------- */
 
 .footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-
     gap: 15px;
 
     max-width: 1248px;
@@ -1081,7 +1215,7 @@ main.container {
     margin: 0;
 }
 
-.footer div {
+.footer nav {
     display: flex;
     flex-wrap: wrap;
     gap: 25px;
@@ -1094,14 +1228,13 @@ main.container {
 }
 
 .footer a:hover {
-    color: var(--orange-text);
+    color: var(--orange);
 }
 
 
-/* ---------- 13. ANIMATIONS ---------- */
+/* ---------- 15. ANIMATIONS ---------- */
 
 @keyframes rise {
-
     from {
         opacity: 0;
         transform: translateY(14px);
@@ -1111,17 +1244,15 @@ main.container {
         opacity: 1;
         transform: translateY(0);
     }
-
 }
 
 
-/* ---------- 14. TABLET ---------- */
+/* ---------- 16. TABLET ---------- */
 
 @media (max-width: 991.98px) {
 
     main.container {
         width: calc(100% - 40px);
-
         padding-top: 30px;
     }
 
@@ -1130,10 +1261,9 @@ main.container {
         gap: 18px;
     }
 
-    .avatar {
+    .coach-avatar {
         width: 85px;
         height: 85px;
-
         font-size: 26px;
     }
 
@@ -1173,7 +1303,44 @@ main.container {
 }
 
 
-/* ---------- 15. MOBILE ---------- */
+/* ---------- 17. MOBILE NAVBAR ---------- */
+
+@media (max-width: 899.98px) {
+
+    .topnav {
+        grid-template-columns: 1fr auto;
+
+        border-radius: 28px;
+        padding: 14px 20px;
+    }
+
+    .top-links {
+        order: 3;
+
+        grid-column: 1 / -1;
+
+        justify-content: flex-start;
+        gap: 12px;
+
+        overflow-x: auto;
+
+        padding-bottom: 8px;
+
+        scrollbar-width: none;
+    }
+
+    .top-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .top-link {
+        flex-shrink: 0;
+    }
+
+}
+
+
+/* ---------- 18. MOBILE ---------- */
 
 @media (max-width: 767.98px) {
 
@@ -1203,7 +1370,7 @@ main.container {
         border-radius: 24px;
     }
 
-    .avatar {
+    .coach-avatar {
         width: 72px;
         height: 72px;
 
@@ -1213,13 +1380,12 @@ main.container {
     }
 
     .coach-info h1 {
-        font-size: clamp(21px, 6vw, 28px);
+        font-size: clamp(21px,6vw,28px);
     }
 
     .rating {
         gap: 5px;
         margin-top: 7px;
-
         font-size: 12px;
     }
 
@@ -1240,8 +1406,6 @@ main.container {
     /* Tabs */
 
     .profile-tabs {
-        display: flex;
-
         width: 100%;
 
         gap: 4px;
@@ -1252,7 +1416,6 @@ main.container {
 
     .profile-tabs a {
         flex: 1;
-
         min-width: 0;
 
         padding: 11px 5px;
@@ -1279,7 +1442,7 @@ main.container {
     .page-intro h2 {
         margin-top: 17px;
 
-        font-size: clamp(29px, 8vw, 39px);
+        font-size: clamp(29px,8vw,39px);
     }
 
     .page-intro > p {
@@ -1294,9 +1457,7 @@ main.container {
 
     .info-pill {
         flex: 1;
-
         min-width: 0;
-
         padding: 10px 12px;
     }
 
@@ -1331,7 +1492,6 @@ main.container {
 
     .calendar-card {
         padding: 19px;
-
         border-radius: 22px;
     }
 
@@ -1358,16 +1518,13 @@ main.container {
 
     .day {
         min-height: 43px;
-
         border-radius: 10px;
-
         font-size: 12px;
     }
 
     .calendar-note {
         margin-top: 14px;
         padding-top: 12px;
-
         font-size: 11px;
     }
 
@@ -1396,9 +1553,7 @@ main.container {
 
     .time-slot {
         min-height: 42px;
-
         border-radius: 10px;
-
         font-size: 12px;
     }
 
@@ -1407,7 +1562,6 @@ main.container {
 
     .legend {
         gap: 12px;
-
         padding-top: 14px;
     }
 
@@ -1433,7 +1587,6 @@ main.container {
 
     .session-card h3 {
         margin-top: 19px;
-
         font-size: 22px;
     }
 
@@ -1443,14 +1596,11 @@ main.container {
 
     .session-type {
         margin: 10px 0 19px;
-
         font-size: 12px;
     }
 
-    .confirm-button,
-    .message-button {
+    .confirm-button {
         min-height: 47px;
-
         font-size: 12px;
     }
 
@@ -1465,14 +1615,14 @@ main.container {
         font-size: 12px;
     }
 
-    .footer div {
+    .footer nav {
         gap: 17px;
     }
 
 }
 
 
-/* ---------- 16. SMALL MOBILE ---------- */
+/* ---------- 19. SMALL MOBILE ---------- */
 
 @media (max-width: 400px) {
 
@@ -1480,15 +1630,19 @@ main.container {
         width: calc(100% - 30px);
     }
 
+    .topnav {
+        width: calc(100% - 20px);
+        padding: 13px 15px;
+    }
+
     .coach-summary {
         padding: 16px;
         gap: 11px;
     }
 
-    .avatar {
+    .coach-avatar {
         width: 63px;
         height: 63px;
-
         font-size: 19px;
     }
 
@@ -1554,7 +1708,7 @@ main.container {
 }
 
 
-/* ---------- 17. REDUCED MOTION ---------- */
+/* ---------- 20. REDUCED MOTION ---------- */
 
 @media (prefers-reduced-motion: reduce) {
 

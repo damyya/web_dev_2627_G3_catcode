@@ -1,0 +1,42 @@
+/* fonts from our own folder, no internet link needed */
+@font-face {
+    font-family: 'Manrope';
+    font-weight: 400;
+    src: url('fonts/manrope-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Manrope';
+    font-weight: 500;
+    src: url('fonts/manrope-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Manrope';
+    font-weight: 600;
+    src: url('fonts/manrope-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Manrope';
+    font-weight: 700;
+    src: url('fonts/manrope-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Manrope';
+    font-weight: 800;
+    src: url('fonts/manrope-latin-800-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    font-weight: 700;
+    src: url('fonts/playfair-display-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    font-weight: 800;
+    src: url('fonts/playfair-display-latin-800-normal.woff2') format('woff2');
+}
