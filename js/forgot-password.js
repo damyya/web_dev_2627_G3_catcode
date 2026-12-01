@@ -47,7 +47,10 @@ if (resetForm) {
     }
 
     updateAccountPassword(values.email, values.newPassword);   // 1. change the data
-    showMessage(resetMessage, "Your password has been updated. You can now log in.", false);   // 2. tell the user
+    showMessage(resetMessage, "Your password has been updated. Redirecting to log in...", false);   // 2. tell the user
     resetForm.reset();
+    setTimeout(function () {                                   // 3. go to the login page after 2 seconds
+      window.location.href = "login.html";
+    }, 2000);
   });
 }
