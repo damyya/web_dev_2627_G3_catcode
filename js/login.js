@@ -16,7 +16,9 @@ if (loginForm) {
 
     if (account && account.role === selectedRole && account.status === "approved") {
       saveCurrentUser(account);
-      window.location.href = "profile-settings.html";
+      window.location.href = account.role === "coach"
+        ? "../coach/coach-dashboard.html"
+        : "../dashboard.html";
     } else {
       let message = "Incorrect email/username or password. Please try again.";
       if (account && account.role !== selectedRole) {
