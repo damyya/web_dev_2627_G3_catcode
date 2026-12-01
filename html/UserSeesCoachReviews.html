@@ -1,118 +1,201 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <title>Reviews | Sarah Benali - ELVA</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- Fonts: Manrope (text), Playfair Display (titles), Quicksand (logo) -->
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    <!-- Shared CSS -->
     <link rel="stylesheet" href="../css/base.css">
-    <link rel="stylesheet" href="../css/UserSeesCoachReviews.css">
 
-    <title>Reviews | Sarah Benali - ELVA</title>
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="../css/UserSeesCoachReviews.css">
 </head>
 
-<body>
+<body class="page-coaching reviews-page">
 
-    <!-- NAVBAR: SHARED ELVA TEMPLATE (logged-in version) -->
-<header class="topnav">
-            <a class="brand" href="index.html" aria-label="ELVA home">elva<span>.</span></a>
+    <!-- ================= NAVBAR ================= -->
 
-            <nav class="top-links" aria-label="Main menu">
-                <a class="top-link link-home"      href="dashboard.html">Home</a>
-                <a class="top-link link-workout"   href="library.html">Workouts</a>
-                <a class="top-link link-coaching" href="UserSeesCoachingHome.html">Coaching</a>
-                <a class="top-link link-mycoach"   href="mycoach.html">My Coach</a>
-                <a class="top-link link-nutrition" href="User_Nutrition.html">Nutrition</a>
-                <a class="top-link link-session"   href="session.html" aria-current="page">My Sessions</a>
-            </nav>
+    <header class="topnav">
 
-            <div class="topnav-right">
-                <a class="icon-btn" href="notifications.html" aria-label="Notifications">
-                    <i class="bi bi-bell"></i><span class="dot"></span>
-                </a>
-                <a class="avatar" href="profile.html" aria-label="Open my profile" id="user-avatar"></a>
-            </div>
-        </header>
+        <a class="brand" href="../index.html" aria-label="ELVA home">
+            elva<span>.</span>
+        </a>
+
+        <nav class="top-links" aria-label="Main menu">
+
+            <a class="top-link link-home" href="dashboard.html">
+                Home
+            </a>
+
+            <a class="top-link link-workout" href="library.html">
+                Workouts
+            </a>
+
+            <a class="top-link link-coaching" href="UserSeesCoachingHome.html" aria-current="page">
+                Coaching
+            </a>
+
+            <a class="top-link link-mycoach" href="mycoach.html">
+                My Coach
+            </a>
+
+            <a class="top-link link-nutrition" href="User_Nutrition.html">
+                Nutrition
+            </a>
+
+            <a class="top-link link-session" href="session.html">
+                My Sessions
+            </a>
+
+        </nav>
+
+        <div class="topnav-right">
+
+            <a class="icon-btn" href="notifications.html" aria-label="Notifications">
+                <i class="bi bi-bell"></i>
+                <span class="dot"></span>
+            </a>
+
+            <a class="avatar"
+               href="profile.html"
+               aria-label="Open my profile"
+               id="user-avatar">
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- ================= MAIN ================= -->
+
     <main class="page-wrap">
 
         <!-- BACK LINK -->
+
         <a href="UserBrowseCoaches.html" class="backLink">
-            ← Back to coaches
+            <i class="bi bi-arrow-left"></i>
+            Back to coaches
         </a>
 
 
         <!-- COACH HEADER -->
+
         <section class="profileHeader">
 
             <div class="profileMain">
 
-                <div class="coachAvatar">SB</div>
+                <div class="coachAvatar">
+                    SB
+                </div>
 
                 <div class="profileInfo">
 
                     <h1 id="coach-name">Sarah Benali</h1>
 
                     <div class="coachRating">
+
                         <span class="star">★</span>
+
                         <strong id="coach-rating">4.8</strong>
-                        <span class="reviewCount">(120 reviews)</span>
+
+                        <span class="reviewCount">
+                            (120 reviews)
+                        </span>
+
                     </div>
 
                     <div class="coachDetails">
-                        <span>◉ Online sessions</span>
-                        <span id="coach-languages">◉ English, French, Arabic</span>
+
+                        <span>
+                            <i class="bi bi-camera-video"></i>
+                            Online sessions
+                        </span>
+
+                        <span id="coach-languages">
+                            <i class="bi bi-globe"></i>
+                            English, French, Arabic
+                        </span>
+
                     </div>
 
                 </div>
 
             </div>
 
+
             <div class="profileActions">
 
-                <a href="UserSeesCoachAvailability.html" class="bookButton to-availability">Book a session</a>
+                <a href="UserSeesCoachAvailability.html"
+                   class="bookButton to-availability">
+                    Book a session
+                </a>
 
-                <a href="#" class="messageButton leave-review">Leave review</a>
-
-                <button class="favoriteButton" type="button" aria-label="Add to favorites">♡</button>
+                <button class="favoriteButton"
+                        type="button"
+                        aria-label="Add to favorites">
+                    ♡
+                </button>
 
             </div>
 
         </section>
 
 
-         <!-- PROFILE TABS -->
-        <nav class="profile-tabs">
+        <!-- PROFILE TABS -->
 
-            <a href="UserSeesCoachProfile.html" class="to-profile">About</a>
-            
-            <a href="UserSeesCoachAvailability.html" class="to-availability">Availability</a>
+        <nav class="profile-tabs" aria-label="Coach profile sections">
 
-            <a href="UserSeesCoachReviews.html" class="active to-reviews">Reviews</a>
+            <a href="UserSeesCoachProfile.html" class="to-profile">
+                About
+            </a>
+
+            <a href="UserSeesCoachAvailability.html" class="to-availability">
+                Availability
+            </a>
+
+            <a href="UserSeesCoachReviews.html"
+               class="active to-reviews"
+               aria-current="page">
+                Reviews
+            </a>
 
         </nav>
 
 
+        <!-- ================= REVIEWS LAYOUT ================= -->
 
-        <!-- REVIEWS LAYOUT -->
         <section class="reviewsLayout">
 
 
             <!-- LEFT COLUMN -->
+
             <div class="reviewsContent">
 
 
                 <!-- INTRODUCTION -->
+
                 <div class="reviewsIntro">
 
-                    <span class="popularLabel">● POPULAR</span>
+                    <span class="popularLabel">
+                        <i class="bi bi-circle-fill"></i>
+                        POPULAR
+                    </span>
 
                     <h2>
                         What clients say
@@ -128,84 +211,142 @@
 
 
                 <!-- FILTERS -->
+
                 <div class="reviewFilters">
 
-                    <button class="filter active" type="button" data-filter="all">All</button>
-                    <button class="filter" type="button" data-filter="5">5 stars</button>
-                    <button class="filter" type="button" data-filter="4">4 stars</button>
-                    <button class="filter" type="button" data-filter="3">3 stars</button>
+                    <button class="filter active"
+                            type="button"
+                            data-filter="all">
+                        All
+                    </button>
 
-                    <span class="reviewCountText">Showing 6 of 120</span>
+                    <button class="filter"
+                            type="button"
+                            data-filter="5">
+                        5 stars
+                    </button>
+
+                    <button class="filter"
+                            type="button"
+                            data-filter="4">
+                        4 stars
+                    </button>
+
+                    <button class="filter"
+                            type="button"
+                            data-filter="3">
+                        3 stars
+                    </button>
+
+                    <span class="reviewCountText">
+                        Showing 6 of 120
+                    </span>
 
                 </div>
 
 
                 <!-- REVIEW CARDS -->
-                <!-- cards built by js/coachReviews.js -->
+
+                <!-- Cards are generated by coachReviews.js -->
+
                 <div class="reviewsGrid"></div>
 
-                <p id="no-review" class="text-soft" hidden>No written review for this filter yet.</p>
-
+                <p id="no-review" class="text-soft" hidden>
+                    No written review for this filter yet.
+                </p>
 
 
                 <!-- MORE REVIEWS -->
+
                 <div class="moreReviews">
-                    <button type="button" id="showMore">Show more reviews</button>
+
+                    <button type="button" id="showMore">
+                        Show more reviews
+                        <i class="bi bi-arrow-down"></i>
+                    </button>
+
                 </div>
 
             </div>
 
 
             <!-- RIGHT SIDEBAR -->
+
             <aside class="reviewsSidebar">
 
 
                 <!-- RATING SUMMARY -->
+
                 <div class="ratingCard">
 
                     <div class="ratingOverview">
 
+
+                        <!-- Overall rating -->
+
                         <div class="bigRating">
-                            <strong>4.8</strong>
+
+                            <strong id="sidebar-rating">4.8</strong>
+
                             <span>★★★★★</span>
-                            <small>120 reviews</small>
+
+                            <small id="sidebar-review-count">
+                                120 reviews
+                            </small>
+
                         </div>
+
+
+                        <!-- Rating breakdown -->
 
                         <div class="ratingBreakdown">
 
                             <div class="ratingRow">
                                 <span>5 ★</span>
-                                <div class="ratingBar"><span style="width:85%"></span></div>
+                                <div class="ratingBar">
+                                    <span style="width:85%"></span>
+                                </div>
                                 <small>100</small>
                             </div>
 
                             <div class="ratingRow">
                                 <span>4 ★</span>
-                                <div class="ratingBar"><span style="width:13%"></span></div>
+                                <div class="ratingBar">
+                                    <span style="width:13%"></span>
+                                </div>
                                 <small>15</small>
                             </div>
 
                             <div class="ratingRow">
                                 <span>3 ★</span>
-                                <div class="ratingBar"><span style="width:3%"></span></div>
+                                <div class="ratingBar">
+                                    <span style="width:3%"></span>
+                                </div>
                                 <small>4</small>
                             </div>
 
                             <div class="ratingRow">
                                 <span>2 ★</span>
-                                <div class="ratingBar"><span style="width:1%"></span></div>
+                                <div class="ratingBar">
+                                    <span style="width:1%"></span>
+                                </div>
                                 <small>1</small>
                             </div>
 
                             <div class="ratingRow">
                                 <span>1 ★</span>
-                                <div class="ratingBar"><span style="width:0%"></span></div>
+                                <div class="ratingBar">
+                                    <span style="width:0%"></span>
+                                </div>
                                 <small>0</small>
                             </div>
 
                         </div>
 
                     </div>
+
+
+                    <!-- COACH STATISTICS -->
 
                     <div class="ratingStats">
 
@@ -225,20 +366,27 @@
 
 
                 <!-- BOOKING CARD -->
+
                 <div class="bookingCard">
 
-                    <span class="bookingLabel">READY TO FIND YOUR BALANCE?</span>
+                    <span class="bookingLabel">
+                        READY TO FIND YOUR BALANCE?
+                    </span>
 
-                    <h2>Book a session with Sarah.</h2>
+                    <h2>
+                        Book a session with Sarah.
+                    </h2>
 
                     <p>
                         Start her sessions and take the first step
                         towards feeling your best.
                     </p>
 
-                    <a href="UserSeesCoachAvailability.html" class="availabilityButton to-availability">See availability</a>
-
-                    <a href="#" class="sidebarMessage leave-review">Leave a review </a>
+                    <a href="UserSeesCoachAvailability.html"
+                       class="availabilityButton to-availability">
+                        See availability
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
 
                 </div>
 
@@ -249,12 +397,15 @@
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- ================= FOOTER ================= -->
+
     <footer class="footer">
 
-        <p>© 2026 ELVA. A little care, every day.</p>
+        <p>
+            © 2026 ELVA. A little care, every day.
+        </p>
 
-        <nav>
+        <nav aria-label="Footer links">
             <a href="#">Privacy</a>
             <a href="#">Terms</a>
             <a href="#">Contact</a>
@@ -262,7 +413,9 @@
 
     </footer>
 
-    <!-- BOOTSTRAP: MOBILE NAVBAR FUNCTIONALITY -->
+
+    <!-- ================= SCRIPTS ================= -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="../js/data.js" defer></script>
@@ -270,5 +423,4 @@
     <script src="../js/coachReviews.js" defer></script>
 
 </body>
-
 </html>

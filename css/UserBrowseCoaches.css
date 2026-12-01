@@ -843,3 +843,142 @@ body {
 html {
     overflow-y: scroll;
 }
+
+/* =====================================================
+   ELVA | BROWSE COACHES NAVBAR
+   ===================================================== */
+
+.topnav {
+    position: sticky;
+    top: 16px;
+    z-index: 1000;
+}
+
+/* Navigation links */
+
+.topnav .top-link[aria-current="page"] {
+    color: #fff;
+}
+
+.topnav .top-link[aria-current="page"]::after {
+    width: 18px;
+}
+
+/* Notification bell */
+
+.topnav .icon-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: #fff;
+    background: transparent;
+    border-radius: 50%;
+
+    text-decoration: none;
+
+    overflow: visible;
+
+    transition: color .25s ease,
+                background-color .25s ease;
+}
+
+.topnav .icon-btn svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+}
+
+.topnav .icon-btn:hover {
+    color: var(--orange);
+    background: rgba(255, 255, 255, .10);
+}
+
+/* Notification indicator */
+
+.topnav .icon-btn .dot {
+    position: absolute;
+
+    top: 6px;
+    right: 6px;
+
+    width: 9px;
+    height: 9px;
+
+    display: block;
+
+    border-radius: 50%;
+
+    background: var(--orange);
+
+    border: 2px solid var(--navy);
+
+    z-index: 2;
+}
+
+/* Avatar */
+
+.topnav .avatar {
+    width: 46px;
+    height: 46px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #fff;
+    color: var(--navy);
+
+    font-size: 14px;
+    font-weight: 800;
+
+    border: 2px solid transparent;
+
+    text-decoration: none;
+
+    transition: color .25s ease,
+                border-color .25s ease,
+                box-shadow .25s ease;
+}
+
+.topnav .avatar:hover {
+    color: var(--orange);
+    border-color: var(--orange);
+
+    box-shadow: 0 0 0 3px rgba(227, 107, 31, .18);
+}
+
+/* Responsive navbar */
+
+@media (max-width: 899.98px) {
+
+    .topnav {
+        grid-template-columns: 1fr auto;
+        border-radius: 32px;
+        padding: 14px 20px;
+    }
+
+    .topnav .top-links {
+        order: 3;
+        grid-column: 1 / -1;
+
+        justify-content: flex-start;
+
+        gap: 12px;
+
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+}
