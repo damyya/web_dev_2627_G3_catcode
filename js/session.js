@@ -2,7 +2,7 @@
 
 /* ELVA | session.js: fills the "My sessions" page from siteData */
 
-const user = getCurrentUser();
+const user = requireUser()
 const all = dataForUser(siteData.clientSessions);
 
 let currentTab = "upcoming";

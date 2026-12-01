@@ -1,8 +1,7 @@
 "use strict";
 
 /* ELVA | mycoach.js: fills the "My coach" page from siteData */
-
-const user = getCurrentUser();
+const user = requireUser();
 const page = dataForUser(siteData.clientCoachPages)[0];
 // The coach profile comes from the client's own page data (siteData.coaches is not touched)
 const coach = page.coach;

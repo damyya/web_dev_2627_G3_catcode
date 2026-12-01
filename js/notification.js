@@ -2,7 +2,7 @@
 
 /* ELVA | notifications.js: fills the Notifications page from siteData */
 
-const user = getCurrentUser();
+const user = requireUser()
 const all = dataForUser(siteData.clientNotifications);
 
 // Bootstrap icon of each type
