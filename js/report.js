@@ -77,7 +77,11 @@ if (reportForm) {
       showMessage(reportMessage, "Your report could not be saved in this browser.", true);
       return;
     }
-    showMessage(reportMessage, "Your report has been saved in this browser. No file or message was sent to a real support team.", false);   // 2. tell the user
+       showMessage(reportMessage, "Your report has been saved in this browser. Taking you back...", false);   // 2. tell the user
     reportForm.reset();
+    reportMessage.scrollIntoView({ behavior: "smooth", block: "center" });   // the message is visible
+    setTimeout(function () {                                   // 3. go back to the previous page
+      window.location.href = document.referrer || "index.html";
+    }, 2000);
   });
 }
