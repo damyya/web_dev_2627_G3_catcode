@@ -14,10 +14,10 @@ const siteData = {
     // ======================= SECTION 1 - ACCOUNTS (login / sign-up owner) =======================
     // At least 3 accounts (lab, Task 2). role = "coach" or "client". Demo values only: a real site never
     // keeps passwords in JavaScript, the server checks them (PHP, later).
-    accounts: [
-        { id: 1, name: "Amina Khelifi", address: "12 rue Didouche, Algiers", email: "amina@example.dz", username: "amina", password: "Elva2026!", role: "coach" },
-        { id: 2, name: "Sofiane Meziane", address: "5 avenue de l'ALN, Oran", email: "sofiane@example.dz", username: "sofiane", password: "Strong4ever", role: "client" },
-        { id: 3, name: "Lina Cherif", address: "8 rue Larbi Ben M'hidi, Constantine", email: "lina@example.dz", username: "lina", password: "Flow2026", role: "client" }
+        accounts: [
+        { id: 1, name: "Amina Khelifi", address: "12 rue Didouche, Algiers", email: "amina@example.dz", username: "amina", password: "Elva2026!", role: "coach", status: "approved", phone: "+213 555 12 34 56", goal: "", specialty: "Strength training" },
+        { id: 2, name: "Sofiane Meziane", address: "5 avenue de l'ALN, Oran", email: "sofiane@example.dz", username: "sofiane", password: "Strong4ever", role: "client", status: "approved", phone: "", goal: "lose_weight", specialty: "" },
+        { id: 3, name: "Lina Cherif", address: "8 rue Larbi Ben M'hidi, Constantine", email: "lina@example.dz", username: "lina", password: "Flow2026", role: "client", status: "approved", phone: "", goal: "", specialty: "" }
     ],
 
     // ======================= SECTION 2 - COACH PAGES =======================
