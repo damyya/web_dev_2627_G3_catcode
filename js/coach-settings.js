@@ -201,7 +201,7 @@ document.addEventListener("click", (e) => {
     }
 
     if (e.target.closest("[data-logout]")) {
-        window.location.href = "../login.html";              // simulation: the login page belongs to a teammate
+        window.location.href = "../html/index.html";              // simulation: the login page belongs to a teammate
         return;
     }
 
