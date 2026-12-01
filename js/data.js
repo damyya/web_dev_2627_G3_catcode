@@ -17,7 +17,7 @@ const siteData = {
         accounts: [
         { id: 1, name: "Amina Khelifi", address: "12 rue Didouche, Algiers", email: "amina@example.dz", username: "amina", password: "Elva2026!", role: "coach", status: "approved", phone: "+213 555 12 34 56", goal: "", specialty: "Strength training" },
         { id: 2, name: "Sofiane Meziane", address: "5 avenue de l'ALN, Oran", email: "sofiane@example.dz", username: "sofiane", password: "Strong4ever", role: "client", status: "approved", phone: "", goal: "lose_weight", specialty: "" },
-        { id: 3, name: "Lina Cherif", address: "8 rue Larbi Ben M'hidi, Constantine", email: "lina@example.dz", username: "lina", password: "Flow2026", role: "client", status: "approved", phone: "", goal: "", specialty: "" }
+        { id: 3, name: "Lina Cherif", address: "8 rue Larbi Ben M'hidi, Constantine", email: "lina@example.dz", username: "lina", password: "Flow2026", role: "client", status: "approved", phone: "0772176228", goal: "lost_weight", specialty: "" }
     ],
 
     // ======================= SECTION 2 - COACH PAGES =======================
@@ -256,42 +256,130 @@ const siteData = {
         { id: 19, coachId: 9, name: "Kenza O.", date: "30 September 2026", rating: 5, tag: "Mobility", text: "Gentle and effective." }
     ],
 
-     clientDashboards: [
+     
+clientDashboards: [
+    {
+        id: 1,
+        accountId: 2,
+        goal: "Lose weight",
+        level: "Beginner",
+        workoutsGoal: 4,
+        calories: 1640,
+        protein: 96,
+        height: 163,
+        weight: 55,
+        targetWeight: null,
+
+        upcomingSession: {
+            coachName: "Yacine Benali",
+            date: "Tomorrow",
+            time: "18:30",
+            duration: 60
+        },
+
+        weeklyActivity: [
+            { day: "Tu", workouts: 0 },
+            { day: "We", workouts: 1 },
+            { day: "Th", workouts: 1 },
+            { day: "Fr", workouts: 1 },
+            { day: "Sa", workouts: 0 },
+            { day: "Su", workouts: 0 },
+            { day: "Mo", workouts: 0 }
+        ],
+
+        weeklyProgram: [
+            { day: "Sun", exercises: [] },
+            { day: "Mon", exercises: ["Jumping jacks", "High knees", "Bodyweight squats"] },
+            { day: "Tue", exercises: [] },
+            { day: "Wed", exercises: ["Bodyweight squats", "Reverse lunges", "Forearm plank"] },
+            { day: "Thu", exercises: [] },
+            { day: "Fri", exercises: ["Forearm plank", "Jumping jacks", "High knees"] },
+            { day: "Sat", exercises: [] }
+        ]
+    },
+
+    {
+        id: 2,
+        accountId: 3,
+        goal: "Build strength and consistency",
+        level: "Beginner",
+        workoutsGoal: 4,
+        calories: 1520,
+        protein: 75,
+        height: 165,
+        weight: 60,
+        targetWeight: null,
+
+        upcomingSession: {
+            coachName: "Amina Khelifi",
+            date: "Tomorrow",
+            time: "18:30",
+            duration: 60
+        },
+
+        weeklyActivity: [
+            { day: "Tu", workouts: 0 },
+            { day: "We", workouts: 1 },
+            { day: "Th", workouts: 1 },
+            { day: "Fr", workouts: 1 },
+            { day: "Sa", workouts: 0 },
+            { day: "Su", workouts: 0 },
+            { day: "Mo", workouts: 0 }
+        ],
+
+        weeklyProgram: [
+            { day: "Sun", exercises: [] },
+            { day: "Mon", exercises: ["Jumping jacks", "Bodyweight squats", "Forearm plank"] },
+            { day: "Tue", exercises: [] },
+            { day: "Wed", exercises: ["Reverse lunges", "Glute bridges", "Dead bug"] },
+            { day: "Thu", exercises: [] },
+            { day: "Fri", exercises: ["High knees", "Bodyweight squats", "Forearm plank"] },
+            { day: "Sat", exercises: [] }
+        ]
+    },
         {
-            id: 1,
-            accountId: 2,                 // id of the client in the accounts list
-            goal: "Lose weight",
-            level: "Beginner",
-            workoutsGoal: 4,              // workouts wanted per week
-            calories: 1640,               // eaten today
-            protein: 96,     
-            height: 163,
-            weight: 55,
-            targetWeight: null,             // grams eaten today
+    id: 3,
+    accountId: 4,
 
-            upcomingSession: { coachName: "Yacine Benali", date: "Tomorrow", time: "18:30", duration: 60 },
+    goal: "Build strength and consistency",
+    level: "Beginner",
 
-            weeklyActivity: [
-                { day: "Tu", workouts: 0 },
-                { day: "We", workouts: 1 },
-                { day: "Th", workouts: 1 },
-                { day: "Fr", workouts: 1 },
-                { day: "Sa", workouts: 0 },
-                { day: "Su", workouts: 0 },
-                { day: "Mo", workouts: 0 }
-            ],
+    workoutsGoal: 4,
+    calories: 1800,
+    protein: 90,
+    height: 165,
+    weight: 60,
+    targetWeight: null,
 
-            weeklyProgram: [
-                { day: "Sun", exercises: [] },
-                { day: "Mon", exercises: ["Jumping jacks", "High knees", "Bodyweight squats"] },
-                { day: "Tue", exercises: [] },
-                { day: "Wed", exercises: ["Bodyweight squats", "Reverse lunges", "Forearm plank"] },
-                { day: "Thu", exercises: [] },
-                { day: "Fri", exercises: ["Forearm plank", "Jumping jacks", "High knees"] },
-                { day: "Sat", exercises: [] }
-            ]
-        }
+    upcomingSession: {
+        coachName: "Amina Belkacem",
+        date: "Tomorrow",
+        time: "18:30",
+        duration: 60
+    },
+
+    weeklyActivity: [
+        { day: "Tu", workouts: 0 },
+        { day: "We", workouts: 1 },
+        { day: "Th", workouts: 1 },
+        { day: "Fr", workouts: 1 },
+        { day: "Sa", workouts: 0 },
+        { day: "Su", workouts: 0 },
+        { day: "Mo", workouts: 0 }
     ],
+
+    weeklyProgram: [
+        { day: "Sun", exercises: [] },
+        { day: "Mon", exercises: ["Bodyweight squats", "Glute bridges"] },
+        { day: "Tue", exercises: [] },
+        { day: "Wed", exercises: ["Reverse lunges", "Dead bug"] },
+        { day: "Thu", exercises: [] },
+        { day: "Fri", exercises: ["Jumping jacks", "Forearm plank"] },
+        { day: "Sat", exercises: [] }
+    ]
+}
+],
+
      clientCoachPages: [
         {
             id: 1,
@@ -328,13 +416,66 @@ const siteData = {
                 { title: "Train 4 times a week",  detail: "3 of 4 done this week", done: false },
                 { title: "Learn the basic squat", detail: "Completed in week 2",   done: true  }
             ]
-        }
+        },
+        {
+    id: 2,
+    accountId: 4,
+
+    coach: {
+        name: "Amina Belkacem",
+        specialty: "Strength & Mobility Coach",
+        rating: 4.9,
+        reviews: 128,
+        verified: true,
+        experienceYears: 8,
+        clients: 120,
+        since: 2020,
+        bio: "I help beginners build strength safely, with clear plans and steady progress.",
+        certs: ["Strength & Conditioning", "Mobility Specialist"],
+        languages: "Arabic, French, English"
+    },
+
+    trainingPlan: {
+        week: 1,
+        totalWeeks: 8,
+        text: "Foundation phase: learn the movements and build a routine.",
+        days: [
+            { day: "Mon", title: "Full-Body Strength", details: "Squats, presses and rows" },
+            { day: "Wed", title: "Mobility & Flow", details: "Hips, back and shoulders" },
+            { day: "Fri", title: "Strength Basics", details: "Controlled exercises" }
+        ]
+    },
+
+    note: {
+        opening: "Welcome to your training plan",
+        text: "Focus on learning each movement and keeping a comfortable pace.",
+        date: "Dec 1"
+    },
+
+    goals: [
+        { title: "Build a weekly routine", detail: "Complete your planned sessions", done: false },
+        { title: "Learn the basic movements", detail: "Work on technique", done: false }
+    ]
+}
     ],
 
     // Nutrition goals and today's intake of each client
     clientNutrition: [
-        { id: 1, accountId: 2, calorieGoal: 2000, proteinGoal: 120, today: { calories: 1640, protein: 96 } }
-    ],
+    {
+        id: 1,
+        accountId: 2,
+        calorieGoal: 2000,
+        proteinGoal: 120,
+        today: { calories: 1640, protein: 96 }
+    },
+    {
+        id: 2,
+        accountId: 4,
+        calorieGoal: 2100,
+        proteinGoal: 110,
+        today: { calories: 1800, protein: 90 }
+    }
+],
 
     // Sessions of each client (status: upcoming | completed | cancelled)
     clientSessions: [

@@ -1,14 +1,21 @@
 "use strict";
 
 // 1. Find the logged-in client
-// TODO: replace 2 with the real logged-in account id from auth.js
 const currentUser = requireUser();
 const accountId = currentUser.id;
 
 const account = currentUser;
-const dash = siteData.clientDashboards.find(
-    d => d.accountId === accountId
-);
+
+const dash = siteData.clientDashboards.find(function (d) {
+    return String(d.accountId) === String(accountId);
+});
+
+// Stop if this account has no dashboard data
+if (!dash) {
+    console.error("No dashboard found for account:", accountId);
+    throw new Error("Dashboard data is missing for this account.");
+}
+
 
 // 2. Greeting: time of day + first name
 const hour = new Date().getHours();
