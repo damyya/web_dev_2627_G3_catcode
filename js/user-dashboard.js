@@ -2,9 +2,13 @@
 
 // 1. Find the logged-in client
 // TODO: replace 2 with the real logged-in account id from auth.js
-const accountId = 2;
-const account = siteData.accounts.find(a => a.id === accountId);
-const dash = siteData.clientDashboards.find(d => d.accountId === accountId);
+const currentUser = requireUser();
+const accountId = currentUser.id;
+
+const account = currentUser;
+const dash = siteData.clientDashboards.find(
+    d => d.accountId === accountId
+);
 
 // 2. Greeting: time of day + first name
 const hour = new Date().getHours();

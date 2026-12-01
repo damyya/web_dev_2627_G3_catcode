@@ -3,12 +3,11 @@
 /* ELVA | join-session.js: video room of the client (simulation, like the coach room) */
 
 (function () {
+    const user = requireUser();                                   // sends to login if nobody is logged in
     const params = new URLSearchParams(window.location.search);   // join-session.html?id=1
     const mine = dataForUser(siteData.clientSessions);
     const page = dataForUser(siteData.clientCoachPages)[0];
     const coach = page ? page.coach : { name: "Your coach" };
-    const user = getCurrentUser();
-
     const wanted = Number(params.get("id"));
     const upcoming = mine.filter(function (s) { return s.status === "upcoming"; });
     const session = upcoming.find(function (s) { return s.id === wanted; }) || upcoming[0];

@@ -1,10 +1,5 @@
 "use strict";
 
-// Logged-in client (TODO: replace 2 with the real logged-in account id)
-function getCurrentUser() {
-    return siteData.accounts.find(function (a) { return a.id === 2; });
-}
-
 // Keep only the rows that belong to the logged-in client
 function dataForUser(list) {
     const user = getCurrentUser();
@@ -18,6 +13,14 @@ function el(tag, className, text) {
     return node;
 }
 
+function requireUser() {
+    const user = getCurrentUser();
+    if (!user) {
+        window.location.href = "login.html";
+        throw new Error("Not logged in");
+    }
+    return user;
+}
 // "Sofiane Meziane" -> "SM"
 function getInitials(name) {
     return name.split(" ").map(function (w) { return w[0]; }).join("");

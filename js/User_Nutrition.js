@@ -1,3 +1,66 @@
+// ==========================================
+// 0. CURRENT USER & PERSONAL NUTRITION DATA
+// ==========================================
+
+var currentUser = getCurrentUser();
+
+if (!currentUser) {
+    window.location.href = "login.html";
+    throw new Error("No logged-in user.");
+}
+// Display current user's initials in navbar
+var avatar = document.getElementById("nav-user-avatar");
+
+if (avatar) {
+    var fullName =
+        currentUser.name ||
+        currentUser.fullName ||
+        [currentUser.firstName, currentUser.lastName]
+            .filter(Boolean)
+            .join(" ") ||
+        currentUser.username ||
+        "";
+
+    var initials = fullName
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(function (word) {
+            return word.charAt(0).toUpperCase();
+        })
+        .join("");
+
+    avatar.textContent = initials || "U";
+}
+// Each user has separate nutrition data
+var nutritionStorageKey = "elva_nutrition_" + currentUser.id;
+
+// Start with empty data for a new user
+var nutritionData = [];
+
+// ==========================================
+// INITIALIZE NUTRITION PAGE
+// ==========================================
+
+loadData();
+
+if (getDayTotals(today).calories === 0 && nutritionData.length > 0) {
+    selectedDate = getLatestDate();
+
+    if (selectedDate) {
+        var start = textToDate(selectedDate);
+        viewYear = start.getFullYear();
+        viewMonth = start.getMonth();
+    }
+}
+
+drawAll();
+
+var bmiInfo = {
+    height: 0,
+    weight: 0
+};
 // settings
 var metrics = ['calories', 'protein', 'carbs', 'fats'];
 var units = { calories: 'kcal', protein: 'g', carbs: 'g', fats: 'g' };
@@ -106,20 +169,50 @@ function getLatestDate() {
 }
 
 function saveData() {
-    localStorage.setItem('elva_nutrition', JSON.stringify({ data: nutritionData, bmi: bmiInfo }));
+    localStorage.setItem(
+        nutritionStorageKey,
+        JSON.stringify({
+            data: nutritionData,
+            bmi: bmiInfo
+        })
+    );
 }
 
 function loadData() {
-    var text = localStorage.getItem('elva_nutrition');
-    if (text !== null) {
-        var saved = JSON.parse(text);
-        nutritionData = saved.data;
-        bmiInfo = saved.bmi;
+    try {
+        var savedText = localStorage.getItem(nutritionStorageKey);
+
+        if (savedText !== null) {
+            var saved = JSON.parse(savedText);
+
+            nutritionData = Array.isArray(saved.data)
+                ? saved.data
+                : [];
+
+            bmiInfo = saved.bmi || {
+                height: 0,
+                weight: 0
+            };
+        } else {
+            nutritionData = [];
+            bmiInfo = {
+                height: 0,
+                weight: 0
+            };
+        }
+
+    } catch (error) {
+        console.error("Could not load nutrition data:", error);
+
+        nutritionData = [];
+        bmiInfo = {
+            height: 0,
+            weight: 0
+        };
     }
 }
-
 function resetData() {
-    localStorage.removeItem('elva_nutrition');
+    localStorage.removeItem(nutritionStorageKey);
     location.reload();
 }
 
@@ -288,30 +381,43 @@ function drawWeek() {
 }
 
 // bmi = weight / height squared
+
 function drawBmi() {
+
+    // No height or weight entered yet
+    if (!bmiInfo.height || !bmiInfo.weight) {
+        setText('bmiVal', '--');
+        setText('bmiTag', 'Not set');
+        setText('bmiInfo', 'Add your profile details');
+
+        document.getElementById('bmiTag').className = 'tag tag-wait';
+        document.getElementById('bmiMark').style.left = '0%';
+
+        return;
+    }
+
     var heightInMeters = bmiInfo.height / 100;
     var bmi = bmiInfo.weight / (heightInMeters * heightInMeters);
-    var category = 'Healthy range';
-    var tagColor = 'tag-ok';
-    if (bmi < 18.5) {
-        category = 'Underweight';
-        tagColor = 'tag-wait';
-    } else if (bmi >= 30) {
-        category = 'Obese';
-        tagColor = 'tag-wait';
-    } else if (bmi >= 25) {
-        category = 'Overweight';
-        tagColor = 'tag-wait';
-    }
-    var position = (bmi - 15) / 25 * 100;
-    if (position < 0) { position = 0; }
-    if (position > 100) { position = 100; }
+
     setText('bmiVal', bmi.toFixed(1));
-    setText('bmiTag', category);
-    document.getElementById('bmiTag').className = 'tag ' + tagColor;
+    setText('bmiTag', 'Reference only');
     setText('bmiInfo', bmiInfo.height + ' cm · ' + bmiInfo.weight + ' kg');
+
+    document.getElementById('bmiTag').className = 'tag tag-wait';
+
+    var position = (bmi - 15) / 25 * 100;
+
+    if (position < 0) {
+        position = 0;
+    }
+
+    if (position > 100) {
+        position = 100;
+    }
+
     document.getElementById('bmiMark').style.left = position + '%';
 }
+
 
 // redraw everything after any change
 function drawAll() {
@@ -398,11 +504,23 @@ function saveBmi() {
     showToast('BMI updated');
 }
 
-// if today is empty show the last day that has data
+// ==========================================
+// INITIALIZE NUTRITION PAGE
+// ==========================================
+
+// Load the current user's saved data first
+loadData();
+
+// If today is empty, show the latest day with data
 if (getDayTotals(today).calories === 0 && nutritionData.length > 0) {
     selectedDate = getLatestDate();
-    var start = textToDate(selectedDate);
-    viewYear = start.getFullYear();
-    viewMonth = start.getMonth();
+
+    if (selectedDate) {
+        var start = textToDate(selectedDate);
+        viewYear = start.getFullYear();
+        viewMonth = start.getMonth();
+    }
 }
+
+// Draw the page
 drawAll();

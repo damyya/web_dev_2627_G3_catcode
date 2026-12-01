@@ -90,6 +90,22 @@
     margin-bottom: 0;
 }
 
+/* Card hover animation */
+.n-layout .card-white {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.n-layout .card-white:hover {
+    transform: translateY(-5px) scale(1.015);
+    box-shadow: 0 14px 30px rgba(24, 38, 79, 0.12);
+}
+
+/* Nutrition rings hover */
+.ring-card:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 14px 28px rgba(24, 38, 79, 0.14);
+}
+
 .n-left .ring-card {
     margin-bottom: 0;
 }

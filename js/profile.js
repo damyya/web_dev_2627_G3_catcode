@@ -6,19 +6,30 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // ==========================================
-    // 1. GET CLIENT DATA
+    // 1. GET CURRENT USER DATA
     // ==========================================
 
-    const dashboard = siteData.clientDashboards[0];
-
-    const account = siteData.accounts.find(function (acc) {
-        return acc.id === dashboard.accountId;
-    });
+    const account = getCurrentUser();
 
     if (!account) {
-        console.error("Client account not found.");
+        window.location.href = "login.html";
         return;
     }
+
+    // Find this user's dashboard
+    const existingDashboard = siteData.clientDashboards.find(function (item) {
+        return item.accountId === account.id;
+    });
+
+    // Default values for new clients
+    const dashboard = existingDashboard || {
+        height: "",
+        weight: "",
+        targetWeight: "",
+        goal: account.goal || "Build muscle",
+        level: "Beginner",
+        workoutsGoal: 2
+    };
 
     const nutrition = siteData.clientNutrition.find(function (item) {
         return item.accountId === account.id;
@@ -77,11 +88,9 @@ document.addEventListener("DOMContentLoaded", function () {
         console.error("Could not load saved profile.", error);
     }
 
-    // Read initial values from the existing HTML
     function getInitialNumber(id) {
         const element = document.getElementById(id);
-
-        return parseFloat(element.textContent) || "";
+        return element ? parseFloat(element.textContent) || "" : "";
     }
 
     function getCityFromAddress(address) {
@@ -102,12 +111,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
         city: account.city || getCityFromAddress(account.address),
 
-        height: dashboard.height || getInitialNumber("sumHeight"),
-        weight: dashboard.weight || getInitialNumber("sumWeight"),
-
+        height: dashboard.height || "",
+        weight: dashboard.weight || "",
         targetWeight: dashboard.targetWeight || "",
 
-        goal: dashboard.goal || "Build muscle",
+        goal: dashboard.goal || account.goal || "Build muscle",
         level: dashboard.level || "Beginner",
 
         days: dashboard.workoutsGoal || 2,
@@ -135,11 +143,7 @@ document.addEventListener("DOMContentLoaded", function () {
         goal.value = profile.goal;
         level.value = profile.level;
         days.value = String(profile.days);
-
     }
-
-    // Some information is optional because it
-    // does not exist in the current data.js.
 
     birth.required = false;
     targetWeight.required = false;
@@ -202,7 +206,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const ageText = age !== null
             ? age + " years"
-            : "20 years";
+            : "Not provided";
 
         document.getElementById("sumMeta").textContent =
             ageText + " · " + (profile.city || "City not set");
@@ -306,24 +310,29 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         // Account type
-        accountItems[0].textContent = "Client";
+        if (accountItems[0]) {
+            accountItems[0].textContent = "Client";
+        }
 
         // Member since
-        if (coachClient && coachClient.since) {
+        if (accountItems[1]) {
 
-            const date = new Date(
-                coachClient.since + "T00:00:00"
-            );
+            if (coachClient && coachClient.since) {
 
-            accountItems[1].textContent =
-                date.toLocaleDateString("en-US", {
-                    month: "short",
-                    year: "numeric"
-                });
+                const date = new Date(
+                    coachClient.since + "T00:00:00"
+                );
 
-        } else {
+                accountItems[1].textContent =
+                    date.toLocaleDateString("en-US", {
+                        month: "short",
+                        year: "numeric"
+                    });
 
-            accountItems[1].textContent = "Not available";
+            } else {
+
+                accountItems[1].textContent = "Not available";
+            }
         }
     }
 
@@ -340,7 +349,6 @@ document.addEventListener("DOMContentLoaded", function () {
         cancelBtn.hidden = false;
 
         note.textContent = "You can now edit your profile.";
-
     }
 
     function disableEditMode() {
@@ -350,14 +358,10 @@ document.addEventListener("DOMContentLoaded", function () {
         editBtn.hidden = false;
         saveBtn.hidden = true;
         cancelBtn.hidden = true;
-
     }
 
-    // Edit button
     editBtn.addEventListener("click", function () {
-
         enableEditMode();
-
     });
 
     // ==========================================
@@ -371,7 +375,6 @@ document.addEventListener("DOMContentLoaded", function () {
         disableEditMode();
 
         note.textContent = "Changes cancelled.";
-
     });
 
     // ==========================================
@@ -382,9 +385,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         event.preventDefault();
 
-        // Check form validity
         if (!form.checkValidity()) {
-
             form.reportValidity();
             return;
         }
@@ -408,22 +409,50 @@ document.addEventListener("DOMContentLoaded", function () {
         profile.level = level.value;
         profile.days = Number(days.value);
 
-        // Update shared data in memory
-        account.name = profile.fullName;
-        account.email = profile.email;
-        account.phone = profile.phone;
-        account.birth = profile.birth;
-        account.gender = profile.gender;
-        account.city = profile.city;
+        // Update account information
+        const updatedAccount = {
+            ...account,
+            name: profile.fullName,
+            email: profile.email,
+            phone: profile.phone,
+            birth: profile.birth,
+            gender: profile.gender,
+            city: profile.city,
+            goal: profile.goal
+        };
 
-        dashboard.height = profile.height;
-        dashboard.weight = profile.weight;
-        dashboard.targetWeight = profile.targetWeight;
-        dashboard.goal = profile.goal;
-        dashboard.level = profile.level;
-        dashboard.workoutsGoal = profile.days;
+        // Update localStorage accounts
+        const savedAccounts = readStorage(ACCOUNT_KEYS.accounts, []);
 
-        // Save changes in localStorage
+        const savedIndex = savedAccounts.findIndex(function (item) {
+            return item.id === account.id;
+        });
+
+        if (savedIndex !== -1) {
+
+            savedAccounts[savedIndex] = {
+                ...savedAccounts[savedIndex],
+                ...updatedAccount
+            };
+
+            writeStorage(ACCOUNT_KEYS.accounts, savedAccounts);
+
+        } else {
+
+            // Update demo account in siteData
+            const demoIndex = siteData.accounts.findIndex(function (item) {
+                return item.id === account.id;
+            });
+
+            if (demoIndex !== -1) {
+                Object.assign(siteData.accounts[demoIndex], updatedAccount);
+            }
+        }
+
+        // Update current logged-in user
+        saveCurrentUser(updatedAccount);
+
+        // Save complete profile
         try {
 
             localStorage.setItem(
@@ -439,15 +468,23 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
+        // Update dashboard data if it exists
+        if (existingDashboard) {
+            existingDashboard.height = profile.height;
+            existingDashboard.weight = profile.weight;
+            existingDashboard.targetWeight = profile.targetWeight;
+            existingDashboard.goal = profile.goal;
+            existingDashboard.level = profile.level;
+            existingDashboard.workoutsGoal = profile.days;
+        }
+
         // Refresh page information
         updateSummary();
-
         updateAccountInfo();
 
         disableEditMode();
 
         note.textContent = "Your profile has been updated successfully!";
-
     });
 
     // ==========================================
