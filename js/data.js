@@ -457,46 +457,6 @@ clientDashboards: [
         { title: "Improve exercise technique", detail: "Practice the basic movements", done: false }
     ]
 },
-        {
-    id: 2,
-    accountId: 4,
-
-    coach: {
-        name: "Amina Belkacem",
-        specialty: "Strength & Mobility Coach",
-        rating: 4.9,
-        reviews: 128,
-        verified: true,
-        experienceYears: 8,
-        clients: 120,
-        since: 2020,
-        bio: "I help beginners build strength safely, with clear plans and steady progress.",
-        certs: ["Strength & Conditioning", "Mobility Specialist"],
-        languages: "Arabic, French, English"
-    },
-
-    trainingPlan: {
-        week: 1,
-        totalWeeks: 8,
-        text: "Foundation phase: learn the movements and build a routine.",
-        days: [
-            { day: "Mon", title: "Full-Body Strength", details: "Squats, presses and rows" },
-            { day: "Wed", title: "Mobility & Flow", details: "Hips, back and shoulders" },
-            { day: "Fri", title: "Strength Basics", details: "Controlled exercises" }
-        ]
-    },
-
-    note: {
-        opening: "Welcome to your training plan",
-        text: "Focus on learning each movement and keeping a comfortable pace.",
-        date: "Dec 1"
-    },
-
-    goals: [
-        { title: "Build a weekly routine", detail: "Complete your planned sessions", done: false },
-        { title: "Learn the basic movements", detail: "Work on technique", done: false }
-    ]
-}
     ],
 
     // Nutrition goals and today's intake of each client

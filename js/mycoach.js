@@ -2,6 +2,13 @@
 
 /* ELVA | mycoach.js: fills the "My coach" page from siteData */
 const user = requireUser();
+// Display logged-in user's initials in the profile avatar
+const avatar = document.getElementById("user-avatar");
+
+if (avatar) {
+    const name = user.name || user.fullName || user.username || "";
+    avatar.textContent = name ? getInitials(name) : "?";
+}
 const page = dataForUser(siteData.clientCoachPages)[0];
 // The coach profile comes from the client's own page data (siteData.coaches is not touched)
 const coach = page.coach;
