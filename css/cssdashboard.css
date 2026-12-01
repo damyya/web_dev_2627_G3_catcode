@@ -241,3 +241,22 @@
 .wc-plot { height: 200px; }
 .week-chart { padding-top: 8px; }
 .dash-grid { align-items: stretch; }
+
+<!-- Rate your coach -->
+<section class="card-white rate-coach-card">
+    <div class="rate-coach-content">
+        <span class="icon-box">
+            <i class="bi bi-star"></i>
+        </span>
+
+        <div>
+            <h2 class="card-title">Rate Your Coach</h2>
+            <p>Share your experience and help other ELVA members.</p>
+        </div>
+    </div>
+
+    <a href="rate-coach.html" class="btn-orange btn-small">
+        <i class="bi bi-star-fill"></i>
+        Rate Now
+    </a>
+</section>
