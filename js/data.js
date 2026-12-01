@@ -419,6 +419,46 @@ clientDashboards: [
         },
         {
     id: 2,
+    accountId: 3, // Lina Cherif
+
+    coach: {
+        name: "Amina Belkacem",
+        specialty: "Strength & Mobility Coach",
+        rating: 4.9,
+        reviews: 128,
+        verified: true,
+        experienceYears: 8,
+        clients: 120,
+        since: 2020,
+        bio: "I help beginners build strength safely, with clear plans and steady progress.",
+        certs: ["Strength & Conditioning", "Mobility Specialist"],
+        languages: "Arabic, French, English"
+    },
+
+    trainingPlan: {
+        week: 1,
+        totalWeeks: 8,
+        text: "Build strength and consistency with a progressive training plan.",
+        days: [
+            { day: "Mon", title: "Full-Body Strength", details: "Squats and bodyweight exercises" },
+            { day: "Wed", title: "Mobility & Flow", details: "Mobility and controlled movements" },
+            { day: "Fri", title: "Strength Basics", details: "Basic strength exercises" }
+        ]
+    },
+
+    note: {
+        opening: "Welcome Lina!",
+        text: "Focus on consistency and learn each movement with good technique.",
+        date: "Dec 1"
+    },
+
+    goals: [
+        { title: "Build a weekly routine", detail: "Complete your planned sessions", done: false },
+        { title: "Improve exercise technique", detail: "Practice the basic movements", done: false }
+    ]
+},
+        {
+    id: 2,
     accountId: 4,
 
     coach: {
@@ -470,10 +510,10 @@ clientDashboards: [
     },
     {
         id: 2,
-        accountId: 4,
+        accountId: 3, // Lina Cherif
         calorieGoal: 2100,
         proteinGoal: 110,
-        today: { calories: 1800, protein: 90 }
+        today: { calories: 1520, protein: 75 }
     }
 ],
 
