@@ -10,7 +10,52 @@
 // ---------------------------------------------------------------- 1. CONSTANTS AND HELPERS
 const COMMISSION = 0.15;                    // ELVA keeps 15%, the coach gets 85%
 const TODAY = new Date(2026, 10, 8);        // fixed "today" for the demo (month 10 = November). Later: new Date()
-const COACH = siteData.coaches[0];
+
+// ---------------------------------------------------------------- WHO IS THE COACH ?
+// The login page saves the logged-in person in the browser (key "elvaCurrentUser").
+//   - a coach of data.js (same email)             -> his own data
+//   - a new coach (created on the sign-up page)   -> a profile built from his account, his lists start empty
+//   - nobody, or not a coach                      -> the first coach of data.js, so the pages still open for the demo
+function readLoggedCoach() {
+    try {
+        const user = JSON.parse(localStorage.getItem("elvaCurrentUser") || "null");
+        return user && user.role === "coach" ? user : null;
+    } catch (e) {
+        return null;
+    }
+}
+
+// The details of the application (specialty, experience...) were saved by the sign-up page
+function buildNewCoach(user) {
+    let application = null;
+    try {
+        application = JSON.parse(localStorage.getItem("elvaCoachApplications") || "[]").find((a) => a.id === user.id) || null;
+    } catch (e) { /* no storage: empty details */ }
+    const parts = user.name.split(" ");
+    return {
+        id: user.id, firstName: parts[0], lastName: parts.slice(1).join(" ") || parts[0], name: user.name,
+        email: user.email, phone: user.phone || "",
+        specialty: application ? application.specialty : "", experienceYears: application ? application.experience_years : 0,
+        languages: application ? application.languages : "", bio: "",
+        workLink: application ? application.work_link : "", reference: "",
+        totalClients: 0, newClients: 0
+    };
+}
+
+const loggedCoach = readLoggedCoach();
+const knownCoach = loggedCoach ? siteData.coaches.find((c) => c.email && c.email.toLowerCase() === loggedCoach.email.toLowerCase()) : null;
+const COACH = knownCoach || (loggedCoach ? buildNewCoach(loggedCoach) : siteData.coaches[0]);
+
+// A new coach has no session, no client and no document yet
+if (loggedCoach && !knownCoach) {
+    siteData.coachSessions = [];
+    siteData.coachPastSessions = [];
+    siteData.coachClients = [];
+    siteData.coachDocuments = [];
+    siteData.coachOffers = [];
+    siteData.coachSettings = [{ id: 1, coachId: COACH.id, notifyBooking: true, notifyReminder: true, notifyPayout: true, notifyNews: false,
+                                paused: false, payoutMethod: "CCP", payoutHolder: COACH.firstName + " " + COACH.lastName, payoutLast4: "" }];
+}
 const DEMO_CLOCK = "17:25";                 // fixed "now" (time of day) for the demo. Later: the real clock
 const JOIN_BEFORE = 10;                     // the room opens 10 minutes before the start
 
@@ -236,3 +281,7 @@ function showCancel(s) {
         { label: "Keep it", cls: "btn-line" }
     ]);
 }
+
+// The name and the initials at the top right of every coach page
+document.querySelectorAll(".user-name").forEach((el) => { el.textContent = COACH.firstName + " " + COACH.lastName; });
+document.querySelectorAll(".user-avatar").forEach((el) => { el.textContent = (COACH.firstName[0] + COACH.lastName[0]).toUpperCase(); });

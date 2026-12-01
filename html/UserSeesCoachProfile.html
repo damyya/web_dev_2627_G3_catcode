@@ -11,77 +11,61 @@
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
-        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=Quicksand:wght@700&display=swap" rel="stylesheet">
 
     <!-- Shared CSS -->
     <link rel="stylesheet" href="../css/base.css">
 
     <!-- Page CSS -->
     <link rel="stylesheet" href="../css/UserSeesCoachProfile.css">
-
 </head>
 
 <body>
 
-    <!-- NAVBAR: SHARED ELVA TEMPLATE -->
+    <!-- NAVBAR -->
+    <header class="topnav">
 
-        <header class="site-header">
-        <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
+        <a class="brand" href="../index.html" aria-label="ELVA home">
+            elva<span>.</span>
+        </a>
 
-            <a class="navbar-brand brand" href="index.html">elva<span class="brand-dot">.</span></a>
-            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <nav class="top-links" aria-label="Main menu">
 
-            <div class="collapse navbar-collapse" id="mainMenu">
+            <a class="top-link link-home" href="dashboard.html">Home</a>
 
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="workouts.html">Workouts</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="UserSeesCoachingHome.html">Coaching</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="my-coach.html">My Coach</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="progress.html">Nutrition</a>
-                    </li>
+            <a class="top-link link-workout" href="library.html">Workouts</a>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="progress.html">My sessions</a>
-                    </li>
-                </ul>
+            <a class="top-link link-coaching" href="UserSeesCoachingHome.html" aria-current="page">Coaching</a>
 
-                <div class="nav-actions">
+            <a class="top-link link-mycoach" href="mycoach.html">My Coach</a>
 
-                    <!-- Notifications : supprime le <span class="notif-dot"> s'il n'y a pas de notifications -->
-                    <a class="nav-notif" href="notifications.html" aria-label="Notifications">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                            <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
-                        </svg>
-                        <span class="notif-dot"></span>
-                    </a>
+            <a class="top-link link-nutrition" href="User_Nutrition.html">Nutrition</a>
 
-                    <!-- Avatar : initiales prénom + nom -->
-                    <a class="nav-avatar" href="profile.html" aria-label="Go to my profile">DB</a>
+            <a class="top-link link-session" href="session.html">My Sessions</a>
 
-                </div>
-
-            </div>
         </nav>
+
+        <div class="topnav-right">
+
+            <a class="icon-btn" href="notifications.html" aria-label="Notifications">
+                <i class="bi bi-bell"></i>
+                <span class="dot"></span>
+            </a>
+
+            <a class="avatar" href="profile.html" aria-label="Open my profile" id="user-avatar">
+                DB
+            </a>
+
+        </div>
+
     </header>
+
 
     <!-- MAIN CONTENT -->
     <main class="page-wrap">
@@ -98,56 +82,37 @@
 
             <div class="profileMain">
 
-                <!-- COACH AVATAR -->
                 <div class="coachAvatar" aria-label="Sarah Benali initials">
                     SB
                 </div>
 
-
-                <!-- COACH INFORMATION -->
                 <div class="profileInfo">
 
-                    <span class="coachLabel">
-                        CERTIFIED COACH
-                    </span>
+                    <span class="coachLabel">CERTIFIED COACH</span>
 
                     <h1 id="coach-name">Sarah Benali</h1>
 
-
-                    <!-- RATING -->
                     <div class="coachRating">
-
                         <span class="star" aria-hidden="true">★</span>
-
                         <strong id="coach-rating">4.8</strong>
-
-                        <span class="reviewCount">
-                            (120 reviews)
-                        </span>
-
+                        <span class="reviewCount">(120 reviews)</span>
                     </div>
 
-
-                    <!-- COACH TAGS -->
                     <div class="coachTags">
-
                         <span>Yoga</span>
                         <span>Flexibility</span>
                         <span>Mindfulness</span>
-
                     </div>
 
-
-                    <!-- COACH DETAILS -->
                     <div class="coachDetails">
 
                         <p>
-                            <span class="detailIcon" aria-hidden="true">◉</span>
+                            <span class="detailIcon">◉</span>
                             Online sessions
                         </p>
 
                         <p>
-                            <span class="detailIcon" aria-hidden="true">◎</span>
+                            <span class="detailIcon">◎</span>
                             <span id="coach-languages">Speaks: English, French, Arabic</span>
                         </p>
 
@@ -157,13 +122,11 @@
 
             </div>
 
-
-            <!-- PROFILE ACTIONS -->
             <div class="profileActions">
 
                 <a href="UserSeesCoachAvailability.html" class="bookButton to-availability">
                     Book a session
-                    <span aria-hidden="true">→</span>
+                    <span>→</span>
                 </a>
 
             </div>
@@ -171,7 +134,7 @@
         </section>
 
 
-        <!-- PROFILE NAVIGATION -->
+        <!-- PROFILE TABS -->
         <nav class="profileTabs" aria-label="Coach profile navigation">
 
             <a href="UserSeesCoachProfile.html" class="tab active to-profile" aria-current="page">
@@ -192,22 +155,15 @@
         <!-- ABOUT LAYOUT -->
         <section class="aboutLayout" id="about">
 
-
             <!-- LEFT COLUMN -->
             <div class="aboutContent">
 
-
                 <!-- ABOUT ME -->
-                <article class="aboutSection aboutMe">
+                <article class="aboutSection">
 
                     <div class="sectionHeading">
-
-                        <span class="sectionIcon" aria-hidden="true">
-                            ✦
-                        </span>
-
+                        <span class="sectionIcon">✦</span>
                         <h2>About me</h2>
-
                     </div>
 
                     <p id="coach-about">
@@ -223,43 +179,28 @@
 
 
                 <!-- CERTIFICATIONS -->
-                <article class="aboutSection certificationsSection">
+                <article class="aboutSection">
 
                     <div class="sectionHeading">
-
-                        <span class="sectionIcon" aria-hidden="true">
-                            ✧
-                        </span>
-
+                        <span class="sectionIcon">✧</span>
                         <h2>Certifications</h2>
-
                     </div>
 
                     <ul class="certifications">
 
                         <li>
-                            <span class="certificationCheck" aria-hidden="true">✓</span>
-
-                            <span>
-                                200h Yoga Teacher Training
-                                (Yoga Alliance)
-                            </span>
+                            <span class="certificationCheck">✓</span>
+                            <span>200h Yoga Teacher Training (Yoga Alliance)</span>
                         </li>
 
                         <li>
-                            <span class="certificationCheck" aria-hidden="true">✓</span>
-
-                            <span>
-                                Prenatal Yoga Certification
-                            </span>
+                            <span class="certificationCheck">✓</span>
+                            <span>Prenatal Yoga Certification</span>
                         </li>
 
                         <li>
-                            <span class="certificationCheck" aria-hidden="true">✓</span>
-
-                            <span>
-                                Mindfulness & Meditation Coaching
-                            </span>
+                            <span class="certificationCheck">✓</span>
+                            <span>Mindfulness & Meditation Coaching</span>
                         </li>
 
                     </ul>
@@ -268,27 +209,20 @@
 
 
                 <!-- SPECIALTIES -->
-                <article class="aboutSection specialtiesSection">
+                <article class="aboutSection">
 
                     <div class="sectionHeading">
-
-                        <span class="sectionIcon" aria-hidden="true">
-                            ✧
-                        </span>
-
+                        <span class="sectionIcon">✧</span>
                         <h2>Specialties</h2>
-
                     </div>
 
                     <div class="specialties">
-
                         <span>Hatha Yoga</span>
                         <span>Vinyasa</span>
                         <span>Prenatal Yoga</span>
                         <span>Meditation</span>
                         <span>Flexibility</span>
                         <span>Stress Relief</span>
-
                     </div>
 
                 </article>
@@ -296,21 +230,17 @@
             </div>
 
 
-            <!-- RIGHT COLUMN / SIDEBAR -->
+            <!-- RIGHT SIDEBAR -->
             <aside class="profileSidebar">
 
-
-                <!-- COACH VISUAL -->
+                <!-- VISUAL -->
                 <div class="coachVisual">
 
                     <div class="visualCircle"></div>
 
                     <div class="visualContent">
-
                         <span>ELVA</span>
-
                         <p>Find your balance.</p>
-
                     </div>
 
                     <div class="visualDecoration visualDecorationOne"></div>
@@ -323,27 +253,18 @@
                 <div class="statsCard">
 
                     <div class="stat">
-
                         <strong id="stat-years">5+</strong>
-
                         <span>Years of experience</span>
-
                     </div>
 
                     <div class="stat">
-
                         <strong id="stat-clients">300+</strong>
-
                         <span>Clients coached</span>
-
                     </div>
 
                     <div class="stat">
-
                         <strong id="stat-rating">4.8</strong>
-
                         <span>Average rating</span>
-
                     </div>
 
                 </div>
@@ -352,36 +273,30 @@
                 <!-- QUOTE -->
                 <div class="quoteCard">
 
-                    <span class="quoteMark" aria-hidden="true">“</span>
+                    <span class="quoteMark">“</span>
 
                     <p id="coach-quote">
                         Your journey doesn't have to be perfect.
                         It just has to start.
                     </p>
 
-                    <span class="quoteAuthor">
-                        Sarah Benali
-                    </span>
+                    <span class="quoteAuthor">Sarah Benali</span>
 
                 </div>
 
 
-                <!-- BOOKING REMINDER -->
+                <!-- BOOKING CARD -->
                 <div class="bookingCard">
 
-                    <div class="bookingIcon" aria-hidden="true">
-                        ↗
-                    </div>
+                    <div class="bookingIcon">↗</div>
 
                     <div class="bookingText">
-
                         <h3>Ready to start?</h3>
 
                         <p>
                             Take the first step towards a healthier,
                             more balanced you.
                         </p>
-
                     </div>
 
                     <a href="UserSeesCoachAvailability.html" class="bookingLink to-availability">
@@ -400,30 +315,24 @@
     <!-- FOOTER -->
     <footer class="footer">
 
-        <p>
-            &copy; 2026 ELVA. A little care, every day.
-        </p>
+        <p>&copy; 2026 ELVA. A little care, every day.</p>
 
         <nav aria-label="Footer navigation">
-
             <a href="#">Privacy</a>
-
             <a href="#">Terms</a>
-
             <a href="#">Contact</a>
-
         </nav>
 
     </footer>
 
 
-    <!-- BOOTSTRAP: MOBILE NAVBAR FUNCTIONALITY -->
+    <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="../js/data.js" defer></script>
     <script src="../js/common.js" defer></script>
+    <script src="../js/clientHelpers.js"></script>
     <script src="../js/coachProfile.js" defer></script>
 
 </body>
-
 </html>

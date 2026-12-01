@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,12 +11,14 @@
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <!-- Bootstrap Icons: original notification bell -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
     <!-- ELVA fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@700&display=swap"
         rel="stylesheet">
 
     <!-- Shared website styles -->
@@ -28,59 +31,35 @@
 <body>
 
     <!-- ELVA NAVBAR -->
-    <header class="site-header">
-        <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
+    <header class="topnav">
 
-            <a class="navbar-brand brand" href="index.html">elva<span class="brand-dot">.</span></a>
-            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mainMenu" aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <a class="brand" href="index.html" aria-label="ELVA home">
+            elva<span>.</span>
+        </a>
 
-            <div class="collapse navbar-collapse" id="mainMenu">
-
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="dashboard.html.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="workouts.html">library.html</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="UserSeesCoachingHome.html">Coaching</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="my-coach.html">mycoach.html</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="progress.html">nutrition.html</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="progress.html">mycoach.html</a>
-                    </li>
-                </ul>
-
-                <div class="nav-actions">
-
-                    <!-- Notifications : supprime le <span class="notif-dot"> s'il n'y a pas de notifications -->
-                    <a class="nav-notif" href="notifications.html" aria-label="Notifications">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                            <path d="M13.7 21a2 2 0 0 1-3.4 0"></path>
-                        </svg>
-                        <span class="notif-dot"></span>
-                    </a>
-
-                    <!-- Avatar : initiales prénom + nom -->
-                    <a class="nav-avatar" href="profile.html" aria-label="Go to my profile">DB</a>
-
-                </div>
-
-            </div>
+        <nav class="top-links" aria-label="Main menu">
+            <a class="top-link link-home" href="dashboard.html">Home</a>
+            <a class="top-link link-workout" href="library.html">Workouts</a>
+            <a class="top-link link-coaching" href="UserSeesCoachingHome.html">Coaching</a>
+            <a class="top-link link-mycoach" href="mycoach.html">My Coach</a>
+            <a class="top-link link-nutrition" href="User_Nutrition.html">Nutrition</a>
+            <a class="top-link link-session" href="session.html">My Sessions</a>
         </nav>
+
+        <div class="topnav-right">
+
+            <a class="icon-btn" href="notifications.html" aria-label="Notifications">
+                <i class="bi bi-bell"></i>
+                <span class="dot"></span>
+            </a>
+
+            <a class="avatar" href="profile.html"
+                aria-label="Open my profile" id="user-avatar"></a>
+
+        </div>
+
     </header>
+
 
     <!-- PAYMENT PAGE -->
     <main class="container payment-page">
@@ -104,38 +83,26 @@
                 <span class="secure-label">🔒 Secure payment</span>
             </div>
 
-
             <div class="payment-method-options">
 
                 <label class="payment-option">
                     <input type="radio" name="paymentMethod" value="Edahabia" checked>
-
                     <span class="custom-radio"></span>
-
                     <span class="payment-method-name">Edahabia Card</span>
-
                     <span class="method-tag">Algeria</span>
                 </label>
-
 
                 <label class="payment-option">
                     <input type="radio" name="paymentMethod" value="BNA">
-
                     <span class="custom-radio"></span>
-
                     <span class="payment-method-name">BNA Card</span>
-
                     <span class="method-tag">Algeria</span>
                 </label>
 
-
                 <label class="payment-option">
                     <input type="radio" name="paymentMethod" value="Visa">
-
                     <span class="custom-radio"></span>
-
                     <span class="payment-method-name">Visa Card</span>
-
                     <span class="method-tag">International</span>
                 </label>
 
@@ -147,7 +114,6 @@
         <!-- PAYMENT DETAILS + ILLUSTRATION -->
         <section class="payment-details-layout">
 
-
             <!-- CARD INFORMATION FORM -->
             <div class="card-details-panel">
 
@@ -158,44 +124,41 @@
                     </div>
                 </div>
 
-
                 <form id="payment-form" novalidate>
 
                     <div class="form-field">
                         <label for="card-number">Card Number</label>
-
-                        <input type="text" id="card-number" name="cardNumber" placeholder="Enter 16-digit card number"
-                            maxlength="19" inputmode="numeric" autocomplete="cc-number" required>
+                        <input type="text" id="card-number" name="cardNumber"
+                            placeholder="Enter 16-digit card number"
+                            maxlength="19" inputmode="numeric"
+                            autocomplete="cc-number" required>
                     </div>
-
 
                     <div class="form-row">
 
                         <div class="form-field">
                             <label for="expiry-date">Expiry Date</label>
-
-                            <input type="text" id="expiry-date" name="expiryDate" placeholder="MM/YY" maxlength="5"
+                            <input type="text" id="expiry-date" name="expiryDate"
+                                placeholder="MM/YY" maxlength="5"
                                 autocomplete="cc-exp" required>
                         </div>
 
-
                         <div class="form-field">
                             <label for="cvv">CVV</label>
-
-                            <input type="password" id="cvv" name="cvv" placeholder="***" maxlength="4"
-                                inputmode="numeric" autocomplete="cc-csc" required>
+                            <input type="password" id="cvv" name="cvv"
+                                placeholder="***" maxlength="4"
+                                inputmode="numeric"
+                                autocomplete="cc-csc" required>
                         </div>
 
                     </div>
 
-
                     <div class="form-field">
                         <label for="card-holder">Name on Card</label>
-
-                        <input type="text" id="card-holder" name="cardHolder" placeholder="Enter cardholder name"
+                        <input type="text" id="card-holder" name="cardHolder"
+                            placeholder="Enter cardholder name"
                             autocomplete="cc-name" required>
                     </div>
-
 
                     <div class="payment-security-note">
                         <span>🔒</span>
@@ -252,12 +215,10 @@
                 </div>
             </div>
 
-
             <div class="summary-table-heading">
                 <strong>Session</strong>
                 <strong>Price</strong>
             </div>
-
 
             <div class="payment-summary-item">
 
@@ -270,7 +231,6 @@
                 <strong id="payment-price">2500 DA</strong>
 
             </div>
-
 
             <div class="summary-totals">
 
@@ -285,7 +245,6 @@
                 </div>
 
             </div>
-
 
             <div class="complete-payment-bar">
 
@@ -313,30 +272,24 @@
     <!-- FOOTER -->
     <footer class="footer">
 
-        <p>
-            &copy; 2026 ELVA. A little care, every day.
-        </p>
+        <p>&copy; 2026 ELVA. A little care, every day.</p>
 
         <nav aria-label="Footer navigation">
-
             <a href="#">Privacy</a>
-
             <a href="#">Terms</a>
-
             <a href="#">Contact</a>
-
         </nav>
 
     </footer>
 
 
+    <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script src="../js/data.js" defer></script>
     <script src="../js/common.js" defer></script>
+    <script src="../js/clientHelpers.js"></script>
     <script src="../js/onlinePayment.js" defer></script>
 
-
 </body>
-
 </html>
