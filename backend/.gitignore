@@ -1,0 +1,7 @@
+private/*
+!private/.htaccess
+!private/documents/
+private/documents/*
+!private/documents/.gitkeep
+uploads/photos/*
+!uploads/photos/.gitkeep
