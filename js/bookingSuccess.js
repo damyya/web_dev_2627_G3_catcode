@@ -1,8 +1,8 @@
 "use strict";
 
-const booking = currentBooking();
+const bookingId = getParam("booking");
 
-if (!booking) {
+function showNoBooking() {
   setText(".section-label", "NO BOOKING");
   setText(".success-card h1", "No booking found");
   setText(".success-description", "Choose a coach and a free slot to book a session.");
@@ -11,10 +11,20 @@ if (!booking) {
   setText("#success-time", "");
   setText("#success-price", "—");
   setLinks(".success-secondary", "UserBrowseCoaches.html");
-} else {
-  setText("#success-coach", booking.coach.name);
-  setText("#success-date", `${longDate(booking.date)} ${booking.date.getFullYear()}`);
-  setText("#success-time", ` · ${timeRange(booking.time)}`);
-  setText("#success-price", formatPrice(booking.coach.price));
-  setLinks(".success-secondary", `UserSeesCoachProfile.html?coach=${booking.coach.id}`);
 }
+
+async function start() {
+  const booking = await apiGet(`bookings.php?id=${encodeURIComponent(bookingId)}`);
+  if (booking.status !== "booked") {
+    showNoBooking();
+    return;
+  }
+  const date = keyToDate(booking.date);
+  setText("#success-coach", booking.coachName);
+  setText("#success-date", `${longDate(date)} ${date.getFullYear()}`);
+  setText("#success-time", ` · ${slotRange(booking.time, booking.minutes)}`);
+  setText("#success-price", formatPrice(booking.total));
+  setLinks(".success-secondary", `UserSeesCoachProfile.html?coach=${booking.coachId}`);
+}
+
+start().catch(showNoBooking);

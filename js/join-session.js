@@ -3,14 +3,10 @@
 /* ELVA | join-session.js: video room of the client (simulation, like the coach room) */
 
 (function () {
-    const user = requireUser();                                   // sends to login if nobody is logged in
     const params = new URLSearchParams(window.location.search);   // join-session.html?id=1
-    const mine = dataForUser(siteData.clientSessions);
-    const page = dataForUser(siteData.clientCoachPages)[0];
-    const coach = page ? page.coach : { name: "Your coach" };
-    const wanted = Number(params.get("id"));
-    const upcoming = mine.filter(function (s) { return s.status === "upcoming"; });
-    const session = upcoming.find(function (s) { return s.id === wanted; }) || upcoming[0];
+    let session = null;                                           // the booking, from the server
+    let coach = null;
+    let myName = "You";
 
     function $(id) { return document.getElementById(id); }
     function make(tag, cls, text) {
@@ -50,7 +46,7 @@
         camReady: false,
         camProblem: "",
         coachHere: false,
-        secondsLeft: session ? session.duration * 60 : 0
+        secondsLeft: 0
     };
     let stream = null;
 
@@ -95,7 +91,7 @@
     }
     function endTime() {
         const p = session.time.split(":");
-        const total = Number(p[0]) * 60 + Number(p[1]) + session.duration;
+        const total = Number(p[0]) * 60 + Number(p[1]) + session.minutes;
         return String(Math.floor(total / 60) % 24).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
     }
 
@@ -112,16 +108,10 @@
         rows.append(
             createRow("Date", session.date),
             createRow("Time", session.time + " to " + endTime()),
-            createRow("Duration", session.duration + " min")
+            createRow("Duration", session.minutes + " min")
         );
         const card = $("infoCard");
         card.replaceChildren(person, rows);
-
-        if (page && page.note) {
-            const note = make("p", "side-sub", "Coach note: " + page.note.text);
-            note.style.marginTop = "14px";
-            card.append(note);
-        }
     }
 
     function renderStage() {
@@ -129,8 +119,8 @@
         $("remoteName").textContent = coach.name;
         $("remoteStatus").textContent = state.coachHere ? "Camera on · connected" : coach.name.split(" ")[0] + " is joining…";
         $("camNote").textContent = state.camProblem;
-        $("stageTag").textContent = session.title + " · " + session.duration + " min";
-        $("selfAvatar").textContent = initials(user.name);
+        $("stageTag").textContent = session.title + " · " + session.minutes + " min";
+        $("selfAvatar").textContent = initials(myName);
         $("selfBox").classList.toggle("has-video", state.camReady && state.cam);
     }
 
@@ -156,12 +146,12 @@
         renderTop();
     }
 
-    function renderClosed() {
+    function renderClosed(text) {
         const box = make("section", "room-empty");
         const back = make("a", "btn-orange", "Back to my sessions");
         back.href = "session.html";
         box.append(make("h1", "", "No session to join"),
-                   make("p", "", "You have no upcoming session. Check the My sessions page."),
+                   make("p", "", text),
                    back);
         $("roomMain").replaceChildren(box);
         $("liveBadge").replaceChildren();
@@ -175,8 +165,9 @@
 
         const leave = make("button", "btn-navy", "Leave session");
         leave.type = "button";
-        leave.addEventListener("click", function () {
+        leave.addEventListener("click", async function () {
             stopCamera();
+            await apiPost("room.php", { action: "leave", id: session.id }).catch(function () {});
             window.location.href = "session.html";
         });
         const stay = make("button", "btn-line", "Stay in the room");
@@ -198,34 +189,69 @@
         if (key === "end") { openLeaveModal(); }
     });
 
-    function setupNotes() {
+    // the note is saved in the database, one second after the last key
+    function setupNotes(text) {
         const box = $("notes");
-        const key = "elva_client_notes_" + session.id;
-        try { box.value = localStorage.getItem(key) || ""; } catch (e) { /* no storage */ }
+        let timer = null;
+        box.value = text;
         $("lockLabel").replaceChildren(icon("lock", 13, 2.2), "Only you see this");
         box.addEventListener("input", function () {
-            try {
-                localStorage.setItem(key, box.value);
-                $("notesSaved").textContent = "Saved";
-            } catch (e) {
-                $("notesSaved").textContent = "Not saved (browser storage is off)";
-            }
+            $("notesSaved").textContent = "";
+            clearTimeout(timer);
+            timer = setTimeout(async function () {
+                try {
+                    await apiPost("room.php", { action: "note", id: session.id, body: box.value });
+                    $("notesSaved").textContent = "Saved";
+                } catch (e) {
+                    $("notesSaved").textContent = "Not saved: " + e.message;
+                }
+            }, 1000);
         });
     }
 
-    window.addEventListener("pagehide", stopCamera);
+    // closing the tab also counts as leaving
+    window.addEventListener("pagehide", function () {
+        stopCamera();
+        if (session) navigator.sendBeacon("../api/room.php", new URLSearchParams({ action: "leave", id: session.id }));
+    });
+
+    // ask the server every 3 seconds if the coach is here
+    async function refresh() {
+        const data = await apiGet("room.php?id=" + session.id);
+        state.coachHere = data.otherHere;
+        state.secondsLeft = data.secondsLeft;
+        render();
+    }
 
     /* ---------- start ---------- */
-    if (!session) {
-        renderClosed();
-    } else {
+    async function start() {
+        let id = Number(params.get("id"));
+        if (!id) {                                                // no id: my next booked session
+            const list = await apiGet("bookings.php?status=booked");
+            if (list.length === 0) {
+                renderClosed("You have no upcoming session. Check the My sessions page.");
+                return;
+            }
+            id = list[0].id;
+        }
+        const data = await apiGet("room.php?id=" + id);
+        if (!data.open) {
+            renderClosed("The room opens 10 minutes before the start and closes when the session ends.");
+            return;
+        }
+        session = data.booking;
+        coach = { name: session.coachName };
+        myName = session.clientName;
+        await apiPost("room.php", { action: "join", id: session.id });
         renderInfo();
-        setupNotes();
-        render();
+        setupNotes(data.note);
+        await refresh();
         startCamera();
-        setTimeout(function () { state.coachHere = true; render(); }, 3000);   // simulation: coach joins after 3 s
+        setInterval(function () { refresh().catch(function () {}); }, 3000);
         setInterval(function () {
             if (state.coachHere && state.secondsLeft > 0) { state.secondsLeft -= 1; renderTop(); }
         }, 1000);
     }
+
+    start().catch(function (e) { renderClosed(e.message); });
 })();

@@ -1,6 +1,7 @@
 "use strict";
 
-const booking = currentBooking();
+const bookingId = getParam("booking");
+let booking = null; // filled by the server
 const form = document.querySelector("#payment-form");
 const error = document.querySelector("#payment-error");
 const payButton = document.querySelector(".complete-payment-button");
@@ -44,25 +45,41 @@ function clearMessage() {
 
 /* ---------- show the booking ---------- */
 
-if (!booking) {
+function showNoBooking(message) {
   setText("#payment-coach-name", "No session selected");
   setText("#payment-session-date", "Please choose a free slot first.");
   setText("#payment-price", "—");
   setText("#payment-total", "—");
   setText("#amount-due", "—");
-  error.textContent = "Please choose a free slot before paying.";
+  error.textContent = message;
   payButton.disabled = true;
   setLinks(".payment-back-link", "UserBrowseCoaches.html");
-} else {
-  const price = formatPrice(booking.coach.price);
-  setText("#payment-coach-name", booking.coach.name);
+}
+
+async function loadBooking() {
+  payButton.disabled = true;
+  if (!bookingId) {
+    showNoBooking("Please choose a free slot before paying.");
+    return;
+  }
+  const data = await apiGet(`bookings.php?id=${encodeURIComponent(bookingId)}`);
+  if (data.status !== "pending") {
+    showNoBooking(data.status === "booked" ? "This booking is already paid."
+      : "Your 15 minutes are over. Please choose the slot again.");
+    return;
+  }
+  booking = data;
+  const date = keyToDate(booking.date);
+  const price = formatPrice(booking.total);
+  setText("#payment-coach-name", booking.coachName);
   setText("#payment-session-date",
-    `${longDate(booking.date)} ${booking.date.getFullYear()} · ${timeRange(booking.time)}`);
+    `${longDate(date)} ${date.getFullYear()} · ${slotRange(booking.time, booking.minutes)}`);
   setText("#payment-price", price);
   setText("#payment-total", price);
   setText("#amount-due", price);
   setLinks(".payment-back-link",
-    `bookingConfirmation.html${bookingQuery(booking.coach, booking.date, booking.time)}`);
+    `bookingConfirmation.html?coach=${booking.coachId}&date=${booking.date}&time=${booking.time}`);
+  payButton.disabled = false;
 }
 
 /* ---------- the chosen payment method ---------- */
@@ -152,7 +169,7 @@ function showError(message, field) {
   field.focus(); // the page scrolls to the wrong field
 }
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault(); // no reload
   if (!booking) return;
 
@@ -174,12 +191,21 @@ form.addEventListener("submit", (e) => {
     showError("Enter the name written on the card (letters only).", cardHolder);
   } else {
     error.textContent = "";
-    // card data is never put in the address, only the booking
-    window.location.href =
-      `bookingSuccess.html${bookingQuery(booking.coach, booking.date, booking.time)}`;
+    payButton.disabled = true;
+    // SIMULATION: only the booking and the method are sent, never the card data.
+    // A card number ending with 0000 plays a refused payment.
+    try {
+      await apiPost("payments.php",
+        { booking: booking.id, method: method, simulate: number.endsWith("0000") ? "fail" : "" });
+      window.location.href = `bookingSuccess.html?booking=${booking.id}`;
+    } catch (problem) {
+      error.textContent = problem.message;
+      payButton.disabled = false;
+    }
   }
 });
 
 /* ---------- first display ---------- */
 
 applyMethod();
+loadBooking().catch((problem) => showNoBooking(problem.message));

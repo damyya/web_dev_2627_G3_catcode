@@ -1,17 +1,17 @@
 "use strict";
 // ELVA | js/session-room.js  (only for coach/session-room.html)
-// Load order: data.js, coach-common.js, session-room.js (all with defer).
+// Load order: data.js, coach-common.js, booking-api.js, session-room.js (all with defer).
 //   1. STATE and small functions (which session, the camera, the timer)
 //   2. create*() build small elements; render*() write each part of the page from the state
 //   3. EVENTS: the 3 buttons (microphone, camera, end), the notes
 // Pattern of the lab: an event changes the state, then calls render() again.
-// IMPORTANT: this is a SIMULATION. Your own camera is real, but the client is not: a real call between
-// two computers needs a server (WebRTC + PHP, later). Here the client "joins" after 3 seconds.
+// IMPORTANT: the video is a SIMULATION. Your own camera is real, the other picture is not (that needs WebRTC).
+// The session, the attendance and the notes are real: they come from api/room.php.
 
 // ---------------------------------------------------------------- 1. STATE AND FUNCTIONS
 const params = new URLSearchParams(window.location.search);          // room.html?id=1  ->  id = 1
-const todays = siteData.coachSessions.filter((s) => s.date === toISO(TODAY)).sort(byDate);
-const session = params.get("id") ? findSession(params.get("id")) : todays[0];
+let session = null;                                                  // the booking, from the server
+let coachGets = 0;
 
 const state = {
     mic: true,                                                       // microphone on?
@@ -19,7 +19,7 @@ const state = {
     camReady: false,                                                 // did the browser give us the camera?
     camProblem: "",                                                  // message when it did not
     clientHere: false,                                               // the client joined?
-    secondsLeft: session ? session.minutes * 60 : 0
+    secondsLeft: 0
 };
 let stream = null;                                                   // the camera and microphone of the coach
 
@@ -28,7 +28,6 @@ function clock(seconds) {                                            // 3600 -> 
     const m = Math.floor(seconds / 60);
     return String(m).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
 }
-function notesKey() { return "elva_notes_" + session.id; }
 
 // ---- the camera: the browser asks the coach for permission
 async function startCamera() {
@@ -75,7 +74,7 @@ function createPill(text, live) {                                    // "Live" /
 
 // ---------------------------------------------------------------- 3. RENDER
 function renderInfo() {
-    const c = findClient(session.clientId);
+    const c = { name: session.clientName };
     const person = make("div", "side-person");
     const who = make("div");
     const name = make("p", "side-name", c.name);
@@ -85,21 +84,21 @@ function renderInfo() {
 
     const rows = make("dl", "side-rows");
     rows.append(
-        createRow("Time", timeText(session.time) + " to " + timeText(hhmmOf(minutesOf(session.time) + session.minutes))),
-        createRow("Client paid", money(session.price)),
-        createRow("You receive (85%)", money(mine(session.price)), true)
+        createRow("Time", slotRange(session.time, session.minutes)),
+        createRow("Client paid", money(session.total)),
+        createRow("You receive", money(coachGets), true)
     );
     $("infoCard").replaceChildren(person, rows);
 }
 
 function renderStage() {
-    const c = findClient(session.clientId);
+    const c = { name: session.clientName };
     $("remoteAvatar").textContent = initials(c.name);
     $("remoteName").textContent = c.name;
     $("remoteStatus").textContent = state.clientHere ? "Camera on · connected" : c.name.split(" ")[0] + " is joining…";
     $("camNote").textContent = state.camProblem;
     $("stageTag").textContent = session.title + " · " + session.minutes + " min";
-    $("selfAvatar").textContent = initials(COACH.firstName + " " + COACH.lastName);
+    $("selfAvatar").textContent = initials(session.coachName);
     $("selfBox").classList.toggle("has-video", state.camReady && state.cam);      // the state is a CSS class
 }
 
@@ -154,42 +153,79 @@ document.addEventListener("click", (e) => {
         render();
     }
     if (key === "end") {
-        const text = make("p", "mb-0", "The call will stop for you and for " + findClient(session.clientId).name.split(" ")[0] + ".");
+        const text = make("p", "mb-0", "The call will stop for you and for " + session.clientName.split(" ")[0] + ".");
         openModal("End the session?", [text], [
-            { label: "End session", cls: "btn-navy", onClick: () => {
+            { label: "End session", cls: "btn-navy", onClick: async () => {
                 stopCamera();
-                window.location.href = "coach-sessions.html";        // simulation: the data does not change
+                await apiPost("room.php", { action: "end", id: session.id }).catch(() => {});
+                window.location.href = "coach-sessions.html";
             } },
             { label: "Stay in the room", cls: "btn-line" }
         ]);
     }
 });
 
-// The private notes are saved in the browser as the coach types (only a demo: PHP + the database later)
-function showSaved() { $("notesSaved").textContent = "Saved"; }
-function setupNotes() {
+// The private note is saved in the database, one second after the last key
+function setupNotes(text) {
     const box = $("notes");
-    try { box.value = localStorage.getItem(notesKey()) || ""; } catch (e) { /* no storage */ }
+    let timer = null;
+    box.value = text;
     $("lockLabel").replaceChildren(icon("lock", 13, 2.2), "Only you see this");
     box.addEventListener("input", () => {
-        try { localStorage.setItem(notesKey(), box.value); showSaved(); } catch (e) { $("notesSaved").textContent = "Not saved (browser storage is off)"; }
+        $("notesSaved").textContent = "";
+        clearTimeout(timer);
+        timer = setTimeout(async () => {
+            try {
+                await apiPost("room.php", { action: "note", id: session.id, body: box.value });
+                $("notesSaved").textContent = "Saved";
+            } catch (e) {
+                $("notesSaved").textContent = "Not saved: " + e.message;
+            }
+        }, 1000);
     });
 }
 
-window.addEventListener("pagehide", stopCamera);                     // never leave the camera light on
+// never leave the camera light on, and closing the tab counts as leaving
+window.addEventListener("pagehide", () => {
+    stopCamera();
+    if (session) navigator.sendBeacon("../api/room.php", new URLSearchParams({ action: "leave", id: session.id }));
+});
+
+// ask the server every 3 seconds if the client is here
+async function refresh() {
+    const data = await apiGet("room.php?id=" + session.id);
+    state.clientHere = data.otherHere;
+    state.secondsLeft = data.secondsLeft;
+    render();
+}
 
 // ---------------------------------------------------------------- 5. START
-if (!session) {
-    renderClosed("No session to join", "You have no session today. Your next sessions are in the Sessions page.");
-} else if (joinState(session) !== "open") {
-    renderClosed("The room is not open", "The room opens " + JOIN_BEFORE + " minutes before the start and closes when the session ends.");
-} else {
+async function start() {
+    let id = Number(params.get("id"));
+    if (!id) {                                                        // no id: my next booked session
+        const list = await apiGet("bookings.php?status=booked");
+        if (list.length === 0) {
+            renderClosed("No session to join", "You have no booked session.");
+            return;
+        }
+        id = list[0].id;
+    }
+    const data = await apiGet("room.php?id=" + id);
+    if (!data.open) {
+        renderClosed("The room is not open", "The room opens " + JOIN_BEFORE + " minutes before the start and closes when the session ends.");
+        return;
+    }
+    session = data.booking;
+    coachGets = data.coachGets;
+    await apiPost("room.php", { action: "join", id: session.id });
     renderInfo();
-    setupNotes();
-    render();
+    setupNotes(data.note);
+    await refresh();
     startCamera();
-    setTimeout(() => { state.clientHere = true; render(); }, 3000);   // the client "joins" after 3 seconds (simulation)
-    setInterval(() => {                                               // the countdown starts when the client is here
+    setInterval(() => { refresh().catch(() => {}); }, 3000);
+    setInterval(() => {                                               // the countdown runs when the client is here
         if (state.clientHere && state.secondsLeft > 0) { state.secondsLeft -= 1; renderTop(); }
     }, 1000);
 }
+
+start().catch((e) => renderClosed("Session room", e.message));
