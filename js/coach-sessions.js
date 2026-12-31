@@ -239,9 +239,13 @@ function askDelete(o) {
     const text = make("p", "mb-0", "Delete ");
     text.append(make("strong", "", o.title), "? Sessions already booked stay in your Upcoming list.");
     openModal("Delete this session?", [text], [
-        { label: "Delete", cls: "btn-navy", onClick: () => {
-            siteData.coachOffers = siteData.coachOffers.filter((x) => x.id !== o.id);   // 1. change the data
-            render();                                                                    // 2. show it again
+                { label: "Delete", cls: "btn-navy", onClick: () => {
+            deleteOffer(o.id)                                                           // 1. ask the database
+                .then(() => {
+                    siteData.coachOffers = siteData.coachOffers.filter((x) => x.id !== o.id);   // 2. change the data
+                    render();                                                                    // 3. show it again
+                })
+                .catch((err) => alert(err.message));
         } },
         { label: "Keep it", cls: "btn-line" }
     ]);
@@ -260,7 +264,14 @@ document.addEventListener("click", (e) => {
     if (offerBtn) {
         const o = siteData.coachOffers.find((x) => x.id === Number(offerBtn.dataset.id));
         if (!o) return;
-        if (offerBtn.dataset.offer === "toggle") { o.published = !o.published; render(); }
+                if (offerBtn.dataset.offer === "toggle") {
+            setOfferPublished(o.id, !o.published)       // 1. ask the database
+                .then((saved) => {
+                    o.published = saved.published;      // 2. the database said OK: change the data
+                    render();                           // 3. show it again
+                })
+                .catch((err) => alert(err.message));    // the database said no: tell the coach
+        }
         if (offerBtn.dataset.offer === "delete") askDelete(o);
         return;
     }
@@ -274,4 +285,14 @@ document.addEventListener("change", (e) => {
     if (e.target.id === "monthSelect") { pastMonth = e.target.value; render(); }
 });
 
-render();                                   // first display
+ // First display: ask the database for my offers, then draw the page
+getMyOffers()
+    .then((offers) => {
+        siteData.coachOffers = offers;      // 1. change the data (now it comes from MySQL)
+        render();                           // 2. show it
+    })
+    .catch((err) => {
+        console.error(err.message);         // not logged in, server down...
+        siteData.coachOffers = [];          // show an empty list, not the demo data
+        render();
+    });                                 // first display

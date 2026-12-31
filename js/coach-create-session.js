@@ -10,8 +10,7 @@
 const form = $("sessionForm");
 const scheduleRows = $("scheduleRows");
 const editId = Number(new URLSearchParams(location.search).get("id")) || null;
-const editing = editId ? siteData.coachOffers.find((o) => o.id === editId) : null;   // null = we are creating
-
+let editing = null;                         // the offer we are editing (null = we are creating). It is loaded from the database below.
 const DAYS = [["mon", "Monday"], ["tue", "Tuesday"], ["wed", "Wednesday"], ["thu", "Thursday"], ["fri", "Friday"], ["sat", "Saturday"], ["sun", "Sunday"]];
 const MIN_PRICE = 500, MAX_PRICE = 100000, MIN_DESC = 15;
 
@@ -179,26 +178,28 @@ function update() {
 }
 
 // ---------------------------------------------------------------- 3. PUBLISH
-function publish() {
+async function publish() {
     const d = readForm();
     const ok = stepsOk(d);
     if (!(ok[1] && ok[2] && ok[3] && ok[4])) return;
 
-    const item = {
-        id: editing ? editing.id : Date.now(),
+    
+         // What the server needs (the same names as in offers.php)
+    const offer = {
         title: d.title, kind: d.kind, level: d.level, description: d.description,
-        minutes: d.minutes, price: d.price, schedule: readSchedule(),
-        booked: editing ? editing.booked : 0,
-        published: true
+        minutes: d.minutes, price: d.price, schedule: readSchedule()
     };
 
-    // Demo only: kept in the browser so the Sessions page can show it. PHP will save it for real later.
+    $("publishBtn").disabled = true;                    // no double click while we wait
+    let item;
     try {
-        const saved = JSON.parse(localStorage.getItem("elva_my_sessions") || "[]").filter((x) => x.id !== item.id);
-        saved.push(item);
-        localStorage.setItem("elva_my_sessions", JSON.stringify(saved));
-    } catch (e) { /* storage blocked: nothing more to do in the demo */ }
-
+        item = editing ? await updateOffer(editing.id, offer)    // edit mode: PUT
+                       : await createOffer(offer);               // create mode: POST
+    } catch (err) {
+        alert(err.message);                             // ex: "At 08:30 you already have ... on that day"
+        $("publishBtn").disabled = false;
+        return;                                         // we stay on the form, nothing is saved
+    }  
     // the success card
     const iconBox = make("span", "done-icon");
     iconBox.append(icon("check", 30, 3));
@@ -258,19 +259,34 @@ $("backBtn").addEventListener("click", (e) => {
 });
 
 // Edit mode: fill the form with the existing session
-if (editing) {
-    document.title = "ELVA | Edit a session";
-    $("pageTitle").textContent = "Edit session";
-    $("pageSub").textContent = "Your changes apply to new bookings. Sessions already booked do not change.";
-    $("publishBtn").textContent = "Save changes";
-    $("title").value = editing.title;
-    $("description").value = editing.description || "";
-    $("price").value = editing.price;
-    Object.keys(editing.schedule || {}).forEach((k) => { week[k] = { on: true, times: editing.schedule[k].slice() }; });
-    ["kind", "level", "minutes"].forEach((name) => {
-        const r = form.querySelector('input[name="' + name + '"][value="' + editing[name] + '"]');
-        if (r) r.checked = true;
-    });
+// Start the page. In edit mode we first ask the database for the offer, then fill the form with it.
+async function start() {
+    if (editId) {
+        try {
+            editing = await getOffer(editId);
+        } catch (err) {
+            alert(err.message);                          // ex: "Offer not found"
+            location.href = "coach-sessions.html#mine";
+            return;
+        }
+    }
+
+    if (editing) {
+        document.title = "ELVA | Edit a session";
+        $("pageTitle").textContent = "Edit session";
+        $("pageSub").textContent = "Your changes apply to new bookings. Sessions already booked do not change.";
+        $("publishBtn").textContent = "Save changes";
+        $("title").value = editing.title;
+        $("description").value = editing.description || "";
+        $("price").value = editing.price;
+        Object.keys(editing.schedule || {}).forEach((k) => { week[k] = { on: true, times: editing.schedule[k].slice() }; });
+        ["kind", "level", "minutes"].forEach((name) => {
+            const r = form.querySelector('input[name="' + name + '"][value="' + editing[name] + '"]');
+            if (r) r.checked = true;
+        });
+    }
+    update();                                            // first display
 }
 
-update();                                   // first display
+start();
+
