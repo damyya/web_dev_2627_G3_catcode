@@ -32,3 +32,8 @@ function createOffer(offer)       { return request(OFFERS_URL, jsonOptions("POST
 function updateOffer(id, offer)   { return request(`${OFFERS_URL}?id=${id}`, jsonOptions("PUT", offer)); }
 function setOfferPublished(id, p) { return request(`${OFFERS_URL}?id=${id}`, jsonOptions("PUT", { published: p })); }
 function deleteOffer(id)          { return request(`${OFFERS_URL}?id=${id}`, { method: "DELETE" }); }
+// ===== Member 3 : coach settings (backend/api/coach-settings.php) =====
+const SETTINGS_URL = "../backend/api/coach-settings.php";
+
+function getCoachSettings()         { return request(SETTINGS_URL); }
+function updateCoachSettings(change) { return request(SETTINGS_URL, jsonOptions("PUT", change)); }

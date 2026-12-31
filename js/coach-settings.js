@@ -12,15 +12,6 @@ const MIN_PASSWORD = 8;
 const settings = siteData.coachSettings[0];
 const account = siteData.accounts.find((a) => a.role === "coach");     // the account of the logged-in coach
 
-// The switches and the payout choice are kept in the browser for the demo. The password never is.
-try {
-    const saved = JSON.parse(localStorage.getItem("elva_coach_settings") || "null");
-    if (saved) Object.assign(settings, saved);
-} catch (e) { /* no storage: we keep the data of data.js */ }
-
-function saveSettings() {
-    try { localStorage.setItem("elva_coach_settings", JSON.stringify(settings)); } catch (e) { /* ignore */ }
-}
 
 // The switches of the Notifications card: [key in the data, title, explanation]
 const NOTIFICATIONS = [
@@ -145,7 +136,9 @@ function renderAccount() {
 }
 
 function renderPayout() {
-    const current = make("p", "st-current", "Now: " + settings.payoutMethod + " · •••• " + settings.payoutLast4);
+    const current = make("p", "st-current", settings.payoutLast4
+    ? "Now: " + settings.payoutMethod + " · •••• " + settings.payoutLast4
+    : "No payout details yet.");
     const form = createForm("payout", [
         createMethod(),
         createField("holder", "Account holder", settings.payoutHolder, "text", { autocomplete: "name" }),
@@ -191,12 +184,15 @@ function render() {
 // One listener for the whole page (event delegation): it also works for the buttons created by render().
 document.addEventListener("click", (e) => {
     const toggle = e.target.closest("[data-toggle]");
-    if (toggle) {                                            // a switch: change the data, save, show again
+        if (toggle) {                                            // a switch: ask the database, then show it again
         const key = toggle.dataset.toggle;
-        settings[key] = !settings[key];                      // 1. change the data
-        saveSettings();
-        render();                                            // 2. show it again
-        $("notifNote").textContent = "Saved.";
+        updateCoachSettings({ [key]: !settings[key] })       // 1. ask the database
+            .then((saved) => {
+                Object.assign(settings, saved);              // 2. change the data
+                render();                                    // 3. show it again
+                $("notifNote").textContent = "Saved.";
+            })
+            .catch((err) => alert(err.message));
         return;
     }
 
@@ -236,11 +232,18 @@ document.addEventListener("submit", (e) => {
     if (form.dataset.form === "password") problem = checkPassword(v);
     if (form.dataset.form === "payout") problem = v.number === "" ? "" : checkPayout(v);
     if (form.dataset.form === "payout" && v.holder.length < 3) problem = "Write the name of the account holder.";
-    if (problem) {
-        message.textContent = problem;                       // written in the page, not in alert()
+        if (form.dataset.form === "payout") {
+        updateCoachSettings({ payoutMethod: v.method, payoutHolder: v.holder, payoutNumber: v.number })
+            .then((saved) => {
+                Object.assign(settings, saved);
+                render();
+                const done = document.querySelector('form[data-form="payout"] .st-message');
+                done.textContent = "Payout details saved.";
+                done.classList.add("is-ok");
+            })
+            .catch((err) => { message.textContent = err.message; });     // the server's message, in the page
         return;
     }
-
     let done = "";
     if (form.dataset.form === "email") {
         account.email = v.email;                             // the same email in the account and in the profile
@@ -265,4 +268,6 @@ document.addEventListener("submit", (e) => {
     newForm.classList.add("is-ok");
 });
 
-render();                                   // first display
+getCoachSettings()
+    .then((saved) => { Object.assign(settings, saved); render(); })
+    .catch((err) => { console.error(err.message); render(); });
