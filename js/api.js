@@ -37,3 +37,9 @@ const SETTINGS_URL = "../backend/api/coach-settings.php";
 
 function getCoachSettings()         { return request(SETTINGS_URL); }
 function updateCoachSettings(change) { return request(SETTINGS_URL, jsonOptions("PUT", change)); }
+ // ===== Member 3 : coach profile (backend/api/coach-profile.php) =====
+const PROFILE_URL = "../backend/api/coach-profile.php";
+
+function getMyCoachProfile() { return request(PROFILE_URL); }
+function updateMyCoachProfile(change) { return request(PROFILE_URL, jsonOptions("PUT", change)); }
+ 

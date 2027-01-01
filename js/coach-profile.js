@@ -22,7 +22,7 @@ const documents = siteData.coachDocuments;
 try {
     const saved = JSON.parse(localStorage.getItem("elva_coach_profile") || "null");
     if (saved) {
-        Object.assign(coach, saved.coach);
+        
         saved.documents.forEach((d) => Object.assign(documents.find((x) => x.id === d.id) || {}, d));
     }
 } catch (e) { /* no storage: we keep the data of data.js */ }
@@ -296,12 +296,15 @@ document.addEventListener("submit", (e) => {
         return;
     }
 
-    if (form.dataset.form === "details") v.experienceYears = Number(v.experienceYears);
+       if (form.dataset.form === "details") v.experienceYears = Number(v.experienceYears);
     delete v.email;                                                       // the email is read-only here
-    Object.assign(coach, v);                                              // 1. change the data
-    save();
-    editing = null;
-    render();                                                             // 2. show it again
+    updateMyCoachProfile(v)                                               // 1. ask the database
+        .then((saved) => {
+            Object.assign(coach, saved);                                  // 2. change the data
+            editing = null;
+            render();                                                     // 3. show it again
+        })
+        .catch((err) => { form.querySelector(".pf-error").textContent = err.message; });   // the server said no                                                             // 2. show it again
 });
 
 // Live counter of the bio
@@ -331,4 +334,13 @@ $("docInput").addEventListener("change", (e) => {
     $("docMessage").textContent = doc.title + " sent. ELVA will check it again.";
 });
 
-render();                                   // first display
+// First display: ask the database for my profile, copy it into the page's data, then draw the page
+getMyCoachProfile()
+    .then((saved) => {
+        Object.assign(coach, saved);        // 1. change the data (the real values replace the demo ones)
+        render();                           // 2. show it
+    })
+    .catch((err) => {
+        console.error(err.message);
+        render();
+    });
